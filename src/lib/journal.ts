@@ -49,7 +49,7 @@ export const journal: JournalEntry[] = [
       "Não sei se ela me viu. Nunca olhou para trás. Saí sem fazer barulho — não por educação, mas porque sair sem ser notada parecia a única resposta possível àquele encontro. Algumas imagens pedem que saias tão quietamente quanto entraste.",
     ],
     photoSrc: mondegoFigura,
-    photoTitle: "Figura em Outense, abril",
+    photoTitle: "Figura em Outense",
     relatedCategory: "urbanas",
   },
   {
@@ -64,7 +64,7 @@ export const journal: JournalEntry[] = [
       "Fiz estas fotografias em silêncio. Sem música, sem ninguém ao telefone, sem a urgência habitual de registar depressa antes que desapareça. A névoa pede quietude em troca de se deixar fotografar. Cumpri — e ela ficou o tempo suficiente para eu perceber que não estava a fotografar a névoa. Estava a fotografar o que a névoa escondia ao escolher o que mostrar.",
     ],
     photoSrc: telhadosNevoa,
-    photoTitle: "Telhados de Coimbra na névoa, fevereiro",
+    photoTitle: "Telhados de Coimbra na névoa",
     relatedCategory: "urbanas",
   },
   {
@@ -79,7 +79,7 @@ export const journal: JournalEntry[] = [
       "Bebi-o devagar. Era bom, como quase sempre é quando a chávena está quente e há luz a entrar de lado e não há razão para terminar depressa. A fotografia ficou. O matcha não ficou. Isso também faz parte — algumas coisas belas existem para ser consumidas, não preservadas.",
     ],
     photoSrc: cafeMatcha,
-    photoTitle: "Matcha com espuma, novembro",
+    photoTitle: "Matcha com espuma",
     relatedCategory: "iguarias",
   },
   {
@@ -94,7 +94,7 @@ export const journal: JournalEntry[] = [
       "Disparei. Há retratos que são sobre a cara. Este é sobre o estado — aquela qualidade específica do estar sossegada que raramente se pede a alguém para imitar. Quando é real, é completamente diferente. Estava real. Eu estava a tempo.",
     ],
     photoSrc: retratoEsplanada,
-    photoTitle: "Retrato na esplanada, setembro",
+    photoTitle: "Retrato na esplanada",
     relatedCategory: "retratos",
   },
   {
@@ -124,7 +124,7 @@ export const journal: JournalEntry[] = [
       "Não há ninguém nesta fotografia. É exactamente isso que me interessa nela. O barco existe. O cais existe. O rio existe. Mas o tempo parou — ou pelo menos parou o suficiente para eu ter a fotografia antes de voltar a andar. Há imagens que são sobre a ausência. Sobre o que está mas não interfere. Sobre o silêncio das coisas antes de alguém chegar para lhes pedir que sirvam para alguma coisa.",
     ],
     photoSrc: barcoDouro,
-    photoTitle: "Barco ancorado no Douro, fevereiro",
+    photoTitle: "Barco ancorado no Douro",
     relatedCategory: "urbanas",
   },
 ];

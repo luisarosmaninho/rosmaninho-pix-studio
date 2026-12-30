@@ -241,7 +241,7 @@ export const photos: Photo[] = [
     title: "O vermelho sobre a pedra",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Primeiro foi defesa contra piratas, séculos depois ganhou uma luz para avisar quem vinha do mar. Há lugares que passam a vida a vigiar os outros sem nunca sair do sítio.", location: "Forte de São Miguel Arcanjo, Nazaré", conditions: "vento forte · mar agitado · maio" },
+    meta: { description: "Primeiro foi defesa contra piratas, séculos depois ganhou uma luz para avisar quem vinha do mar. Há lugares que passam a vida a vigiar os outros sem nunca sair do sítio.", location: "Forte de São Miguel Arcanjo, Nazaré", conditions: "vento forte · mar agitado" },
   },
   {
     id: "arvore-calcada",
@@ -281,7 +281,7 @@ export const photos: Photo[] = [
     title: "Roupa branca na varanda vermelha",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Casas estreitas e altas nasceram para caber junto ao cais, onde mercadorias, peixe e notícias chegavam pela água. Morar aqui sempre foi viver com o rio à porta.", location: "Cais da Ribeira, Porto", conditions: "névoa leve · manhã cedo · fevereiro" },
+    meta: { description: "Casas estreitas e altas nasceram para caber junto ao cais, onde mercadorias, peixe e notícias chegavam pela água. Morar aqui sempre foi viver com o rio à porta.", location: "Cais da Ribeira, Porto", conditions: "névoa leve · manhã cedo" },
   },
   {
     id: "porto-luisi",
@@ -307,7 +307,7 @@ export const photos: Photo[] = [
     title: "Cada um com a sua parte do sol",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "O dia acaba sem pressa onde o rio aprende a ser mar. Durante séculos, a areia mudou a entrada da barra, até dois molhes a segurarem no mesmo sítio.", location: "Foz do Mondego, Figueira da Foz", conditions: "pôr do sol · vento calmo · outubro" },
+    meta: { description: "O dia acaba sem pressa onde o rio aprende a ser mar. Durante séculos, a areia mudou a entrada da barra, até dois molhes a segurarem no mesmo sítio.", location: "Foz do Mondego, Figueira da Foz", conditions: "pôr do sol · vento calmo" },
   },
   {
     id: "queda-agua",

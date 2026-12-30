@@ -725,9 +725,9 @@ export const SOBRE_DEFAULTS: SobreConfig = {
   detalheImage: "",
   intermediaImage1: "",
   intermediaImage2: "",
-  aberturaCaption: "Porto · Fev 2026",
-  comecoCaption: "Figueira da Foz · Mai 2026",
-  detalheCaption: "Porto · Fev 2026",
+  aberturaCaption: "Rua ao entardecer",
+  comecoCaption: "Farolim sobre a muralha",
+  detalheCaption: "Barco ancorado",
   intermediaCaption1: "",
   intermediaCaption2: "",
 };
