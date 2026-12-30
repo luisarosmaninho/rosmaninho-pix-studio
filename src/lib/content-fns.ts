@@ -325,7 +325,7 @@ export type ContactoConfig = {
 
 export const CONTACTO_DEFAULTS: ContactoConfig = {
   tagline: "Diálogo · Coimbra",
-  introText: "Não há tabelas nem pacotes. Não há respostas automáticas. Há uma conversa possível — sobre uma imagem, um lugar, um momento, ou uma impressão que queiras ter à parede.",
+  introText: "Não há tabelas nem pacotes. Não há respostas automáticas. Há uma conversa possível — sobre uma imagem, um lugar, um momento ou uma impressão que queiras ter à parede.",
   responseNote: "Respondo quando o tempo deixar, com calma.",
   notasPool: [
     "Respondo melhor à tarde. De manhã o silêncio ainda não acabou.",
@@ -693,7 +693,7 @@ export const HOMEPAGE_DEFAULTS: HomepageConfig = {
   archiveWhisper: "arquivo de instantes · Coimbra —",
   coordinatesWhisper: "40°12′N · 8°25′O",
   heroVolumeLabel: "N.º 001 · Vol. I",
-  heroCoordinatesLabel: "40°12'N · 8°25'O",
+  heroCoordinatesLabel: "40°12′N · 8°25′O",
   heroYearLabel: "",
   heroScrollHint: "desce devagar ↓",
   heroCta1: "Fragmentos",
@@ -721,7 +721,7 @@ export const HOMEPAGE_DEFAULTS: HomepageConfig = {
   dialogoWhisper: "escreve devagar · há uma conversa possível",
   dialogoTituloAntes: "Se quiseres",
   dialogoTituloItalic: "falar",
-  dialogoTituloDepois: ", escreve devagar.",
+  dialogoTituloDepois: "escreve devagar.",
   dialogoTexto: "Não há tabelas nem pacotes. Apenas uma conversa, sobre uma imagem, um lugar, uma ideia — ou uma cópia em papel que queiras ter à parede.",
   dialogoCta: "Iniciar diálogo",
   notaPessoalLinha1: "Este sítio é o meu caderno aberto —",
@@ -793,14 +793,14 @@ export const SOBRE_DEFAULTS: SobreConfig = {
   percurso: [
     { ano: "", titulo: "O começo.", texto: "Uma câmara, Coimbra, disponibilidade para esperar. Começa como necessidade: guardar emoções, lugares, rostos." },
     { ano: "", titulo: "As séries tomam forma.", texto: "Urbanas, natureza, retratos, iguarias. Quatro direções, sem pressa de fechar." },
-    { ano: "", titulo: "Porto entra no mapa.", texto: "Azulejos, ribeira, luz fria. Porto torna-se um segundo laboratório." },
+    { ano: "", titulo: "O Porto entra no mapa.", texto: "Azulejos, ribeira, luz fria. O Porto torna-se um segundo laboratório." },
   ],
   pequenasConstancias: [
     { titulo: "A câmara", texto: "A câmara não é um instrumento de captura. É uma desculpa para demorar num sítio sem que ninguém pergunte o porquê. Vale mais do que qualquer fotografia." },
     { titulo: "Coimbra de manhã", texto: "Coimbra tem ruas que só existem de manhã cedo. Depois, a luz muda e aquela versão da cidade desaparece. Só volta no dia seguinte." },
     { titulo: "Livros", texto: "Há livros para começos de viagem, para regresso a casa e para tardes em que não acontece nada. Cada um sabe onde pertence." },
     { titulo: "Matcha e escrita", texto: "O matcha obriga a parar. Não consigo bebê-lo depressa. É o que encomendo para escrever o que ainda não sei como começa." },
-    { titulo: "Luz de novembro", texto: "Há uma luz às dezasseis horas de novembro que não acontece em mais nenhum mês. Já tentei descrever várias vezes. Não consigo. Por isso fotografo." },
+    { titulo: "Luz de novembro", texto: "Há uma luz às dezasseis horas de novembro que não acontece em mais nenhum mês. Já tentei descrevê-la várias vezes. Não consigo. Por isso fotografo." },
     { titulo: "Alecrim", texto: "Há um vaso de alecrim na janela que não me lembro de ter plantado, e cresce sem eu o chamar. Algumas coisas persistem sem atenção e aparecem quando menos se espera. Às vezes basta escrever o nome." },
   ],
   ritmos: [

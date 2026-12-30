@@ -22,7 +22,7 @@ export const notas: Nota[] = [
   },
   {
     id: "olhar-antes",
-    text: "Ponho a câmara em baixo e fico a olhar. Só depois decido se vale a pena levantar os braços. Na maior parte das vezes não vale — e isso é um progresso.",
+    text: "Baixo a câmara e fico a olhar. Só depois decido se vale a pena levantar os braços. Na maior parte das vezes não vale — e isso é um progresso.",
     tag: "olhar",
     size: "medium",
   },
@@ -88,7 +88,7 @@ export const notas: Nota[] = [
   },
   {
     id: "cidade-escadas",
-    text: "Coimbra é uma cidade de escadas. Eventualmente o coração aceita-o como parte do percurso, os joelhos resignam-se, e começas a perceber que as melhores vistas não estão no destino — estão a meio caminho, quando tens de parar para respirar.",
+    text: "Coimbra é uma cidade de escadas. Com o tempo, o coração aceita-o como parte do percurso, os joelhos resignam-se, e começas a perceber que as melhores vistas não estão no destino — estão a meio caminho, quando tens de parar para respirar.",
     tag: "cidade",
     size: "small",
   },
@@ -178,7 +178,7 @@ export const notas: Nota[] = [
   },
   {
     id: "tempo-livros",
-    text: "Tenho uma pilha de livros na mesa-de-cabeceira que cresce mais depressa do que os leio. Às vezes olho para eles antes de dormir com uma mistura de culpa e antecipação. São também um arquivo — dos sítios que ainda quero ir, das ideias que ainda não tive, das versões de mim que ainda não existem.",
+    text: "Tenho uma pilha de livros na mesa-de-cabeceira que cresce mais depressa do que os leio. Às vezes olho para eles antes de dormir com uma mistura de culpa e antecipação. São também um arquivo — dos sítios aonde ainda quero ir, das ideias que ainda não tive, das versões de mim que ainda não existem.",
     tag: "tempo",
     size: "medium",
   },
@@ -190,7 +190,7 @@ export const notas: Nota[] = [
   },
   {
     id: "olhar-cansaco",
-    text: "Há dias em que o olho não quer trabalhar. Recusa-se a ver com interesse, trata tudo como equivalente, não distingue o que vale da pena do que não vale. Respeito isso. O cansaço do olhar é tão real como qualquer outro.",
+    text: "Há dias em que o olho não quer trabalhar. Recusa-se a ver com interesse, trata tudo como equivalente, não distingue o que vale a pena do que não vale. Respeito isso. O cansaço do olhar é tão real como qualquer outro.",
     tag: "olhar",
     size: "small",
   },
@@ -202,7 +202,7 @@ export const notas: Nota[] = [
   },
   {
     id: "cidade-barulho",
-    text: "Aprendi a fotografar com barulho à volta. Não é prática que escolhi — é necessidade. As cidades não constroem silêncio à volta das tuas fotografias. Tens de aprender a isolar o que vês do que ouves, que é mais difícil do que parece.",
+    text: "Aprendi a fotografar com barulho à volta. Não é uma prática que escolhi — é necessidade. As cidades não constroem silêncio à volta das tuas fotografias. Tens de aprender a isolar o que vês do que ouves, que é mais difícil do que parece.",
     tag: "cidade",
     size: "small",
   },

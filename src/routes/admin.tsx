@@ -370,7 +370,7 @@ function SeriesSection({ password, initial }: { password: string; initial: Categ
       <form onSubmit={handleSave} className="space-y-5">
         <Field label="Título" value={cat.title} onChange={(v) => update("title", v)} />
         <Field label="Descrição curta" value={cat.description} onChange={(v) => update("description", v)} rows={2} />
-        <Field label="Excerto (texto italic no índice)" value={cat.excerpt} onChange={(v) => update("excerpt", v)} rows={3} />
+        <Field label="Excerto (texto em itálico no índice)" value={cat.excerpt} onChange={(v) => update("excerpt", v)} rows={3} />
         <Field label="Intro (parágrafo principal da página da série)" value={cat.intro} onChange={(v) => update("intro", v)} rows={3} />
         <Field
           label="Corpo da intro (parágrafos separados por linha em branco)"
@@ -378,7 +378,7 @@ function SeriesSection({ password, initial }: { password: string; initial: Categ
           onChange={(v) => update("introBody", v.split("\n\n").map((s) => s.trim()).filter(Boolean))}
           rows={10}
         />
-        <Field label="Nota (ex: Série em curso · Portugal · 2022–presente)" value={cat.note} onChange={(v) => update("note", v)} />
+        <Field label="Nota (ex.: Série em curso · Portugal · 2022–presente)" value={cat.note} onChange={(v) => update("note", v)} />
         <Field label="Citação" value={cat.quote} onChange={(v) => update("quote", v)} rows={2} />
         <Field label="Fonte da citação" value={cat.quoteSource} onChange={(v) => update("quoteSource", v)} />
         <div className="flex justify-end pt-2">
@@ -495,10 +495,10 @@ function FotosSection({ password, initial, initialNewPhotos }: {
               hint="Ex: https://... ou um caminho relativo" />
             <Field label="Descrição (texto revelado no hover)" value={newForm.description} onChange={(v) => setNewForm((p) => ({ ...p, description: v }))} rows={2} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Data (ex: Março 2024 · Inverno 2023)" value={newForm.date} onChange={(v) => setNewForm((p) => ({ ...p, date: v }))} />
-              <Field label="Local (ex: Porto · Serra da Estrela)" value={newForm.location} onChange={(v) => setNewForm((p) => ({ ...p, location: v }))} />
+              <Field label="Data (ex.: Março 2024 · Inverno 2023)" value={newForm.date} onChange={(v) => setNewForm((p) => ({ ...p, date: v }))} />
+              <Field label="Local (ex.: Porto · Serra da Estrela)" value={newForm.location} onChange={(v) => setNewForm((p) => ({ ...p, location: v }))} />
             </div>
-            <Field label="Condições (ex: entardecer · luz rasante · inverno)" value={newForm.conditions} onChange={(v) => setNewForm((p) => ({ ...p, conditions: v }))} />
+            <Field label="Condições (ex.: entardecer · luz rasante · inverno)" value={newForm.conditions} onChange={(v) => setNewForm((p) => ({ ...p, conditions: v }))} />
             {newForm.src && (
               <div className="space-y-1">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Pré-visualização</p>
@@ -558,10 +558,10 @@ function FotosSection({ password, initial, initialNewPhotos }: {
                     <Field label="Título" value={e.title} onChange={(v) => updEdit(photo.id, "title", v)} />
                     <Field label="Descrição (texto revelado no hover)" value={e.description} onChange={(v) => updEdit(photo.id, "description", v)} rows={2} />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <Field label="Data (ex: Março 2024 · Inverno 2023)" value={e.date} onChange={(v) => updEdit(photo.id, "date", v)} />
-                      <Field label="Local (ex: Porto · Serra da Estrela)" value={e.location} onChange={(v) => updEdit(photo.id, "location", v)} />
+                      <Field label="Data (ex.: Março 2024 · Inverno 2023)" value={e.date} onChange={(v) => updEdit(photo.id, "date", v)} />
+                      <Field label="Local (ex.: Porto · Serra da Estrela)" value={e.location} onChange={(v) => updEdit(photo.id, "location", v)} />
                     </div>
-                    <Field label="Condições (opcional, ex: entardecer · luz rasante)" value={e.conditions} onChange={(v) => updEdit(photo.id, "conditions", v)} />
+                    <Field label="Condições (opcional, ex.: entardecer · luz rasante)" value={e.conditions} onChange={(v) => updEdit(photo.id, "conditions", v)} />
                   </div>
                   <div className="flex items-center justify-between gap-3 pt-1">
                     <div>
@@ -855,7 +855,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
   }
 
   async function deleteEntry(slug: string) {
-    if (!confirm(`Apagar a entrada "${edits[slug]?.title}"? Esta acção é irreversível.`)) return;
+    if (!confirm(`Apagar a entrada "${edits[slug]?.title}"? Esta ação é irreversível.`)) return;
     setDeleting(slug);
     try {
       await deleteNewJournalEntry({ data: { password, slug } });
@@ -921,7 +921,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <Field label="Título" value={e.title} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], title: v } }))} rows={2} />
                     <Field label="Data (AAAA-MM-DD)" value={e.date} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], date: v } }))} mono />
-                    <Field label="Local (ex: Coimbra · Porto · Serra da Estrela)" value={e.location} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], location: v } }))} />
+                    <Field label="Local (ex.: Coimbra · Porto · Serra da Estrela)" value={e.location} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], location: v } }))} />
                   </div>
                   <Field label="Excerto (resumo)" value={e.excerpt} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], excerpt: v } }))} rows={3} />
                   <Field label="Corpo (parágrafos separados por linha em branco)" value={e.body} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], body: v } }))} rows={12} />
@@ -1232,38 +1232,38 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
         <ImageField label="Imagem de fundo (hero)" hint="a fotografia grande no topo da página inicial"
           value={heroImage} defaultPreview={portoStreet}
           onChange={(v) => { setHeroImage(v); setSaved(null); }} password={password} />
-        <FreeBlock label="Tagline" hint="linha pequena acima do título · ex: 'Arquivo lento · Coimbra'"
+        <FreeBlock label="Tagline" hint="linha pequena acima do título · ex.: 'Arquivo lento · Coimbra'"
           value={tagline} onChange={setTagline} rows={1} />
         <div className="border-t border-white/8 pt-4 space-y-3">
           <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Título grande</p>
-          <FreeBlock label="Linha 1 (texto normal)" hint="ex: 'Onde o tempo'" value={headline1} onChange={setHeadline1} rows={1} />
-          <FreeBlock label="Palavra em itálico cobre" hint="ex: 'para'" value={headlineItalic} onChange={setHeadlineItalic} rows={1} />
-          <FreeBlock label="Continuação" hint="ex: ', e a emoção fica.'" value={headline2} onChange={setHeadline2} rows={1} />
+          <FreeBlock label="Linha 1 (texto normal)" hint="ex.: 'Onde o tempo'" value={headline1} onChange={setHeadline1} rows={1} />
+          <FreeBlock label="Palavra em itálico cobre" hint="ex.: 'para'" value={headlineItalic} onChange={setHeadlineItalic} rows={1} />
+          <FreeBlock label="Continuação" hint="ex.: ', e a emoção fica.'" value={headline2} onChange={setHeadline2} rows={1} />
         </div>
         <FreeBlock label="Subtítulo" hint="parágrafo abaixo do título grande"
           value={subtitle} onChange={(v) => { setSubtitle(v); setSaved(null); }} rows={3} />
         <div className="border-t border-white/8 pt-4 space-y-3">
           <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Metadados (barra superior do hero)</p>
           <div className="grid grid-cols-3 gap-3">
-            <FreeBlock label="Esquerda" hint="ex: 'N.º 001 · Vol. I'" value={volumeLabel} onChange={setVolumeLabel} rows={1} />
-            <FreeBlock label="Centro" hint="ex: '40°12'N · 8°25'W'" value={coordsLabel} onChange={setCoordsLabel} rows={1} />
-            <FreeBlock label="Direita" hint="ex: 'Coimbra'" value={yearLabel} onChange={setYearLabel} rows={1} />
+            <FreeBlock label="Esquerda" hint="ex.: 'N.º 001 · Vol. I'" value={volumeLabel} onChange={setVolumeLabel} rows={1} />
+            <FreeBlock label="Centro" hint="ex.: '40°12'N · 8°25'W'" value={coordsLabel} onChange={setCoordsLabel} rows={1} />
+            <FreeBlock label="Direita" hint="ex.: 'Coimbra'" value={yearLabel} onChange={setYearLabel} rows={1} />
           </div>
         </div>
         <div className="border-t border-white/8 pt-4 space-y-3">
           <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Whispers (manifesto)</p>
           <div className="grid grid-cols-2 gap-3">
-            <FreeBlock label="Whisper esquerdo" hint="ex: 'arquivo de instantes · Coimbra —'" value={archiveW} onChange={setArchiveW} rows={1} />
-            <FreeBlock label="Whisper direito" hint="ex: '40°12′N · 8°25′O'" value={coordsW} onChange={setCoordsW} rows={1} />
+            <FreeBlock label="Whisper esquerdo" hint="ex.: 'arquivo de instantes · Coimbra —'" value={archiveW} onChange={setArchiveW} rows={1} />
+            <FreeBlock label="Whisper direito" hint="ex.: '40°12′N · 8°25′O'" value={coordsW} onChange={setCoordsW} rows={1} />
           </div>
         </div>
         <div className="border-t border-white/8 pt-4 space-y-3">
           <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Botões e dica de scroll</p>
           <div className="grid grid-cols-2 gap-3">
-            <FreeBlock label="Botão 1 (fantasma)" hint="ex: 'Fragmentos'" value={cta1} onChange={setCta1} rows={1} />
-            <FreeBlock label="Botão 2 (cobre)" hint="ex: 'Ler diário'" value={cta2} onChange={setCta2} rows={1} />
+            <FreeBlock label="Botão 1 (fantasma)" hint="ex.: 'Fragmentos'" value={cta1} onChange={setCta1} rows={1} />
+            <FreeBlock label="Botão 2 (cobre)" hint="ex.: 'Ler diário'" value={cta2} onChange={setCta2} rows={1} />
           </div>
-          <FreeBlock label="Dica de scroll" hint="ex: 'desce devagar ↓'" value={scrollHint} onChange={setScrollHint} rows={1} />
+          <FreeBlock label="Dica de scroll" hint="ex.: 'desce devagar ↓'" value={scrollHint} onChange={setScrollHint} rows={1} />
         </div>
         <SaveRow id="hero" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("hero", {
@@ -1295,9 +1295,9 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
         <div className="space-y-3">
           <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Título da secção</p>
           <div className="grid grid-cols-3 gap-3">
-            <FreeBlock label="Linha 1" hint="ex: 'Nunca apenas'" value={autoraTL1} onChange={setAutoraTL1} rows={1} />
-            <FreeBlock label="Palavra itálico cobre" hint="ex: 'tirar'" value={autoraTItalic} onChange={setAutoraTItalic} rows={1} />
-            <FreeBlock label="Linha 3" hint="ex: 'fotografias.'" value={autoraTL2} onChange={setAutoraTL2} rows={1} />
+            <FreeBlock label="Linha 1" hint="ex.: 'Nunca apenas'" value={autoraTL1} onChange={setAutoraTL1} rows={1} />
+            <FreeBlock label="Palavra itálico cobre" hint="ex.: 'tirar'" value={autoraTItalic} onChange={setAutoraTItalic} rows={1} />
+            <FreeBlock label="Linha 3" hint="ex.: 'fotografias.'" value={autoraTL2} onChange={setAutoraTL2} rows={1} />
           </div>
         </div>
         <FreeBlock label="Parágrafo 1" value={p1}
@@ -1307,7 +1307,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
           onChange={(v) => { setP2(v); setSaved(null); }} rows={3}
           placeholder="Procuro criar fotografias que pareçam verdadeiras…" />
         <div className="grid grid-cols-2 gap-3">
-          <FreeBlock label="Whisper" hint="ex: 'observação contínua · quatro séries abertas'" value={autoraW} onChange={setAutoraW} rows={1} />
+          <FreeBlock label="Whisper" hint="ex.: 'observação contínua · quatro séries abertas'" value={autoraW} onChange={setAutoraW} rows={1} />
           <FreeBlock label="Link 'Conhecer a autora'" hint="texto do link para /sobre" value={autoraLink} onChange={setAutoraLink} rows={1} />
         </div>
         <SaveRow id="autora-home" saving={saving} saved={saved} savedTime={savedTime}
@@ -1322,12 +1322,12 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 03 — Fragmentos (séries)</p>
         <div className="grid grid-cols-2 gap-3">
-          <FreeBlock label="Título linha 1" hint="ex: 'Quatro maneiras'" value={fragTL1} onChange={setFragTL1} rows={1} />
-          <FreeBlock label="Itálico cobre" hint="ex: 'de olhar'" value={fragTItalic} onChange={setFragTItalic} rows={1} />
+          <FreeBlock label="Título linha 1" hint="ex.: 'Quatro maneiras'" value={fragTL1} onChange={setFragTL1} rows={1} />
+          <FreeBlock label="Itálico cobre" hint="ex.: 'de olhar'" value={fragTItalic} onChange={setFragTItalic} rows={1} />
         </div>
         <FreeBlock label="Subtítulo" hint="linha descritiva das 4 séries" value={fragSub}
           onChange={(v) => { setFragSub(v); setSaved(null); }} rows={2} />
-        <FreeBlock label="Link 'Ver Fragmentos'" hint="ex: 'Ver os Fragmentos →'" value={fragLink} onChange={setFragLink} rows={1} />
+        <FreeBlock label="Link 'Ver Fragmentos'" hint="ex.: 'Ver os Fragmentos →'" value={fragLink} onChange={setFragLink} rows={1} />
         <SaveRow id="fragmentos" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("fragmentos", {
             fragmentosTituloLine1: fragTL1, fragmentosTituloItalic: fragTItalic,
@@ -1341,7 +1341,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
         <FreeBlock label="Citação" hint="frase em itálico grande no centro da página" value={citacao}
           onChange={(v) => { setCitacao(v); setSaved(null); }} rows={4}
           placeholder="Às vezes passo dez minutos à frente de uma esquina…" />
-        <FreeBlock label="Whisper" hint="ex: 'observação contínua · sem destino fixo'" value={citacaoW} onChange={setCitacaoW} rows={1} />
+        <FreeBlock label="Whisper" hint="ex.: 'observação contínua · sem destino fixo'" value={citacaoW} onChange={setCitacaoW} rows={1} />
         <FreeBlock label="Nota de rodapé" hint="linha pequena com botanical mark" value={citacaoFN} onChange={setCitacaoFN} rows={1} />
         <SaveRow id="citacao" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("citacao", { citacao, citacaoWhisper: citacaoW, citacaoFootnote: citacaoFN })} />
@@ -1351,10 +1351,10 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ — Contactos (tira de filme)</p>
         <div className="grid grid-cols-2 gap-3">
-          <FreeBlock label="Título linha 1" hint="ex: 'O arquivo em'" value={contTL1} onChange={setContTL1} rows={1} />
-          <FreeBlock label="Itálico cobre" hint="ex: 'tira de filme'" value={contTItalic} onChange={setContTItalic} rows={1} />
+          <FreeBlock label="Título linha 1" hint="ex.: 'O arquivo em'" value={contTL1} onChange={setContTL1} rows={1} />
+          <FreeBlock label="Itálico cobre" hint="ex.: 'tira de filme'" value={contTItalic} onChange={setContTItalic} rows={1} />
         </div>
-        <FreeBlock label="Subtexto (lado direito)" hint="usa \\n para quebra de linha · ex: 'cada frame,\\numa decisão'"
+        <FreeBlock label="Subtexto (lado direito)" hint="usa \\n para quebra de linha · ex.: 'cada frame,\\numa decisão'"
           value={contSub} onChange={setContSub} rows={2} />
         <SaveRow id="contactos-strip" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("contactos-strip", {
@@ -1366,8 +1366,8 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Sala de revelação (efeito torch)</p>
         <div className="grid grid-cols-2 gap-3">
-          <FreeBlock label="Frase principal" hint="ex: 'Entra no escuro.'" value={salaHint} onChange={setSalaHint} rows={1} />
-          <FreeBlock label="Instrução (pequena)" hint="ex: 'move o cursor para revelar'" value={salaSubhint} onChange={setSalaSubhint} rows={1} />
+          <FreeBlock label="Frase principal" hint="ex.: 'Entra no escuro.'" value={salaHint} onChange={setSalaHint} rows={1} />
+          <FreeBlock label="Instrução (pequena)" hint="ex.: 'move o cursor para revelar'" value={salaSubhint} onChange={setSalaSubhint} rows={1} />
         </div>
         <SaveRow id="sala" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("sala", { salaHint, salaSubhint })} />
@@ -1408,16 +1408,16 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
       {/* ── Diálogo ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 05 — Diálogo (secção de contacto)</p>
-        <FreeBlock label="Whisper" hint="ex: 'escreve devagar · há uma conversa possível'" value={dialogoWhisper} onChange={setDialogoWhisper} rows={1} />
+        <FreeBlock label="Whisper" hint="ex.: 'escreve devagar · há uma conversa possível'" value={dialogoWhisper} onChange={setDialogoWhisper} rows={1} />
         <div className="grid grid-cols-3 gap-3">
-          <FreeBlock label="Título antes" hint="ex: 'Se quiseres'" value={dialogoTAntes} onChange={setDialogoTAntes} rows={1} />
-          <FreeBlock label="Itálico cobre" hint="ex: 'falar'" value={dialogoTItalic} onChange={setDialogoTItalic} rows={1} />
-          <FreeBlock label="Título depois" hint="ex: ', escreve devagar.'" value={dialogoTDepois} onChange={setDialogoTDepois} rows={1} />
+          <FreeBlock label="Título antes" hint="ex.: 'Se quiseres'" value={dialogoTAntes} onChange={setDialogoTAntes} rows={1} />
+          <FreeBlock label="Itálico cobre" hint="ex.: 'falar'" value={dialogoTItalic} onChange={setDialogoTItalic} rows={1} />
+          <FreeBlock label="Título depois" hint="ex.: ', escreve devagar.'" value={dialogoTDepois} onChange={setDialogoTDepois} rows={1} />
         </div>
         <FreeBlock label="Texto descritivo" hint="parágrafo abaixo do título"
           value={dialogoTexto} onChange={(v) => { setDialogoTexto(v); setSaved(null); }} rows={3}
           placeholder="Não há tabelas nem pacotes…" />
-        <FreeBlock label="Texto do botão" hint="ex: 'Iniciar diálogo'" value={dialogoCta} onChange={setDialogoCta} rows={1} />
+        <FreeBlock label="Texto do botão" hint="ex.: 'Iniciar diálogo'" value={dialogoCta} onChange={setDialogoCta} rows={1} />
         <SaveRow id="dialogo" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("dialogo", {
             dialogoWhisper, dialogoTituloAntes: dialogoTAntes,
@@ -1429,12 +1429,12 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
       {/* ── Nota pessoal ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Nota pessoal (bloco creme final)</p>
-        <FreeBlock label="Frase principal (itálico grande)" hint="ex: 'Este sítio é o meu caderno aberto —'"
+        <FreeBlock label="Frase principal (itálico grande)" hint="ex.: 'Este sítio é o meu caderno aberto —'"
           value={notaL1} onChange={setNotaL1} rows={2} />
-        <FreeBlock label="Frase secundária (display menor)" hint="ex: 'sem clientes, sem pressa, só atenção ao que insiste em ficar.'"
+        <FreeBlock label="Frase secundária (display menor)" hint="ex.: 'sem clientes, sem pressa, só atenção ao que insiste em ficar.'"
           value={notaL2} onChange={setNotaL2} rows={2} />
-        <FreeBlock label="Assinatura" hint="ex: 'L.R. · Coimbra'" value={notaAutor} onChange={setNotaAutor} rows={1} />
-        <FreeBlock label="Whisper final" hint="ex: 'este sítio tem camadas. como tudo o que vale a pena.'" value={notaWhisper} onChange={setNotaWhisper} rows={1} />
+        <FreeBlock label="Assinatura" hint="ex.: 'L.R. · Coimbra'" value={notaAutor} onChange={setNotaAutor} rows={1} />
+        <FreeBlock label="Whisper final" hint="ex.: 'este sítio tem camadas. como tudo o que vale a pena.'" value={notaWhisper} onChange={setNotaWhisper} rows={1} />
         <SaveRow id="nota-pessoal" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("nota-pessoal", {
             notaPessoalLinha1: notaL1, notaPessoalLinha2: notaL2,
@@ -2023,7 +2023,7 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Abertura da página</p>
-        <FreeBlock label="Tagline" hint="ex: 'Diálogo · Coimbra'" value={tagline} onChange={(v) => { setTagline(v); setSaved(null); }} rows={1} />
+        <FreeBlock label="Tagline" hint="ex.: 'Diálogo · Coimbra'" value={tagline} onChange={(v) => { setTagline(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Texto de introdução" value={introText} onChange={(v) => { setIntroText(v); setSaved(null); }} rows={4} />
         <FreeBlock label="Nota de resposta" hint="a linha pequena abaixo" value={responseNote} onChange={(v) => { setResponseNote(v); setSaved(null); }} rows={1} />
         <SaveRow id="abertura" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("abertura", { tagline, introText, responseNote })} />
@@ -2044,8 +2044,8 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Contactos directos</p>
-        <FreeBlock label="Email" value={email} onChange={(v) => { setEmail(v); setSaved(null); }} rows={1} />
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Contactos diretos</p>
+        <FreeBlock label="E-mail" value={email} onChange={(v) => { setEmail(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Instagram" hint="com ou sem @" value={instagram} onChange={(v) => { setInstagram(v); setSaved(null); }} rows={1} />
         <SaveRow id="contactos" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("contactos", { email, instagram })} />
       </div>
@@ -2069,7 +2069,7 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Mensagem de confirmação (após envio)</p>
-        <FreeBlock label="Título" hint="ex: 'Recebido.'" value={confirmTitle} onChange={(v) => { setConfirmTitle(v); setSaved(null); }} rows={1} />
+        <FreeBlock label="Título" hint="ex.: 'Recebido.'" value={confirmTitle} onChange={(v) => { setConfirmTitle(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Texto de confirmação" value={confirmText} onChange={(v) => { setConfirmText(v); setSaved(null); }} rows={3} />
         <SaveRow id="confirm" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("confirm", { confirmTitle, confirmText })} />
       </div>
@@ -2105,7 +2105,7 @@ function PortfolioPageSection({ password, initial }: { password: string; initial
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Cabeçalho</p>
-        <FreeBlock label="Tagline" hint="ex: 'arquivo · quatro séries abertas'" value={headerTagline} onChange={(v) => { setHeaderTagline(v); setSaved(null); }} rows={1} />
+        <FreeBlock label="Tagline" hint="ex.: 'arquivo · quatro séries abertas'" value={headerTagline} onChange={(v) => { setHeaderTagline(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Frase em destaque" hint="a citação em itálico abaixo do título" value={headerQuote} onChange={(v) => { setHeaderQuote(v); setSaved(null); }} rows={3} />
         <SaveRow id="header" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("header", { headerTagline, headerQuote })} />
       </div>
@@ -2163,7 +2163,7 @@ function NotasPageSection({ password, initial }: { password: string; initial: No
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Cabeçalho da página</p>
-        <FreeBlock label="Label" hint="ex: 'campo' — aparece em itálico cobre acima do título" value={introLabel} onChange={(v) => { setIntroLabel(v); setSaved(null); }} rows={1} />
+        <FreeBlock label="Label" hint="ex.: 'campo' — aparece em itálico cobre acima do título" value={introLabel} onChange={(v) => { setIntroLabel(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Texto de intro" value={introText} onChange={(v) => { setIntroText(v); setSaved(null); }} rows={4} />
         <SaveRow id="intro" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("intro", { introLabel, introText })} />
       </div>
@@ -2306,7 +2306,7 @@ function ChromeSection({ password, initial }: { password: string; initial: Chrom
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Contactos & redes</p>
         <FreeBlock label="E-mail" hint="usado no menu e no rodapé" value={c.email} onChange={upd("email")} rows={1} />
-        <FreeBlock label="Instagram (sem @)" hint="ex: luisarosmanih" value={c.instagramHandle} onChange={upd("instagramHandle")} rows={1} />
+        <FreeBlock label="Instagram (sem @)" hint="ex.: luisarosmanih" value={c.instagramHandle} onChange={upd("instagramHandle")} rows={1} />
         <FreeBlock label="Localização (balão do Instagram)" value={c.locationLine} onChange={upd("locationLine")} rows={1} />
         <SaveRow id="contact" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("contact", ["email", "instagramHandle", "locationLine"])} />
       </div>

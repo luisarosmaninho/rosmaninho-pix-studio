@@ -50,14 +50,14 @@ export const Route = createFileRoute("/portfolio/$category")({
     const ogImage = ogImages[params.category] ?? "https://rosmaninhofotografia.pt/img/og-portfolio.jpg";
     return {
       meta: [
-        { title: `${cat?.title ?? "Colecção"} — Rosmaninho Fotografia` },
+        { title: `${cat?.title ?? "Coleção"} — Rosmaninho Fotografia` },
         { name: "description", content: cat?.description ?? "" },
-        { property: "og:title", content: `${cat?.title ?? "Colecção"} — Rosmaninho Fotografia` },
+        { property: "og:title", content: `${cat?.title ?? "Coleção"} — Rosmaninho Fotografia` },
         { property: "og:description", content: cat?.description ?? "" },
         { property: "og:type", content: "website" },
         { property: "og:url", content: `${BASE_URL}/portfolio/${params.category}` },
         { property: "og:image", content: ogImage },
-        { property: "og:image:alt", content: `${cat?.title ?? "Colecção"} — fotografia por Luísa Rosmaninho` },
+        { property: "og:image:alt", content: `${cat?.title ?? "Coleção"} — fotografia por Luísa Rosmaninho` },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:image", content: ogImage },
       ],
@@ -74,7 +74,7 @@ function NotFoundPage() {
       <SiteNav variant="solid" />
       <div className="flex items-center justify-center min-h-screen px-6">
         <div>
-          <p className="font-mono-label text-copper mb-6">Colecção não encontrada</p>
+          <p className="font-mono-label text-copper mb-6">Coleção não encontrada</p>
           <p className="font-display text-3xl md:text-5xl mb-10 leading-[1.1]">
             Esta série<br />
             <span className="font-italic-serif text-copper">não existe aqui</span>.
@@ -362,7 +362,7 @@ function CategoryPage() {
                 )}
                 <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-700" />
                 <div className="relative h-full flex flex-col justify-end p-8 text-cream">
-                  <p className="font-mono-label text-cream/40 text-[10px] uppercase tracking-[0.32em] mb-2">Colecção</p>
+                  <p className="font-mono-label text-cream/40 text-[10px] uppercase tracking-[0.32em] mb-2">Coleção</p>
                   <h3 className="font-display text-4xl">{c.title}</h3>
                 </div>
               </Link>

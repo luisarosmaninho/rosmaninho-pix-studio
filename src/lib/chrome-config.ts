@@ -62,7 +62,7 @@ export const CHROME_DEFAULTS: ChromeConfig = {
   footerContactHeading: "Contacto",
   footerCopyright: "Rosmaninho Fotografia",
   footerTagline: "Feito com luz, café e paciência",
-  footerBotanical: "rosmarinus officinalis · a planta que dá nome a tudo isto.",
+  footerBotanical: "Rosmarinus officinalis · a planta que dá nome a tudo isto.",
   footerSecret1: "algumas entradas não estão no menu. estão escondidas no nome.",
   footerSecret2: "este arquivo tem uma sala que não aparece na navegação.",
 };

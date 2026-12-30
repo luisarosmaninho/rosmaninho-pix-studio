@@ -31,7 +31,7 @@ export const journal: JournalEntry[] = [
       "Peço o espresso. Sento-me sem tirar o casaco — ainda não sei se fico. A câmara está dentro do saco e fica ali.",
       "Fico a olhar. A luz encontra o sítio dela sem que eu faça nada. As pessoas instalam-se nas cadeiras com a lentidão de quem não tem pressa de chegar a lado nenhum. A conversa da mesa ao lado ganha textura — não as palavras, mas o ritmo delas. O balcão, que à entrada parecia cenário, começa a parecer lugar. Há uma diferença entre as duas coisas que só se percebe quando acontece.",
       "Só quando isso acontece é que pego na câmara. Há qualquer coisa de quase cerimonial nesse gesto — tirar a máquina do saco depois de ter esperado o suficiente. Como se o lugar me tivesse finalmente dado licença.",
-      "Não sei se é superstição ou método. As fotografias de que mais gosto foram todas feitas depois de uma pausa longa. Depois de qualquer coisa quente. Depois de ter ficado quieta tempo suficiente para a adrenalina de chegar a algum sítio novo se dissolver e dar lugar a atenção simples.",
+      "Não sei se é superstição ou método. As fotografias de que mais gosto foram todas feitas depois de uma pausa longa. Depois de qualquer coisa quente. Depois de ter ficado quieta tempo suficiente para a adrenalina de chegar a algum sítio novo se dissolver e dar lugar a uma atenção simples.",
       "Vinte minutos. Às vezes trinta. É o tempo que o lugar precisa para me aceitar. Ou o tempo que eu preciso para aceitar o lugar. Não sei bem.",
     ],
     photoSrc: ovosMexidos,
@@ -59,7 +59,7 @@ export const journal: JournalEntry[] = [
     title: "A cidade tinha encolhido durante a noite",
     excerpt: "Fui à janela e Coimbra tinha só a metade de baixo. A outra metade tinha ido algures sem aviso, levada pela névoa com uma eficiência silenciosa.",
     body: [
-      "Acordei porque a luz era diferente. Mais branca. Mais quieta. Havia um silêncio que não é habitual nesta rua — não a ausência de som, mas uma qualidade diferente do que restava, como se os sons se tivessem envolto em algodão durante a noite.",
+      "Acordei porque a luz era diferente. Mais branca. Mais quieta. Havia um silêncio que não é habitual nesta rua — não a ausência de som, mas uma qualidade diferente do que restava, como se os sons se tivessem envolvido em algodão durante a noite.",
       "Fui à janela. Coimbra tinha encolhido. A metade de cima da cidade tinha desaparecido completamente — os telhados mais altos, as antenas, as cumeeiras que normalmente se veem da minha janela contra o céu. No seu lugar havia apenas branco espesso e imóvel.",
       "Subi. Há um miradouro perto de casa que normalmente não tem graça nenhuma — dá para estacionamentos e o topo de prédios que nunca foram bonitos. Com a névoa, tudo aquilo ganhou peso. A feiura tem o seu charme quando está meio escondida. O que não se vê completo torna-se misterioso por omissão.",
       "Fiz estas fotografias em silêncio. Sem música, sem ninguém ao telefone, sem a urgência habitual de registar depressa antes que desapareça. A névoa pede quietude em troca de se deixar fotografar. Cumpri — e ela ficou o tempo suficiente para eu perceber que não estava a fotografar a névoa. Estava a fotografar o que a névoa escondia ao escolher o que mostrar.",

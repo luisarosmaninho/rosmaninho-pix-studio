@@ -32,9 +32,9 @@ export const Route = createFileRoute("/contacto")({
 
 const schema = z.object({
   nome: z.string().trim().min(2, "Diz-me o teu nome, para saber a quem respondo.").max(100, "O nome está demasiado longo."),
-  email: z.string().trim().email("Este email parece incompleto — confirma-o, por favor.").max(255),
+  email: z.string().trim().email("Este email parece incompleto — confirma-o, por favor.").max(255, "Este email está demasiado longo."),
   assunto: z.string().optional(),
-  mensagem: z.string().trim().min(10, "Conta-me um pouco mais — pelo menos uma frase.").max(1500, "A mensagem passou dos 1500 caracteres; encurta-a um pouco."),
+  mensagem: z.string().trim().min(10, "Conta-me um pouco mais — pelo menos uma frase.").max(1500, "A mensagem passou dos 1 500 caracteres; encurta-a um pouco."),
 });
 
 function ContactoPage() {
@@ -212,7 +212,7 @@ function ContactoPage() {
                       id="mensagem"
                       name="mensagem"
                       rows={6}
-                      placeholder="Escreve o que te trouxe até aqui — uma imagem que ficou, um lugar, uma ideia, ou simplesmente algo que quiseres partilhar."
+                      placeholder="Escreve o que te trouxe até aqui — uma imagem que ficou, um lugar, uma ideia ou simplesmente algo que quiseres partilhar."
                       className="bg-transparent border-b border-foreground/20 py-3 text-base sm:text-sm text-foreground placeholder:text-foreground/30 focus:border-copper focus:outline-none transition-colors duration-500 resize-none leading-relaxed"
                       aria-invalid={errors.mensagem ? true : undefined}
                       aria-describedby={errors.mensagem ? "mensagem-error" : undefined}
@@ -241,11 +241,11 @@ function ContactoPage() {
               )}
             </AnimatePresence>
 
-            {/* Contactos directos */}
+            {/* Contactos diretos */}
             {!sent && (
               <div className="mt-16 pt-8 border-t border-foreground/10 flex flex-wrap gap-x-12 gap-y-4 text-sm">
                 <div>
-                  <p className="font-mono-label text-foreground/35 mb-1">Email directo</p>
+                  <p className="font-mono-label text-foreground/35 mb-1">E-mail direto</p>
                   <a href={`mailto:${texts.email}`} className="hover:text-copper transition-colors">
                     {texts.email}
                   </a>

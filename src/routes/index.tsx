@@ -358,7 +358,7 @@ function FilmLightbox({ index, frames, onClose, onPrev, onNext }: {
           <div className="flex items-center gap-4">
             <span className="font-mono-label text-copper/50 text-[9px] tracking-[0.4em]">{frame.n}</span>
             <span className="font-mono-label text-white/15 text-[9px]">·</span>
-            <span className="font-mono-label text-white/20 text-[9px] uppercase tracking-[0.3em]">35mm · ISO 400</span>
+            <span className="font-mono-label text-white/20 text-[9px] uppercase tracking-[0.3em]">35 mm · ISO 400</span>
           </div>
           <div className="flex gap-[10px] overflow-hidden">
             {Array.from({ length: 15 }).map((_, i) => (
@@ -633,7 +633,7 @@ function HomePage() {
       <Section className="px-6 md:px-12 py-16 md:py-32 bg-background">
         <div className="max-w-2xl mx-auto text-center">
           <p className="font-italic-serif text-2xl md:text-3xl text-foreground/55 leading-[1.6]">
-            "{homepageTexts.citacao}"
+            «{homepageTexts.citacao}»
           </p>
           <Whisper text={homepageTexts.citacaoWhisper} delay={1.6} className="mt-8 justify-center" />
           <p className="flex items-center justify-center gap-2.5 font-mono-label text-[9px] text-foreground/35 mt-10 lowercase tracking-[0.3em]">
@@ -799,10 +799,10 @@ function HomePage() {
       <Section className="px-6 md:px-12 py-24 md:py-48 bg-cream">
         <div className="max-w-3xl mx-auto text-center relative">
           <p className="font-italic-serif text-5xl md:text-6xl text-foreground/75 leading-[1.2]">
-            "{homepageTexts.notaPessoalLinha1}
+            «{homepageTexts.notaPessoalLinha1}
           </p>
           <p className="font-display text-2xl md:text-3xl text-foreground/50 mt-6 leading-relaxed">
-            {homepageTexts.notaPessoalLinha2}"
+            {homepageTexts.notaPessoalLinha2}»
           </p>
           <p className="font-mono-label text-foreground/30 mt-12 uppercase tracking-[0.4em]">{homepageTexts.notaPessoalAutor}</p>
           <p className="flex items-center justify-center gap-2.5 font-italic-serif text-sm text-foreground/50 mt-10 italic">
