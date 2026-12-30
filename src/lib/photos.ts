@@ -106,16 +106,16 @@ export const categories: Category[] = [
   {
     slug: "urbanas",
     title: "Urbanas",
-    description: "A cidade como coisa viva. Ruas, pontes, telhados — e tudo o que insiste em ficar.",
+    description: "A cidade como coisa viva. Ruas, pontes e fachadas no passo de todos os dias.",
     cover: "porto-street",
-    excerpt: "Observar a cidade é deixar que as ruas me mostrem o que os olhos distraídos já não veem.",
+    excerpt: "As ruas mostram-me o que os olhos distraídos já não veem.",
     intro: "Há dias em que saio de casa sem qualquer plano. Levo a máquina fotográfica porque já aprendi que as melhores imagens raramente aparecem quando as procuramos diretamente.",
     introBody: [
-      "Durante muito tempo pensei que fotografava ruas. Hoje percebo que fotografo pausas. Fotografo a luz que fica presa numa fachada durante alguns minutos. Fotografo cadeiras vazias à espera de alguém. Fotografo montras ainda apagadas antes de a cidade acordar. Fotografo sombras que aparecem e desaparecem sem pedir licença.",
+      "Durante muito tempo pensei que fotografava ruas. Hoje sei que fotografo o intervalo entre uma coisa e outra — e que esse intervalo se encontra a andar, entre Coimbra e o Porto.",
       "Gosto das cidades quando ainda estão distraídas. Quando não sentem necessidade de impressionar ninguém. Quando existem apenas porque existem.",
-      "Muitas destas fotografias nasceram em caminhadas longas por Coimbra, Porto e outros lugares que fui aprendendo a observar devagar. Algumas surgiram depois de um café. Outras apareceram enquanto esperava por nada em particular.",
-      "Com o tempo percebi que as cidades têm memória. Guardam histórias nas paredes, nos passeios, nas janelas e nos detalhes em que quase ninguém repara.",
-      "Esta coleção é uma tentativa de guardar essas pequenas permanências. Não a cidade dos postais. Mas a cidade vivida. A cidade que continua a existir quando ninguém está a olhar.",
+      "Muitas destas fotografias nasceram em caminhadas longas por Coimbra, Porto e outros lugares que fui aprendendo a conhecer a pé. Algumas surgiram depois de um café. Outras apareceram enquanto esperava por nada em particular.",
+      "Com o tempo percebi que as cidades têm memória. Guardam histórias nas paredes, nos passeios e nas janelas.",
+      "Esta coleção junta essas pequenas permanências. Não a cidade dos postais: a cidade vivida, a que continua quando ninguém está a olhar.",
     ],
     note: "Série em curso · Portugal",
     quote: "A cidade é um arquivo de gestos esquecidos.",
@@ -126,12 +126,12 @@ export const categories: Category[] = [
     title: "Natureza",
     description: "Água, luz, paisagem. O tempo lento dos lugares que não têm pressa de nada.",
     cover: "sunset-beach",
-    excerpt: "Observar a natureza é entender que a luz nunca é a mesma duas vezes.",
+    excerpt: "A luz nunca é a mesma duas vezes; a água também não.",
     intro: "Nem sempre procuro a natureza. Muitas vezes é ela que me encontra. Acontece quando decido parar junto ao rio durante mais alguns minutos. Quando a névoa demora a desaparecer.",
     introBody: [
-      "Talvez por isso nunca tenha sentido necessidade de procurar paisagens perfeitas. O que me interessa é a mudança. A água nunca é a mesma. O céu nunca regressa igual. As estações continuam o seu trabalho sem pedir autorização a ninguém.",
+      "Talvez por isso nunca tenha sentido necessidade de procurar paisagens sem falhas. O que me interessa é a mudança. A água nunca é a mesma. O céu nunca regressa igual. As estações continuam o seu trabalho sem pedir autorização a ninguém.",
       "Há qualquer coisa de profundamente tranquilizadora em observar algo que não precisa de nós para existir. Quando fotografo natureza sinto-me mais observadora do que autora. Estou apenas presente. Estou apenas ali.",
-      "Estas imagens nasceram dessa relação silenciosa com lugares onde o tempo parece andar mais devagar. Não procuram explicar a paisagem. Procuram permanecer junto dela durante mais alguns instantes.",
+      "Estas imagens nasceram dessa relação silenciosa com lugares onde o tempo parece andar a outro ritmo. Não procuram explicar a paisagem. Procuram permanecer junto dela durante mais alguns instantes.",
     ],
     note: "Série aberta · Norte e Centro de Portugal",
     quote: "A paisagem não precisa de ser perfeita para ser completa.",
@@ -140,15 +140,15 @@ export const categories: Category[] = [
   {
     slug: "retratos",
     title: "Retratos",
-    description: "Rostos, presença. O instante antes de alguém voltar a estar em guarda.",
+    description: "Rostos, presença. O segundo em que alguém se esquece da câmara.",
     cover: "retrato-sol",
     excerpt: "A maior dificuldade num retrato não é a luz, é o instante em que a pessoa deixa de representar e se mostra como é.",
-    intro: "Durante muito tempo tive receio de fotografar pessoas. As ruas não ficam nervosas. As árvores não se preocupam com a sua aparência. Os edifícios não perguntam se ficaram bem na fotografia.",
+    intro: "Fotografar pessoas sempre me intimidou um pouco. As ruas não ficam nervosas. As árvores não se preocupam com a sua aparência. Os edifícios não perguntam se ficaram bem na fotografia.",
     introBody: [
       "Mas foi precisamente isso que me fez gostar cada vez mais de retratos. O momento que mais me interessa não é a pose. Nem o sorriso. Nem a expressão ensaiada. É aquele segundo raro em que alguém se esquece da câmara.",
       "O instante em que deixa de representar uma versão de si próprio e regressa simplesmente a quem é. É aí que encontro as fotografias de que mais gosto.",
       "Cada retrato é um encontro. Uma conversa silenciosa. Uma troca de atenção entre quem fotografa e quem é fotografado. Talvez seja por isso que nenhum retrato é apenas sobre a outra pessoa. Há sempre um pouco de mim dentro da fotografia também.",
-      "Esta coleção reúne precisamente esses encontros. Pequenos momentos de presença guardados no tempo.",
+      "Esta coleção reúne precisamente esses encontros. Pequenos momentos de presença que não se repetem.",
     ],
     note: "Série de autor · Portugal",
     quote: "Fotografar alguém é uma forma de atenção.",
@@ -157,15 +157,15 @@ export const categories: Category[] = [
   {
     slug: "iguarias",
     title: "Iguarias",
-    description: "Mesas, texturas. O instante antes do primeiro garfo.",
+    description: "Mesas, texturas e o ritual de ficar à mesa.",
     cover: "cafe-matcha",
     excerpt: "Entre a escolha dos ingredientes e o prato final, há um ritual que merece ser fotografado e saboreado.",
     intro: "Sempre gostei de lugares onde as pessoas ficam mais tempo do que era necessário. Talvez seja por isso que gosto tanto de cafés. Talvez seja por isso que muitas das minhas fotografias nascem à volta de mesas.",
     introBody: [
       "Um café nunca é apenas um café. Um matcha nunca é apenas um matcha. Uma refeição nunca é apenas comida. São pausas. São conversas. São momentos em que o relógio abranda sem que ninguém repare.",
       "Grande parte das memórias que guardo estão associadas a uma mesa, uma janela, uma chávena ou uma conversa que durou mais do que o previsto. Quando fotografo estes momentos não estou a fotografar apenas sabores. Estou a fotografar permanência.",
-      "Estou a fotografar os pequenos rituais que dão forma aos dias. O vapor que desaparece. A luz que entra pela janela. As cadeiras vazias depois de todos terem ido embora. As mãos pousadas sobre a mesa.",
-      "No fundo, esta coleção fala da mesma coisa que todas as outras. Do tempo. E da tentativa de guardar alguns dos seus momentos antes que desapareçam.",
+      "Estou a fotografar os pequenos rituais que dão forma aos dias. O vapor que desaparece. A luz que entra pela janela. As mesas já vazias depois de todos terem ido embora. As mãos pousadas sobre a mesa.",
+      "No fundo, esta coleção fala da mesma coisa que todas as outras. De ficar à mesa mais tempo do que era preciso.",
     ],
     note: "Série de gastronomia · trabalho comercial e pessoal",
     quote: "A comida é a única arte que desaparece ao ser apreciada.",
@@ -218,10 +218,10 @@ export const photos: Photo[] = [
   {
     id: "arco-coimbra",
     src: arcoCoimbra,
-    title: "Passar sem pedir licença",
+    title: "Passar a pertencer",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Toda a cidade antiga teve uma porta onde se decidia quem entrava e quem ficava de fora. Hoje passa-se sem pedir licença, mas a pedra continua a lembrar o tempo das muralhas.", conditions: "manhã · pedra molhada · inverno" },
+    meta: { description: "Toda a cidade antiga teve uma porta onde se decidia quem entrava e quem ficava de fora. Hoje passa-se livremente, mas a pedra continua a lembrar o tempo das muralhas.", conditions: "manhã · pedra molhada · inverno" },
   },
   {
     id: "village-alley",
@@ -234,7 +234,7 @@ export const photos: Photo[] = [
   {
     id: "stone-village",
     src: stoneVillage,
-    title: "A pedra guarda melhor",
+    title: "Casa a casa",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Recebeu foral ainda na Idade Média e aprendeu a durar longe de tudo, entre feiras, rebanhos e invernos compridos. Quem aqui vive sabe que a pedra guarda melhor do que a pressa." },
@@ -242,7 +242,7 @@ export const photos: Photo[] = [
   {
     id: "farol-peniche",
     src: farolPeniche,
-    title: "Vigiar sem sair do sítio",
+    title: "Acordado para os outros",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Primeiro foi defesa contra piratas, séculos depois ganhou uma luz para avisar quem vinha do mar. Há lugares que passam a vida a vigiar os outros sem nunca sair do sítio.", conditions: "vento forte · mar agitado" },
@@ -282,7 +282,7 @@ export const photos: Photo[] = [
   {
     id: "porto-ribeira",
     src: portoRibeira,
-    title: "Viver com o rio à porta",
+    title: "Quem mora, navega",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Casas estreitas e altas nasceram para caber junto ao cais, onde mercadorias, peixe e notícias chegavam pela água. Morar aqui sempre foi viver com o rio à porta.", conditions: "névoa leve · manhã cedo" },
@@ -316,7 +316,7 @@ export const photos: Photo[] = [
   {
     id: "queda-agua",
     src: quedaAgua,
-    title: "Nem toda a água tem a mesma pressa",
+    title: "Nem todos chegamos juntos",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Nem toda a água tem a mesma pressa, mesmo quando passa pelo mesmo sítio. Fiquei entre o ruído e a calma, a perceber que também nós mudamos de ritmo sem mudar de lugar." },
@@ -385,7 +385,7 @@ export const photos: Photo[] = [
     title: "A meio de uma frase",
     category: "retratos",
     orientation: "landscape",
-    meta: { description: "Estava a meio de uma frase quando a luz chegou e interrompeu tudo, sem pedir licença. Guardei esse instante porque algumas pessoas só se revelam assim: distraídas, antes de voltarem a compor-se." },
+    meta: { description: "Estava a meio de uma frase quando a luz chegou e interrompeu tudo, sem avisar. Guardei esse instante porque algumas pessoas só se revelam assim: distraídas, antes de voltarem a compor-se." },
   },
 
   // Iguarias
@@ -400,10 +400,10 @@ export const photos: Photo[] = [
   {
     id: "risotto-courgette",
     src: risottoCourgette,
-    title: "Parar, respirar, continuar",
+    title: "Ficar mais cinco minutos",
     category: "iguarias",
     orientation: "landscape",
-    meta: { description: "Há pausas que sabem a conforto e a tempo finalmente sem pressa, mesmo quando o dia continua lá fora. Esta ficou guardada pelo calor simples de parar, respirar e só depois continuar." },
+    meta: { description: "Há pausas que sabem a conforto e a tempo finalmente largo, mesmo quando o dia continua lá fora. Esta ficou guardada pelo calor simples de parar, respirar e só depois continuar." },
   },
   {
     id: "sandes-ribs",
@@ -424,10 +424,10 @@ export const photos: Photo[] = [
   {
     id: "ovos-mexidos",
     src: ovosMexidos,
-    title: "Começos sem grandes planos",
+    title: "Manhã sem mapa",
     category: "iguarias",
     orientation: "landscape",
-    meta: { description: "Alguns começos não precisam de grandes planos para ficarem na memória. Basta uma mesa sem pressa, luz boa e aquela sensação rara de que o dia ainda pode ser qualquer coisa." },
+    meta: { description: "Alguns começos não precisam de grandes planos para ficarem na memória. Basta uma mesa, luz boa e aquela sensação rara de que o dia ainda pode ser qualquer coisa." },
   },
   {
     id: "cafe-matcha",
@@ -435,7 +435,7 @@ export const photos: Photo[] = [
     title: "Antes de alguém tocar",
     category: "iguarias",
     orientation: "landscape",
-    meta: { description: "Antes de alguém tocar em seja o que for, há um instante perfeito de expectativa. É aí que as mesas guardam as conversas que ainda vão acontecer e o tempo abranda sem avisar." },
+    meta: { description: "Antes de alguém tocar em seja o que for, há um instante de expectativa intacta. É aí que as mesas guardam as conversas que ainda vão acontecer e o tempo abranda sem avisar." },
   },
 
   // Novas urbanas
@@ -574,7 +574,7 @@ export const photos: Photo[] = [
   {
     id: "porto-douro-barca",
     src: portoDouroBarca,
-    title: "Feita para quem chega",
+    title: "Ainda se chega assim",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Já na Idade Média se descarregava peixe neste cais, entre gritos, redes e o cheiro salgado da manhã. A cidade continua a parecer feita para quem chega." },
@@ -582,7 +582,7 @@ export const photos: Photo[] = [
   {
     id: "rua-figura",
     src: ruaFigura,
-    title: "Espera, parte ou apenas passa",
+    title: "Não cheguei a saber",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Às vezes, uma presença distante muda uma rua inteira sem dizer uma palavra. Fotografei esse segundo em que ainda não sabemos se alguém espera, se parte, ou se apenas passa devagar." },
@@ -598,7 +598,7 @@ export const photos: Photo[] = [
   {
     id: "dom-luis-douro",
     src: domLuisDouro,
-    title: "Duas velocidades, um só arco",
+    title: "Segurar sem apertar",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Dois tabuleiros, duas velocidades, um só arco de ferro a segurar a travessia desde o século XIX. Há engenharia que, com o tempo, se torna simplesmente paisagem do coração." },
@@ -648,7 +648,7 @@ export const photos: Photo[] = [
   {
     id: "mar-vasto",
     src: marVasto,
-    title: "Vagas sempre novas",
+    title: "Voltar sem ser o mesmo",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "As vagas chegam sempre novas a uma costa feita de vidas antigas. Nas rochas jurássicas dormem conchas enroladas de animais que nadaram aqui há mais de cem milhões de anos." },
@@ -664,7 +664,7 @@ export const photos: Photo[] = [
   {
     id: "mar-edificio",
     src: marEdificio,
-    title: "Quando a indústria se cala",
+    title: "Depois das mãos",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "O silêncio de agora esconde um passado de trabalho junto às ondas. Durante gerações, tirou-se carvão da encosta e fez-se cal da pedra, até a indústria se calar." },
@@ -680,7 +680,7 @@ export const photos: Photo[] = [
   {
     id: "costa-vila",
     src: costaVila,
-    title: "Entre a terra e o mar",
+    title: "Trabalhar dos dois lados",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Antes das casas de férias, já havia quem vivesse entre a terra e o mar. Pescava-se a partir da praia e cultivava-se o vale, com o pinhal a segurar as areias." },
@@ -688,7 +688,7 @@ export const photos: Photo[] = [
   {
     id: "costa-floresta",
     src: costaFloresta,
-    title: "Água doce escondida",
+    title: "O chão também bebe",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Entre o mar e os campos, as dunas guardam água doce escondida. Nas depressões da areia nasceram lagoas, e o pinhal plantado à volta ajudou a fixar este chão instável." },
@@ -698,7 +698,7 @@ export const photos: Photo[] = [
   {
     id: "fabrica-cabo",
     src: fabricaCabo,
-    title: "O único ruído constante",
+    title: "Agora ouve-se tudo",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Houve carvão debaixo desta terra e, mais tarde, uma fábrica a aproveitar o que o cabo escondia. Quando a indústria cala, o mar volta a ser o único ruído constante." },
@@ -706,7 +706,7 @@ export const photos: Photo[] = [
   {
     id: "farol-entrada",
     src: farolEntrada,
-    title: "A companhia da própria luz",
+    title: "Guardar quem não conheço",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Construído já no século XX e automático há décadas, este farol dispensou quem o guardava todas as noites. Há casas cuja única companhia, agora, é a própria luz." },

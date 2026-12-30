@@ -242,7 +242,7 @@ function CategoryPage() {
               className="flex flex-col gap-3 md:min-w-[220px]">
               <div className="h-px bg-cream/15 w-full" />
               <div className="flex justify-between font-mono-label text-cream/35 gap-8">
-                <span>{pics.length} fotografias</span><span>arquivo de instantes</span>
+                <span>{pics.length} fotografias</span>
               </div>
               <div className="flex justify-between font-mono-label text-cream/35 gap-8">
                 <span>Luísa Rosmaninho</span><span>Portugal</span>

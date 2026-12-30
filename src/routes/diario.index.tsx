@@ -88,7 +88,7 @@ function JournalIndex() {
       {/* ── Abertura ── */}
       <section className="px-6 md:px-12 pt-32 md:pt-48 pb-16 max-w-4xl mx-auto">
         <motion.div variants={fadeUp} initial="hidden" animate="show" className="max-w-3xl">
-          <p className="font-mono-label text-copper/50 mb-4 tracking-[0.38em] uppercase text-[10px]">caderno de matcha</p>
+          <p className="font-mono-label text-copper/50 mb-4 tracking-[0.38em] uppercase text-[10px]">diário</p>
           <h1 className="font-display text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.92] tracking-tight">
             Caderno<br />
             <span className="font-italic-serif text-copper">de Matcha</span>.

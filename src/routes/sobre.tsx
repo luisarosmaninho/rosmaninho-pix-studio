@@ -90,7 +90,7 @@ function SobrePage() {
             </div>
             <div className="h-px bg-foreground/15 w-full" />
             <p className="font-italic-serif text-foreground/35 text-base mt-2">
-              «só atenção ao que insiste em ficar»
+              «a pé, quase sempre»
             </p>
           </div>
         </motion.div>
@@ -143,7 +143,6 @@ function SobrePage() {
           <Fade delay={0.15}>
             <p className="text-foreground/68 leading-relaxed mb-5">{sobreTexts.secaoVerdadeirasTexto1}</p>
             <p className="text-foreground/68 leading-relaxed">{sobreTexts.secaoVerdadeirasTexto2}</p>
-            <Whisper text="a câmara ensinou-me a olhar antes de disparar" delay={1.5} style="italic" className="mt-8" />
           </Fade>
         </div>
       </section>
@@ -158,7 +157,6 @@ function SobrePage() {
             </p>
             <p className="text-cream/65 leading-relaxed">{sobreTexts.secaoDetalheTexto1}</p>
             <p className="text-cream/65 leading-relaxed">{sobreTexts.secaoDetalheTexto2}</p>
-            <WhisperLight text="muita gente nunca irá reparar · eu reparo" delay={1.8} style="italic" className="mt-8" />
           </Fade>
           <Fade delay={0.2} className="md:col-span-6">
             <div className="hover-zoom relative aspect-[4/5] overflow-hidden">
@@ -211,7 +209,7 @@ function SobrePage() {
       <Fade className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <p className="font-mono-label text-copper mb-10">§ 04 — As séries</p>
         <p className="font-display text-4xl md:text-6xl leading-[1.05] mb-16 max-w-3xl">
-          {categories.length === 4 ? "Quatro séries paralelas." : "Séries paralelas."}<br /><span className="font-italic-serif text-copper">Nenhuma fechada.</span>
+          {categories.length === 4 ? "Quatro séries paralelas." : "Séries paralelas."}<br /><span className="font-italic-serif text-copper">Todas em curso.</span>
         </p>
         {categories.length === 0 && (
           <p className="font-italic-serif italic text-foreground/55 leading-relaxed mb-10">
@@ -235,7 +233,7 @@ function SobrePage() {
           </Link>
         </div>
         <p className="text-foreground/68 leading-relaxed max-w-3xl mt-16">
-          Nasceu de uma vontade simples: criar algo que se <span className="font-italic-serif text-copper">sinta</span> mais do que se veja. A fotografia aqui não serve para mostrar como um momento parecia. Serve para guardar como ele se <em>sentia</em>. Não é um portefólio comercial — é onde as séries vivem enquanto crescem.
+          Nasceu de uma vontade simples: criar algo que se <span className="font-italic-serif text-copper">sinta</span> mais do que se veja. A fotografia aqui não serve para mostrar como um momento parecia. Serve para voltar a como ele se <em>sentia</em>. Não é um portefólio comercial — é onde as séries vivem enquanto crescem.
         </p>
       </Fade>
 
@@ -369,7 +367,7 @@ function SobrePage() {
         className="px-6 md:px-12 py-32 text-center max-w-2xl mx-auto">
         <p className="font-italic-serif text-5xl text-copper mb-10">—</p>
         <p className="text-foreground/60 leading-relaxed text-lg">
-          Se algo aqui te ficou, escreve. Não há formulários nem preços. Há uma conversa possível, sobre uma imagem ou um lugar.
+          Se algo aqui te ficou, escreve. Gosto de saber onde as imagens foram parar.
         </p>
         <Link to="/contacto"
           className="mt-12 inline-block border border-foreground/30 text-foreground px-10 py-4 text-[11px] uppercase tracking-[0.28em] hover:bg-copper hover:border-copper hover:text-cream transition-all duration-500">

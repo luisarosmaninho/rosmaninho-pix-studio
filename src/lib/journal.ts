@@ -57,7 +57,7 @@ export const journal: JournalEntry[] = [
     slug: "telhados-com-nevoa",
     date: "2026-02-03",
     title: "A cidade tinha encolhido durante a noite",
-    excerpt: "Fui à janela e Coimbra tinha só a metade de baixo. A outra metade tinha ido algures sem aviso, levada pela névoa com uma eficiência silenciosa.",
+    excerpt: "Acordei com uma luz mais branca e um silêncio estranho: Coimbra tinha encolhido durante a noite.",
     body: [
       "Acordei porque a luz era diferente. Mais branca. Mais quieta. Havia um silêncio que não é habitual nesta rua — não a ausência de som, mas uma qualidade diferente do que restava, como se os sons se tivessem envolvido em algodão durante a noite.",
       "Fui à janela. Coimbra tinha encolhido. A metade de cima da cidade tinha desaparecido completamente — os telhados mais altos, as antenas, as cumeeiras que normalmente se veem da minha janela contra o céu. No seu lugar havia apenas branco espesso e imóvel.",
@@ -65,7 +65,7 @@ export const journal: JournalEntry[] = [
       "Fiz estas fotografias em silêncio. Sem música, sem ninguém ao telefone, sem a urgência habitual de registar depressa antes que desapareça. A névoa pede quietude em troca de se deixar fotografar. Cumpri — e ela ficou o tempo suficiente para eu perceber que não estava a fotografar a névoa. Estava a fotografar o que a névoa escondia ao escolher o que mostrar.",
     ],
     photoSrc: telhadosNevoa,
-    photoTitle: "Telhados que descem devagar",
+    photoTitle: "Coimbra pela metade",
     relatedCategory: "urbanas",
   },
   {
@@ -87,7 +87,7 @@ export const journal: JournalEntry[] = [
     slug: "retrato-na-esplanada",
     date: "2025-09-06",
     title: "Cinco da tarde de setembro",
-    excerpt: "Ela estava com o olhar algures à minha esquerda — naquele estado de presença ausente que só acontece quando se está bem com alguém e não há necessidade de encher o silêncio.",
+    excerpt: "O café tinha esfriado e a conversa já não precisava de frases completas. Foi aí que a luz mudou.",
     body: [
       "Estávamos na esplanada há já algum tempo. O café tinha esfriado. A conversa tinha chegado àquele ritmo lento que não é o fim da conversa — é a conversa depois da conversa, a que não precisa de frases completas para existir.",
       "A luz mudou. Às cinco da tarde de setembro a luz muda de uma forma que não acontece noutro mês — fica dourada com uma urgência específica, como se soubesse que em outubro já não vai ter autorização para este ângulo. Caía de lado, cansada mas insistente. Peguei na câmara sem dizer nada.",

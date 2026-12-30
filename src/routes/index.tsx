@@ -45,14 +45,10 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: async () => {
-    const { getNesteMomento, MOMENTO_DEFAULT } = await import("@/lib/momento-fns");
     const { getHomepageTexts, HOMEPAGE_DEFAULTS } = await import("@/lib/content-fns");
     // .catch() ensures SSR never hangs if the DB is slow/unavailable on cold start
-    const [momento, homepageTexts] = await Promise.all([
-      getNesteMomento().catch(() => MOMENTO_DEFAULT),
-      getHomepageTexts().catch(() => HOMEPAGE_DEFAULTS),
-    ]);
-    return { momento, homepageTexts };
+    const homepageTexts = await getHomepageTexts().catch(() => HOMEPAGE_DEFAULTS);
+    return { homepageTexts };
   },
   component: HomePage,
 });
@@ -80,14 +76,14 @@ function Section({ children, className = "" }: { children: React.ReactNode; clas
    Sala de revelação — torch effect
    ───────────────────────────────────────────── */
 const darkroomPool: { src: string; caption: string; location: string }[] = [
-  { src: mondegoFigura,    caption: "Uma pedra para ficar",                      location: "Natureza"   },
-  { src: portoRibeira,     caption: "Viver com o rio à porta",          location: "Urbanas" },
-  { src: farolPeniche,     caption: "Vigiar sem sair do sítio",                  location: "Urbanas" },
-  { src: arcoCoimbra,      caption: "Passar sem pedir licença",              location: "Urbanas" },
-  { src: retratoSol,       caption: "A meio de uma frase",                      location: "Retrato · exterior"   },
-  { src: ribeiroMusgo,     caption: "O que existe só para quem se agacha",       location: "Ribeiro · interior"   },
-  { src: retratoEsplanada, caption: "Sem ter de estar em lado nenhum",            location: "Esplanada · verão"    },
-  { src: coimbraSkyline,   caption: "Mais céu do que cidade",                    location: "Urbanas"   },
+  { src: mondegoFigura,    caption: "",                      location: "Natureza"   },
+  { src: portoRibeira,     caption: "",          location: "Urbanas" },
+  { src: farolPeniche,     caption: "",                  location: "Urbanas" },
+  { src: arcoCoimbra,      caption: "",              location: "Urbanas" },
+  { src: retratoSol,       caption: "",                      location: "Retrato · exterior"   },
+  { src: ribeiroMusgo,     caption: "",       location: "Ribeiro · interior"   },
+  { src: retratoEsplanada, caption: "",            location: "Esplanada · verão"    },
+  { src: coimbraSkyline,   caption: "",                    location: "Urbanas"   },
 ];
 
 function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: string; images?: string[] }) {
@@ -227,7 +223,7 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
         suppressHydrationWarning
       >
         <p className="font-mono-label text-copper/90 text-[9px] uppercase tracking-[0.4em] mb-1">{photo.location}</p>
-        <p className="font-display text-cream/80 text-xl md:text-2xl">{photo.caption}</p>
+        {photo.caption ? <p className="font-display text-cream/80 text-xl md:text-2xl">{photo.caption}</p> : null}
       </motion.div>
     </section>
   );
@@ -235,12 +231,12 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
 
 
 const filmFrames = [
-  { src: arcoCoimbra,       n: "01A", title: "Passar sem pedir licença",              cat: "Urbanas"   },
+  { src: arcoCoimbra,       n: "01A", title: "Passar a pertencer",              cat: "Urbanas"   },
   { src: retratoSol,        n: "02A", title: "A meio de uma frase",           cat: "Retratos"  },
   { src: ribeiroMusgo,      n: "03A", title: "O que existe só para quem se agacha",  cat: "Natureza"  },
-  { src: risottoCourgette,  n: "04A", title: "Parar, respirar, continuar",                cat: "Iguarias"  },
-  { src: portoRibeira,      n: "05A", title: "Viver com o rio à porta",                       cat: "Urbanas"   },
-  { src: farolPeniche,      n: "06A", title: "Vigiar sem sair do sítio",                            cat: "Urbanas"   },
+  { src: risottoCourgette,  n: "04A", title: "Ficar mais cinco minutos",                cat: "Iguarias"  },
+  { src: portoRibeira,      n: "05A", title: "Quem mora, navega",                       cat: "Urbanas"   },
+  { src: farolPeniche,      n: "06A", title: "Acordado para os outros",                            cat: "Urbanas"   },
   { src: retratoEsplanada,  n: "07A", title: "Sem ter de estar em lado nenhum",       cat: "Retratos"  },
   { src: cafeMatcha,        n: "08A", title: "Antes de alguém tocar",             cat: "Iguarias"  },
 ];
@@ -396,7 +392,7 @@ function FilmLightbox({ index, frames, onClose, onPrev, onNext }: {
 }
 
 function HomePage() {
-  const { momento, homepageTexts } = Route.useLoaderData();
+  const { homepageTexts } = Route.useLoaderData();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const frames = filmFrames.map((f, i) => ({ ...f, src: homepageTexts.filmFramesImages?.[i] || f.src }));
@@ -609,9 +605,6 @@ function HomePage() {
                   <h3 className="font-display text-[clamp(3rem,6vw,5rem)] leading-[0.9] tracking-tight">
                     {c.title}<span className="font-italic-serif text-copper">.</span>
                   </h3>
-                  <p className="mt-6 text-foreground/55 leading-relaxed text-base font-italic-serif italic max-w-sm">
-                    {c.excerpt}
-                  </p>
                   <Link
                     to="/portfolio/$category"
                     params={{ category: c.slug }}
@@ -727,14 +720,14 @@ function HomePage() {
       {/* ============ SALA DE REVELAÇÃO ============ */}
       <DarkroomReveal hint={homepageTexts.salaHint} subhint={homepageTexts.salaSubhint} images={homepageTexts.darkroomImages} />
 
-      {/* ============ DIÁRIO — última entrada em destaque ============ */}
+      {/* ============ DIÁRIO — entrada em destaque ============ */}
       <Section className="px-6 md:px-12 py-20 md:py-40 bg-foreground text-cream">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
           <div className="md:col-span-7 hover-zoom warm-tone aspect-[4/3] relative">
             <img {...imgProps(latestEntry.photoSrc, "(min-width: 768px) 58vw, 100vw")} alt={latestEntry.photoTitle} className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           <div className="md:col-span-5">
-            <p className="font-mono-label text-copper mb-6">§ 04 — Diário · última entrada</p>
+            <p className="font-mono-label text-copper mb-6">§ 04 — Diário</p>
             <h2 className="font-display text-5xl md:text-6xl lg:text-7xl text-cream leading-[0.98]">
               {latestEntry.title}
             </h2>
@@ -753,30 +746,11 @@ function HomePage() {
         </div>
       </Section>
 
-      {/* ============ NESTE MOMENTO ============ */}
-      <Section className="px-6 md:px-12 py-16 md:py-20 bg-background border-t border-foreground/8">
-        <div className="max-w-5xl mx-auto">
-          <p className="font-mono-label text-copper/60 mb-8 text-[9px] tracking-[0.45em] uppercase">neste momento</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-foreground/10">
-            {[
-              { label: "a ler", nota: momento.aLer },
-              { label: "à escuta", nota: momento.aEscutar },
-              { label: "a fotografar", nota: momento.aFotografar },
-              { label: "a pensar em", nota: momento.aPensarEm },
-            ].map((item) => (
-              <div key={item.label} className="bg-background px-6 py-6">
-                <p className="font-mono-label text-copper/40 text-[9px] tracking-[0.38em] uppercase mb-3">{item.label}</p>
-                <p className="text-foreground/50 text-sm leading-relaxed">{item.nota}</p>
-              </div>
-            ))}
-          </div>
-          <p className="flex items-center justify-center gap-2.5 font-italic-serif text-sm text-foreground/45 mt-10 italic">
-            <BotanicalMark size={12} className="text-foreground/65" />
-            alguns arquivos só se revelam a quem sabe o nome certo.
-            <BotanicalMark size={12} className="text-foreground/65" />
-          </p>
-        </div>
-      </Section>
+      <p className="flex items-center justify-center gap-2.5 font-italic-serif text-sm text-foreground/45 py-10 italic">
+        <BotanicalMark size={12} className="text-foreground/65" />
+        alguns arquivos só se revelam a quem sabe o nome certo.
+        <BotanicalMark size={12} className="text-foreground/65" />
+      </p>
 
       {/* ============ DIÁLOGO ============ */}
       <Section className="px-6 md:px-12 py-24 md:py-44 bg-background">

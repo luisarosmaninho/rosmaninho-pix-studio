@@ -82,7 +82,7 @@ export const notas: Nota[] = [
   },
   {
     id: "luz-fresta",
-    text: "Uma fresta de dois centímetros num estore partido iluminou o chão de uma forma que me deixou parada durante minutos. Era uma faixa de luz perfeita — com bordas nítidas, ângulo preciso, poeira visível dentro dela. A arquitetura não planeou aquilo. O tempo e o descuido fizeram.",
+    text: "Uma fresta de dois centímetros num estore partido iluminou o chão de uma forma que me deixou parada durante minutos. Era uma faixa de luz exata — com bordas nítidas, ângulo preciso, poeira visível dentro dela. A arquitetura não planeou aquilo. O tempo e o descuido fizeram.",
     tag: "luz",
     size: "large",
   },
@@ -153,14 +153,8 @@ export const notas: Nota[] = [
     size: "large",
   },
   {
-    id: "olhar-janela",
-    text: "Passei uma tarde inteira a olhar pela janela sem fotografar nada. Não foi tempo perdido. Foi o tipo de pesquisa que não tem resultado imediato mas que muda a forma como o olho funciona depois.",
-    tag: "olhar",
-    size: "small",
-  },
-  {
     id: "luz-manha-lenta",
-    text: "Há uma luz de manhã que só existe se não tiveres pressa nenhuma. Começa devagar do lado errado da janela, entra de lado sem pedir licença, aquece as coisas na ordem errada. Já a perdi muitas vezes por ter algum sítio onde estar às nove.",
+    text: "Há uma luz de manhã que só existe se não tiveres pressa nenhuma. Começa devagar do lado errado da janela, entra de lado, sem bater à porta, aquece as coisas na ordem errada. Já a perdi muitas vezes por ter algum sítio onde estar às nove.",
     tag: "luz",
     size: "medium",
   },
@@ -169,12 +163,6 @@ export const notas: Nota[] = [
     text: "Vi um gato preto sentado num estore de cortiço aberto, completamente imóvel, olhando para um ponto que eu não conseguia localizar. Havia na sua postura uma concentração que envergonhava qualquer coisa que eu tivesse feito naquele dia. Não tirei fotografia — teria perturbado algo que não me pertencia.",
     tag: "cidade",
     size: "medium",
-  },
-  {
-    id: "silencio-matcha",
-    text: "Com o matcha quente nas mãos, tudo fica mais lento. A conversa abranda. O pensamento desfaz-se. Acho que é esse o ponto — não o sabor, mas o que o sabor autoriza.",
-    tag: "silêncio",
-    size: "fragment",
   },
   {
     id: "tempo-livros",
@@ -235,18 +223,6 @@ export const notas: Nota[] = [
     text: "Caminhei durante três horas sem destino definido. A câmara ficou nas costas quase todo o tempo. O olho foi sozinho, a aprender o terreno sem a pressão de ter de trazer alguma coisa para mostrar.",
     tag: "silêncio",
     size: "medium",
-  },
-  {
-    id: "luz-antes-do-clique",
-    text: "O momento antes do clique tem uma qualidade própria — suspensão, atenção total, consciência de que este segundo específico não vai repetir-se. É o único momento em que estou completamente presente.",
-    tag: "luz",
-    size: "medium",
-  },
-  {
-    id: "tempo-espera-certa",
-    text: "Aprendi que esperar não é passivo. É uma forma de trabalho que o mundo não reconhece como trabalho — e por isso quem espera parece sempre que não está a fazer nada importante.",
-    tag: "tempo",
-    size: "fragment",
   },
 ];
 
