@@ -50,8 +50,8 @@ export const CHROME_DEFAULTS: ChromeConfig = {
 
   footerBrand: "Rosmaninho",
   footerDescription:
-    "Um arquivo lento de imagens e notas — urbanas, natureza, retratos e iguarias. Feito devagar, em Coimbra.",
-  footerEst: "est. 2020 · Coimbra · Portugal",
+    "Um arquivo de instantes — imagens e notas — urbanas, natureza, retratos e iguarias. Feito devagar, em Coimbra.",
+  footerEst: "Coimbra · Portugal",
   footerNavHeading: "Navegação",
   footerLinkInicio: "Início",
   footerLinkAutora: "Autora",

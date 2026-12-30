@@ -4,7 +4,7 @@ import VideoTemplate from "@/components/video/VideoTemplate";
 export const Route = createFileRoute("/video")({
   head: () => ({
     meta: [
-      { title: "Rosmaninho Fotografia — Arquivo Lento" },
+      { title: "Rosmaninho Fotografia — Arquivo de instantes" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

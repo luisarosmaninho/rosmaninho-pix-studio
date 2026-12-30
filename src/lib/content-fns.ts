@@ -341,7 +341,7 @@ export const CONTACTO_DEFAULTS: ContactoConfig = {
   footerLine2: "se souberes o nome certo, o arquivo abre-se.",
   footerLine3: "escrever aqui não é a única forma de entrar.",
   confirmTitle: "Recebido.",
-  confirmText: "Fica descansado — li com atenção. Volto a ti em breve, por email, sem pressa.",
+  confirmText: "Está guardado — li com atenção. Volto a ti em breve, por email, sem pressa.",
   sidebarImage: "",
 };
 
@@ -685,16 +685,16 @@ export const HOMEPAGE_DEFAULTS: HomepageConfig = {
   autoraImage: "",
   darkroomImages: [],
   filmFramesImages: [],
-  heroTagline: "Arquivo lento · Coimbra",
-  heroHeadlinePart1: "Onde o tempo",
-  heroHeadlineItalicWord: "para",
-  heroHeadlinePart2: ", e a emoção fica.",
+  heroTagline: "ARQUIVO DE INSTANTES",
+  heroHeadlinePart1: "O mundo por",
+  heroHeadlineItalicWord: "dentro",
+  heroHeadlinePart2: " da lente.",
   heroSubtitle: "Guardar o que o tempo leva, um instante de cada vez. Por Luísa Rosmaninho.",
-  archiveWhisper: "arquivo lento · Coimbra · MMXX —",
+  archiveWhisper: "arquivo de instantes · Coimbra —",
   coordinatesWhisper: "40°12′N · 8°25′O",
   heroVolumeLabel: "N.º 001 · Vol. I",
-  heroCoordinatesLabel: "40°12'N · 8°25'W",
-  heroYearLabel: "MMXXVI",
+  heroCoordinatesLabel: "40°12'N · 8°25'O",
+  heroYearLabel: "",
   heroScrollHint: "desce devagar ↓",
   heroCta1: "Fragmentos",
   heroCta2: "Ler diário",
@@ -709,7 +709,7 @@ export const HOMEPAGE_DEFAULTS: HomepageConfig = {
   fragmentosTituloLine1: "Quatro maneiras",
   fragmentosTituloItalic: "de olhar",
   fragmentosSubtitulo: "Urbanas, Natureza, Retratos, Iguarias. Quatro pastas abertas — nenhuma fechada.",
-  fragmentosLink: "Ver Fragmentos completo →",
+  fragmentosLink: "Ver os Fragmentos →",
   citacao: "Às vezes passo dez minutos à frente de uma esquina que mais ninguém olhou duas vezes. Não procuro nada em especial. Só espero que a luz mude, que alguém passe, que alguma coisa aconteça.",
   citacaoWhisper: "observação contínua · sem destino fixo",
   citacaoFootnote: "há mais do que aquilo que os olhos encontram à primeira vista.",
@@ -792,7 +792,7 @@ export const SOBRE_DEFAULTS: SobreConfig = {
   secaoDetalheTexto2: "Não quero que se note o esforço. O que é forçado cansa. Prefiro a imperfeição que torna cada lugar — e cada pessoa — diferente.",
   percurso: [
     { ano: "", titulo: "O começo.", texto: "Uma câmara, Coimbra, disponibilidade para esperar. Começa como necessidade: guardar emoções, lugares, rostos." },
-    { ano: "", titulo: "As séries tomam forma.", texto: "Urbanas, natureza, retratos, iguarias. Quatro direcções, sem pressa de fechar." },
+    { ano: "", titulo: "As séries tomam forma.", texto: "Urbanas, natureza, retratos, iguarias. Quatro direções, sem pressa de fechar." },
     { ano: "", titulo: "Porto entra no mapa.", texto: "Azulejos, ribeira, luz fria. Porto torna-se um segundo laboratório." },
   ],
   pequenasConstancias: [
@@ -814,7 +814,7 @@ export const SOBRE_DEFAULTS: SobreConfig = {
   cartografiaVisitadas: [
     { cidade: "Coimbra.", nota: "As ruas antigas, o Mondego, a luz de tarde que não muda." },
     { cidade: "Porto.", nota: "O azulejo, a chuva de janeiro, a Ribeira às seis da manhã." },
-    { cidade: "Lisboa.", nota: "Luz diferente. Mais horizontal, mais directa. Ainda a aprender a vê-la." },
+    { cidade: "Lisboa.", nota: "Luz diferente. Mais horizontal, mais direta. Ainda a aprender a vê-la." },
   ],
   cartografiaSonhadas: [
     { cidade: "Bergen.", nota: "Casas de madeira colorida, água por todo o lado, luz do norte." },
@@ -855,7 +855,7 @@ export const getSobreTexts = getSobre;
 export const saveSobreTexts = saveSobre;
 
 // ── Neste Momento ─────────────────────────────────────────────────────────────
-// Gerido por src/lib/momento-fns.ts — importa de lá directamente.
+// Gerido por src/lib/momento-fns.ts — importa de lá diretamente.
 // A secção da autora (/sobre) e o admin usam getNesteMomento / saveNesteMomento
 // exportados por momento-fns.ts, que mantêm o esquema canónico { aLer, aEscutar, ... }.
 export type { NesteMomento } from "./momento-fns";
@@ -990,7 +990,7 @@ export const ROSEMARY_DEFAULTS: RosemaryConfig = {
     {
       heading: "III — SOBRE OS LUGARES QUE AINDA NÃO VI",
       body: [
-        "A Irlanda existe dentro de mim em verde e chuva fina.\nA Escócia em pedra e nevoeiro que não se dissipa.\nVerona em varandas e cartas não enviadas.\nBruges em canais que reflectem uma luz que imagino dourada.",
+        "A Irlanda existe dentro de mim em verde e chuva fina.\nA Escócia em pedra e nevoeiro que não se dissipa.\nVerona em varandas e cartas não enviadas.\nBruges em canais que refletem uma luz que imagino dourada.",
         "Já percorri estas cidades nas fotografias de outras pessoas, nas páginas de livros que ficaram dobrados em lugares errados, nas músicas que soam a chegada.",
         "Quando for — e vou — vai parecer um regresso.",
         "Guardar um lugar dentro de mim antes de o visitar é a coisa mais estranha e mais minha que faço.",
@@ -1000,8 +1000,8 @@ export const ROSEMARY_DEFAULTS: RosemaryConfig = {
       heading: "IV — SOBRE O QUE A LENTE NÃO ALCANÇA",
       body: [
         "Há uma tensão antes do clique que não cabe em nenhuma imagem.",
-        "É a respiração suspensa. A decisão de ficar quieta mais um segundo. A consciência de que este momento específico — esta luz, esta sombra, este ar — nunca vai voltar exactamente assim.",
-        "Fotografo porque não confio na memória. Ela romanticiza, apaga, reescreve sem avisar.",
+        "É a respiração suspensa. A decisão de ficar quieta mais um segundo. A consciência de que este momento específico — esta luz, esta sombra, este ar — nunca vai voltar exatamente assim.",
+        "Fotografo porque não confio na memória. Ela romantiza, apaga, reescreve sem avisar.",
         "A imagem não deixa. Fica onde a pus.",
       ],
     },
@@ -1009,7 +1009,7 @@ export const ROSEMARY_DEFAULTS: RosemaryConfig = {
       heading: "V — SOBRE OS LIVROS E A MÚSICA",
       body: [
         "Tom Walker canta como se soubesse de algo que eu ainda não disse em voz alta. Há artistas assim — que chegam antes das palavras.",
-        "Os livros são o sítio onde me escondo quando o mundo fica barulhento demais. Guillaume Musso, Tolkien, Rowling — não são apenas histórias. São arquitecturas onde aprendi que o invisível importa, que a amizade salva, que a coragem não é a ausência do medo.",
+        "Os livros são o sítio onde me escondo quando o mundo fica barulhento demais. Guillaume Musso, Tolkien, Rowling — não são apenas histórias. São arquiteturas onde aprendi que o invisível importa, que a amizade salva, que a coragem não é a ausência do medo.",
         "Algumas noites o silêncio só é suportável com música a baixo volume e um livro que ainda não acabei.",
         "Isso é o suficiente. Mais do que o suficiente.",
       ],
@@ -1020,7 +1020,7 @@ export const ROSEMARY_DEFAULTS: RosemaryConfig = {
         "Quero trabalho que faça sentido com o que sou — não apenas com o que aprendi.",
         "Quero fotografar sem justificar porquê. Quero construir algo que seja completamente meu, feito com as mãos e com a atenção e com o tempo que as coisas precisam.",
         "Imagino-me algures entre o Porto e o mar. Talvez Aveiro. Talvez um sítio que ainda não existe no meu mapa.",
-        "Não sei o caminho exacto. Sei a direcção.",
+        "Não sei o caminho exato. Sei a direção.",
       ],
     },
     {

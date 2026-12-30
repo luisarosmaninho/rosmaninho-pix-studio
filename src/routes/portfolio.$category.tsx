@@ -223,7 +223,7 @@ function CategoryPage() {
         </motion.div>
         <div className="mt-12 max-w-6xl">
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15 }}
-            className="font-italic-serif text-3xl md:text-4xl text-copper mb-4">colecção</motion.p>
+            className="font-italic-serif text-3xl md:text-4xl text-copper mb-4">coleção</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.25 }}
             className="font-display text-[clamp(4rem,12vw,9rem)] leading-[0.9]">{cat.title}.</motion.h1>
           <div className="mt-16 grid md:grid-cols-[1fr_auto] gap-12 md:gap-24 items-start">
@@ -242,7 +242,7 @@ function CategoryPage() {
               className="flex flex-col gap-3 md:min-w-[220px]">
               <div className="h-px bg-cream/15 w-full" />
               <div className="flex justify-between font-mono-label text-cream/35 gap-8">
-                <span>{pics.length} fotografias</span><span>arquivo lento</span>
+                <span>{pics.length} fotografias</span><span>arquivo de instantes</span>
               </div>
               <div className="flex justify-between font-mono-label text-cream/35 gap-8">
                 <span>Luísa Rosmaninho</span><span>Portugal</span>

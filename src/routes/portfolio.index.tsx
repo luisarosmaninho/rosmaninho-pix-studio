@@ -96,7 +96,7 @@ function SeriesBlock({ cat, index, count, cover }: { cat: Category; index: numbe
             className="mt-12 self-start inline-flex items-center gap-4 group"
           >
             <span className="font-mono-label text-[10px] uppercase tracking-[0.38em] text-foreground group-hover:text-copper transition-colors duration-300">
-              Abrir colecção
+              Abrir coleção
             </span>
             <span className="block w-8 h-px bg-foreground/40 group-hover:bg-copper group-hover:w-14 transition-all duration-500" />
           </Link>

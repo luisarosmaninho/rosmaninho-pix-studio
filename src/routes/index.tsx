@@ -29,12 +29,12 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Rosmaninho Fotografia — Arquivo lento de imagens" },
       { name: "description", content: "Fotografia de autor: séries urbanas, natureza, retratos e iguarias. Por Luísa Rosmaninho, Coimbra." },
-      { property: "og:title", content: "Rosmaninho Fotografia — Onde o tempo para e a emoção fica" },
+      { property: "og:title", content: "Rosmaninho Fotografia — O mundo por dentro da lente." },
       { property: "og:description", content: "Arquivo lento de imagens — urbanas, natureza, retratos e iguarias. Por Luísa Rosmaninho, Coimbra." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rosmaninhofotografia.pt" },
       { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-cover.jpg" },
-      { property: "og:image:alt", content: "Rosmaninho Fotografia — arquivo lento de imagens por Luísa Rosmaninho" },
+      { property: "og:image:alt", content: "Rosmaninho Fotografia — arquivo de instantes — imagens por Luísa Rosmaninho" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://rosmaninhofotografia.pt/img/og-cover.jpg" },
     ],
@@ -406,7 +406,7 @@ function HomePage() {
   function prevFrame() { setLightboxIndex((i) => i === null ? null : (i - 1 + frames.length) % frames.length); }
   function nextFrame() { setLightboxIndex((i) => i === null ? null : (i + 1) % frames.length); }
 
-  const latestEntry = journal[0];
+  const latestEntry = [...journal].sort((a, b) => b.date.localeCompare(a.date))[0];
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
@@ -618,7 +618,7 @@ function HomePage() {
                     className="mt-10 self-start inline-flex items-center gap-4 group/link"
                   >
                     <span className="font-mono-label text-[10px] uppercase tracking-[0.38em] text-foreground group-hover/link:text-copper transition-colors duration-300">
-                      Abrir colecção
+                      Abrir coleção
                     </span>
                     <span className="block w-7 h-px bg-foreground/40 group-hover/link:bg-copper group-hover/link:w-12 transition-all duration-500" />
                   </Link>

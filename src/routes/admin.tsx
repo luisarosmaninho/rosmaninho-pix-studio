@@ -1247,13 +1247,13 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
           <div className="grid grid-cols-3 gap-3">
             <FreeBlock label="Esquerda" hint="ex: 'N.º 001 · Vol. I'" value={volumeLabel} onChange={setVolumeLabel} rows={1} />
             <FreeBlock label="Centro" hint="ex: '40°12'N · 8°25'W'" value={coordsLabel} onChange={setCoordsLabel} rows={1} />
-            <FreeBlock label="Direita" hint="ex: 'MMXXVI'" value={yearLabel} onChange={setYearLabel} rows={1} />
+            <FreeBlock label="Direita" hint="ex: 'Coimbra'" value={yearLabel} onChange={setYearLabel} rows={1} />
           </div>
         </div>
         <div className="border-t border-white/8 pt-4 space-y-3">
           <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Whispers (manifesto)</p>
           <div className="grid grid-cols-2 gap-3">
-            <FreeBlock label="Whisper esquerdo" hint="ex: 'arquivo lento · Coimbra · MMXX —'" value={archiveW} onChange={setArchiveW} rows={1} />
+            <FreeBlock label="Whisper esquerdo" hint="ex: 'arquivo de instantes · Coimbra —'" value={archiveW} onChange={setArchiveW} rows={1} />
             <FreeBlock label="Whisper direito" hint="ex: '40°12′N · 8°25′O'" value={coordsW} onChange={setCoordsW} rows={1} />
           </div>
         </div>
@@ -1327,7 +1327,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
         </div>
         <FreeBlock label="Subtítulo" hint="linha descritiva das 4 séries" value={fragSub}
           onChange={(v) => { setFragSub(v); setSaved(null); }} rows={2} />
-        <FreeBlock label="Link 'Ver Fragmentos'" hint="ex: 'Ver Fragmentos completo →'" value={fragLink} onChange={setFragLink} rows={1} />
+        <FreeBlock label="Link 'Ver Fragmentos'" hint="ex: 'Ver os Fragmentos →'" value={fragLink} onChange={setFragLink} rows={1} />
         <SaveRow id="fragmentos" saving={saving} saved={saved} savedTime={savedTime}
           onSave={() => save("fragmentos", {
             fragmentosTituloLine1: fragTL1, fragmentosTituloItalic: fragTItalic,

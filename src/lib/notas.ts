@@ -10,7 +10,7 @@ export type Nota = {
 export const notas: Nota[] = [
   {
     id: "luz-tarde-lateral",
-    text: "A luz das cinco da tarde de setembro não dura mais do que vinte minutos naquele ângulo exacto. Aprendi isso ao fim de três visitas sem fotografia nenhuma — três vezes a chegar tarde, a perceber o que perdi, a prometer que da próxima não chegava tarde. Na quarta vez estava lá às quatro e meia.",
+    text: "A luz das cinco da tarde de setembro não dura mais do que vinte minutos naquele ângulo exato. Aprendi isso ao fim de três visitas sem fotografia nenhuma — três vezes a chegar tarde, a perceber o que perdi, a prometer que da próxima não chegava tarde. Na quarta vez estava lá às quatro e meia.",
     tag: "luz",
     size: "large",
   },
@@ -82,7 +82,7 @@ export const notas: Nota[] = [
   },
   {
     id: "luz-fresta",
-    text: "Uma fresta de dois centímetros num estore partido iluminou o chão de uma forma que me deixou parada durante minutos. Era uma faixa de luz perfeita — com bordas nítidas, ângulo preciso, poeira visível dentro dela. A arquitectura não planeou aquilo. O tempo e o descuido fizeram.",
+    text: "Uma fresta de dois centímetros num estore partido iluminou o chão de uma forma que me deixou parada durante minutos. Era uma faixa de luz perfeita — com bordas nítidas, ângulo preciso, poeira visível dentro dela. A arquitetura não planeou aquilo. O tempo e o descuido fizeram.",
     tag: "luz",
     size: "large",
   },
@@ -196,7 +196,7 @@ export const notas: Nota[] = [
   },
   {
     id: "luz-nuvem",
-    text: "A nuvem que passou na frente do sol mudou tudo naquela tarde — e não foi o escurecer. Foi o momento exacto antes, quando a luz ficou com uma qualidade dourada e urgente que durou menos de um minuto.",
+    text: "A nuvem que passou na frente do sol mudou tudo naquela tarde — e não foi o escurecer. Foi o momento exato antes, quando a luz ficou com uma qualidade dourada e urgente que durou menos de um minuto.",
     tag: "luz",
     size: "fragment",
   },
