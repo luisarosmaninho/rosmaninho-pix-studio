@@ -1,31 +1,32 @@
 /**
- * Verificação centralizada da password do admin.
+ * Verificação centralizada da palavra-passe do admin.
  * Todos os server functions de escrita devem usar esta função.
  *
- * Em produção (NODE_ENV=production): falha imediatamente se ADMIN_PASSWORD não
- * estiver configurado — nunca usa a palavra-passe por omissão.
- *
- * Em desenvolvimento: usa "rosmaninho" por omissão com aviso na consola.
+ * A palavra-passe tem de estar definida na variável de ambiente
+ * ADMIN_PASSWORD (segredo do alojamento, fora do código). Sem ela,
+ * o admin fica fechado em qualquer ambiente — não há palavra-passe
+ * por omissão.
  */
 export function checkAdminPassword(password: string): void {
-  const envPassword = process.env.ADMIN_PASSWORD;
-  const isProduction = process.env.NODE_ENV === "production";
+  const expected = process.env.ADMIN_PASSWORD;
 
-  if (!envPassword && isProduction) {
+  if (!expected) {
     throw new Error(
-      "ADMIN_PASSWORD não está configurado. Define o segredo em produção antes de usar o painel admin."
+      "Admin indisponível: ADMIN_PASSWORD não está definida no alojamento."
     );
   }
 
-  if (!envPassword) {
-    console.warn(
-      "[admin] ADMIN_PASSWORD não definido — a usar palavra-passe por omissão 'rosmaninho'. " +
-      "Configura o segredo em Replit → Secrets antes de publicar!"
-    );
+  if (!password || !safeEqual(password, expected)) {
+    throw new Error("Palavra-passe incorreta.");
   }
+}
 
-  const expected = envPassword ?? "rosmaninho";
-  if (password !== expected) {
-    throw new Error("Password incorrecta.");
+/** Comparação em tempo constante, sem depender de módulos do Node. */
+function safeEqual(a: string, b: string): boolean {
+  let diff = a.length ^ b.length;
+  const len = Math.max(a.length, b.length);
+  for (let i = 0; i < len; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
   }
+  return diff === 0;
 }

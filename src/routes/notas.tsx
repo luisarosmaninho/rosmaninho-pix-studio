@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
@@ -139,7 +139,7 @@ function NotaCard({ nota, index }: { nota: Nota; index: number }) {
           />
           <span
             className="font-mono-label text-[9px] uppercase tracking-[0.38em]"
-            style={{ color: colors.dot, opacity: 0.75 }}
+            style={{ color: "rgba(28,22,18,0.62)" }}
           >
             {nota.tag}
           </span>
@@ -159,12 +159,13 @@ function TagButton({
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-2 px-4 py-2 rounded-sm text-[10px] uppercase tracking-[0.28em] transition-all duration-300 border ${
+      aria-pressed={active}
+      className={`flex items-center gap-2 px-4 py-2.5 rounded-sm text-[10px] uppercase tracking-[0.28em] transition-all duration-300 border ${
         active
           ? "border-foreground/30 bg-foreground text-cream"
           : "border-foreground/12 text-foreground/50 hover:text-foreground/80 hover:border-foreground/25"
       }`}
-      style={active && colors ? { background: colors.bg, color: colors.dot, borderColor: colors.dot + "55" } : undefined}
+      style={active && colors ? { background: colors.bg, color: "#1c1612", borderColor: colors.dot } : undefined}
     >
       {colors && (
         <span
@@ -181,7 +182,9 @@ function TagButton({
 function NotasPage() {
   const { notas, pageTexts } = Route.useLoaderData();
   const [activeTag, setActiveTag] = useState<Nota["tag"] | null>(null);
-  const visible = activeTag ? notas.filter((n) => n.tag === activeTag) : notas;
+  const [showAll, setShowAll] = useState(false);
+  const filtered = activeTag ? notas.filter((n) => n.tag === activeTag) : notas;
+  const visible = showAll ? filtered : filtered.slice(0, 18);
   const tagCounts = notas.reduce<Record<string, number>>((acc, n) => {
     acc[n.tag] = (acc[n.tag] ?? 0) + 1;
     return acc;
@@ -215,12 +218,12 @@ function NotasPage() {
           transition={{ duration: 1, delay: 0.4 }}
           className="mt-12 flex flex-wrap gap-2"
         >
-          <TagButton tag="all" label={`Todas · ${notas.length}`} active={activeTag === null} onClick={() => setActiveTag(null)} />
+          <TagButton tag="all" label={`Todas · ${notas.length}`} active={activeTag === null} onClick={() => { setActiveTag(null); setShowAll(false); }} />
           {tags.map((t) => (
             <TagButton
               key={t.value} tag={t.value} label={`${t.label} · ${tagCounts[t.value] ?? 0}`}
               active={activeTag === t.value}
-              onClick={() => setActiveTag(activeTag === t.value ? null : t.value)}
+              onClick={() => { setActiveTag(activeTag === t.value ? null : t.value); setShowAll(false); }}
             />
           ))}
         </motion.div>
@@ -261,13 +264,21 @@ function NotasPage() {
             {visible.map((nota, i) => (
               <NotaCard key={nota.id} nota={nota} index={i} />
             ))}
-            {visible.length === 0 && (
+            {filtered.length === 0 && (
               <p className="font-mono-label text-foreground/35 py-16 text-sm">
                 Nenhuma nota nesta categoria por agora.
               </p>
             )}
           </motion.div>
         </AnimatePresence>
+        {!showAll && filtered.length > visible.length && (
+          <div className="text-center mt-4">
+            <button onClick={() => setShowAll(true)}
+              className="text-[11px] uppercase tracking-[0.32em] border border-foreground/25 px-6 py-3 hover:border-copper hover:text-copper transition-colors">
+              Ver mais notas ({filtered.length - visible.length})
+            </button>
+          </div>
+        )}
       </section>
 
       {/* ── Fecho ── */}
@@ -286,6 +297,9 @@ function NotasPage() {
         <p className="font-italic-serif text-sm text-foreground/35 mt-8 italic">
           {pageTexts.closingLine1}
         </p>
+        <Link to="/diario" className="inline-block mt-10 text-[11px] uppercase tracking-[0.32em] border-b border-foreground pb-1 hover:text-copper hover:border-copper transition-colors">
+          Continuar no caderno →
+        </Link>
       </motion.section>
 
       <SiteFooter />

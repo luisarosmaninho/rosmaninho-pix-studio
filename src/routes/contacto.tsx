@@ -30,10 +30,10 @@ export const Route = createFileRoute("/contacto")({
 });
 
 const schema = z.object({
-  nome: z.string().trim().min(2, "Diz-me o teu nome").max(100),
-  email: z.string().trim().email("Email inválido").max(255),
+  nome: z.string().trim().min(2, "Diz-me o teu nome, para saber a quem respondo.").max(100, "O nome está demasiado longo."),
+  email: z.string().trim().email("Este email parece incompleto — confirma-o, por favor.").max(255),
   assunto: z.string().optional(),
-  mensagem: z.string().trim().min(10, "Conta-me um pouco mais").max(1500),
+  mensagem: z.string().trim().min(10, "Conta-me um pouco mais — pelo menos uma frase.").max(1500, "A mensagem passou dos 1500 caracteres; encurta-a um pouco."),
 });
 
 function ContactoPage() {
@@ -63,6 +63,8 @@ function ContactoPage() {
       const errs: Record<string, string> = {};
       parsed.error.issues.forEach((i) => { errs[i.path[0] as string] = i.message; });
       setErrors(errs);
+      const first = Object.keys(errs)[0];
+      document.getElementById(first === "mensagem" ? "mensagem" : `field-${first}`)?.focus();
       return;
     }
     setErrors({});
@@ -73,7 +75,7 @@ function ContactoPage() {
       setSmtpMissing(result.smtpMissing === true);
       setSent(true);
     } catch {
-      setServerError("Não consegui enviar a mensagem. Tenta por email directamente.");
+      setServerError("A mensagem não saiu daqui. Tenta outra vez daqui a pouco — ou escreve-me diretamente:");
     } finally {
       setSending(false);
     }
@@ -135,10 +137,10 @@ function ContactoPage() {
                 >
                   {smtpMissing ? (
                     <>
-                      <p className="font-italic-serif text-4xl text-foreground/50 mb-4">Recebido.</p>
-                      <p className="text-foreground/55 leading-relaxed">
-                        A tua mensagem chegou ao servidor, mas o envio por email ainda não está configurado.
-                        Podes escrever directamente para{" "}
+                      <p className="font-italic-serif text-4xl text-foreground/50 mb-4">Falta um passo.</p>
+                      <p className="text-foreground/55 leading-relaxed" role="status">
+                        O formulário está temporariamente indisponível e a tua mensagem ainda não saiu daqui.
+                        Para não se perder, escreve-me diretamente para{" "}
                         <a href="mailto:ola@rosmaninhofotografia.pt" className="text-copper underline underline-offset-4">
                           ola@rosmaninhofotografia.pt
                         </a>
@@ -148,7 +150,7 @@ function ContactoPage() {
                   ) : (
                     <>
                       <p className="font-italic-serif text-4xl text-copper mb-4">{texts.confirmTitle}</p>
-                      <p className="text-foreground/65 leading-relaxed">
+                      <p className="text-foreground/65 leading-relaxed" role="status">
                         {texts.confirmText}
                       </p>
                       <p className="font-mono-label text-foreground/30 mt-8">L.R. · Rosmaninho</p>
@@ -166,8 +168,8 @@ function ContactoPage() {
                   exit={{ opacity: 0 }}
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                    <Field label="Nome" name="nome" error={errors.nome} placeholder="o teu nome" />
-                    <Field label="Email" name="email" type="email" error={errors.email} placeholder="o teu email" />
+                    <Field label="Nome" name="nome" error={errors.nome} placeholder="o teu nome" autoComplete="name" />
+                    <Field label="Email" name="email" type="email" error={errors.email} placeholder="o teu email" autoComplete="email" />
                   </div>
 
                   {/* Assunto — opcional */}
@@ -183,6 +185,7 @@ function ContactoPage() {
                           <button
                             key={op.value}
                             type="button"
+                            aria-pressed={active}
                             onClick={() => setAssunto(active ? null : op.value)}
                             className={`px-4 py-2 text-[10px] uppercase tracking-[0.28em] border transition-all duration-300 ${
                               active
@@ -204,7 +207,8 @@ function ContactoPage() {
                       name="mensagem"
                       rows={6}
                       placeholder="Escreve o que te trouxe até aqui — uma imagem que ficou, um lugar, uma ideia, ou simplesmente algo que quiseres partilhar."
-                      className="bg-transparent border-b border-foreground/20 py-3 text-sm text-foreground placeholder:text-foreground/30 focus:border-copper focus:outline-none transition-colors duration-500 resize-none leading-relaxed"
+                      className="bg-transparent border-b border-foreground/20 py-3 text-base sm:text-sm text-foreground placeholder:text-foreground/30 focus:border-copper focus:outline-none transition-colors duration-500 resize-none leading-relaxed"
+                      aria-invalid={errors.mensagem ? true : undefined}
                       aria-describedby={errors.mensagem ? "mensagem-error" : undefined}
                     />
                     {errors.mensagem && (
@@ -213,7 +217,10 @@ function ContactoPage() {
                   </div>
 
                   {serverError && (
-                    <p className="text-xs text-copper border border-copper/20 px-4 py-3">{serverError}</p>
+                    <p role="alert" className="text-sm text-copper border border-copper/30 px-4 py-3 leading-relaxed">
+                      {serverError}{" "}
+                      <a href={`mailto:${texts.email}`} className="underline underline-offset-4">{texts.email}</a>
+                    </p>
                   )}
 
                   <button
@@ -286,9 +293,9 @@ function ContactoPage() {
 }
 
 function Field({
-  label, name, type = "text", error, placeholder,
+  label, name, type = "text", error, placeholder, autoComplete,
 }: {
-  label: string; name: string; type?: string; error?: string; placeholder?: string;
+  label: string; name: string; type?: string; error?: string; placeholder?: string; autoComplete?: string;
 }) {
   const id = `field-${name}`;
   return (
@@ -299,7 +306,9 @@ function Field({
         name={name}
         type={type}
         placeholder={placeholder}
-        className="bg-transparent border-b border-foreground/20 py-3 text-sm placeholder:text-foreground/30 focus:border-copper focus:outline-none transition-colors duration-500"
+        autoComplete={autoComplete}
+        className="bg-transparent border-b border-foreground/20 py-3 text-base sm:text-sm placeholder:text-foreground/30 focus:border-copper focus:outline-none transition-colors duration-500"
+        aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error && <span id={`${id}-error`} className="text-xs text-copper" role="alert">{error}</span>}

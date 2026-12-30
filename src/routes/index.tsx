@@ -75,14 +75,14 @@ function Section({ children, className = "" }: { children: React.ReactNode; clas
    Sala de revelação — torch effect
    ───────────────────────────────────────────── */
 const darkroomPool: { src: string; caption: string; location: string }[] = [
-  { src: mondegoFigura,    caption: "Parado no meio de tudo",                    location: "Outense · Mondego"       },
-  { src: portoRibeira,     caption: "Antes do vento",                            location: "Ribeira · Porto"         },
-  { src: farolPeniche,     caption: "Sentinela",                                 location: "Farol · Figueira da Foz" },
-  { src: arcoCoimbra,      caption: "O frio da pedra antiga",                    location: "Arco · Coimbra"       },
-  { src: retratoSol,       caption: "Um pensamento por terminar",                location: "Retrato · exterior"   },
+  { src: mondegoFigura,    caption: "Uma pedra para ficar",                      location: "Rio Mondego · Coimbra"   },
+  { src: portoRibeira,     caption: "Roupa branca na varanda vermelha",          location: "Cais da Ribeira · Porto" },
+  { src: farolPeniche,     caption: "O vermelho sobre a pedra",                  location: "Forte de São Miguel Arcanjo · Nazaré" },
+  { src: arcoCoimbra,      caption: "Um pombo atravessa a muralha",              location: "Arco de Almedina · Coimbra" },
+  { src: retratoSol,       caption: "Sol preso nos óculos",                      location: "Retrato · exterior"   },
   { src: ribeiroMusgo,     caption: "O que existe só para quem se agacha",       location: "Ribeiro · interior"   },
-  { src: retratoEsplanada, caption: "Alguém que não contava o tempo",            location: "Esplanada · verão"    },
-  { src: coimbraSkyline,   caption: "O horizonte que não se fecha",              location: "Coimbra · panorama"   },
+  { src: retratoEsplanada, caption: "Cadeiras vermelhas, rio quieto",            location: "Esplanada · verão"    },
+  { src: coimbraSkyline,   caption: "Mais céu do que cidade",                    location: "Coimbra · panorama"   },
 ];
 
 function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: string; images?: string[] }) {
@@ -115,7 +115,8 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
 
   function handleMouseMove(e: React.MouseEvent) { updatePos(e.clientX, e.clientY); }
   function handleTouchMove(e: React.TouchEvent) {
-    e.preventDefault();
+    // Sem preventDefault: o dedo revela a fotografia mas a página
+    // continua a rolar na vertical (touch-action: pan-y em baixo).
     const t = e.touches[0];
     updatePos(t.clientX, t.clientY);
   }
@@ -141,7 +142,7 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
       {/* Photo layer — lazy: this section is well below the fold */}
       <img
         src={photo.src}
-        alt="Sala de revelação"
+        alt={photo.caption}
         className="absolute inset-0 w-full h-full object-cover"
         loading="lazy"
         draggable={false}
@@ -153,13 +154,22 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
       <div
         ref={ref}
         className="absolute inset-0 transition-[background] duration-75"
-        style={{ background: mask, cursor: active ? "none" : "default" }}
+        style={{ background: mask, cursor: active ? "none" : "default", touchAction: "pan-y" }}
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setActive(true)}
         onMouseLeave={() => { setActive(false); setPos({ x: -999, y: -999 }); }}
         onTouchMove={handleTouchMove}
         onTouchStart={(e) => { setActive(true); const t = e.touches[0]; updatePos(t.clientX, t.clientY); }}
         onTouchEnd={() => { setActive(false); setPos({ x: -999, y: -999 }); }}
+        tabIndex={0}
+        role="img"
+        aria-label={`Sala de revelação: ${photo.caption}. Foca para revelar a fotografia.`}
+        onFocus={() => {
+          setActive(true);
+          const rect = ref.current?.getBoundingClientRect();
+          if (rect) setPos({ x: rect.width / 2, y: rect.height / 2 });
+        }}
+        onBlur={() => { setActive(false); setPos({ x: -999, y: -999 }); }}
       />
 
       {/* Custom torch cursor dot */}
@@ -191,13 +201,13 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
         >
           <BotanicalMark size={15} className="text-copper" />
         </motion.div>
-        <p className="font-mono-label text-white/20 text-[10px] uppercase tracking-[0.55em] mb-4">
+        <p className="font-mono-label text-white/40 text-[10px] uppercase tracking-[0.55em] mb-4">
           § — Sala de revelação
         </p>
-        <p className="font-display text-cream/30 text-2xl md:text-3xl">
+        <p className="font-display text-cream/50 text-2xl md:text-3xl">
           {hint}
         </p>
-        <p className="font-mono-label text-white/15 text-[9px] uppercase tracking-[0.4em] mt-4">
+        <p className="font-mono-label text-white/35 text-[9px] uppercase tracking-[0.4em] mt-4">
           {subhint}
         </p>
       </div>
@@ -210,7 +220,7 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
         className="absolute bottom-8 left-8 md:left-12 pointer-events-none z-20"
         suppressHydrationWarning
       >
-        <p className="font-mono-label text-copper/70 text-[9px] uppercase tracking-[0.4em] mb-1">{photo.location}</p>
+        <p className="font-mono-label text-copper/90 text-[9px] uppercase tracking-[0.4em] mb-1">{photo.location}</p>
         <p className="font-display text-cream/80 text-xl md:text-2xl">{photo.caption}</p>
       </motion.div>
     </section>
@@ -219,14 +229,14 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
 
 
 const filmFrames = [
-  { src: arcoCoimbra,       n: "01A", title: "O frio da pedra antiga",              cat: "Urbanas"   },
-  { src: retratoSol,        n: "02A", title: "Um pensamento por terminar",           cat: "Retratos"  },
+  { src: arcoCoimbra,       n: "01A", title: "Um pombo atravessa a muralha",              cat: "Urbanas"   },
+  { src: retratoSol,        n: "02A", title: "Sol preso nos óculos",           cat: "Retratos"  },
   { src: ribeiroMusgo,      n: "03A", title: "O que existe só para quem se agacha",  cat: "Natureza"  },
-  { src: risottoCourgette,  n: "04A", title: "O que sobrou do verão",                cat: "Iguarias"  },
-  { src: portoRibeira,      n: "05A", title: "Antes do vento",                       cat: "Urbanas"   },
-  { src: farolPeniche,      n: "06A", title: "Sentinela",                            cat: "Urbanas"   },
-  { src: retratoEsplanada,  n: "07A", title: "Alguém que não contava o tempo",       cat: "Retratos"  },
-  { src: cafeMatcha,        n: "08A", title: "Não havia escolha errada",             cat: "Iguarias"  },
+  { src: risottoCourgette,  n: "04A", title: "Courgette em meias-luas",                cat: "Iguarias"  },
+  { src: portoRibeira,      n: "05A", title: "Roupa branca na varanda vermelha",                       cat: "Urbanas"   },
+  { src: farolPeniche,      n: "06A", title: "O vermelho sobre a pedra",                            cat: "Urbanas"   },
+  { src: retratoEsplanada,  n: "07A", title: "Cadeiras vermelhas, rio quieto",       cat: "Retratos"  },
+  { src: cafeMatcha,        n: "08A", title: "Mesa para dois, ninguém na foto",             cat: "Iguarias"  },
 ];
 
 function SprocketColumn() {
@@ -399,7 +409,7 @@ function HomePage() {
       <section className="relative min-h-screen w-full overflow-hidden bg-foreground">
         <motion.img
           src={homepageTexts.heroImage || portoStreet}
-          alt="Rosmaninho Fotografia"
+          alt="Rua das Flores, no Porto, ao amanhecer: cadeiras de esplanada ainda encostadas, candeeiros acesos e a rua vazia a perder-se na primeira luz"
           className="absolute inset-0 h-full w-full object-cover opacity-80"
           initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
@@ -414,7 +424,7 @@ function HomePage() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.2 }}
-          className="absolute top-24 inset-x-0 px-6 md:px-12 flex justify-between text-cream/70 text-[10px] tracking-[0.4em] uppercase"
+          className="absolute top-24 inset-x-0 px-6 md:px-12 flex justify-between text-cream/85 text-[10px] tracking-[0.4em] uppercase"
           suppressHydrationWarning
         >
           <span>{homepageTexts.heroVolumeLabel}</span>
@@ -451,12 +461,12 @@ function HomePage() {
             className="mt-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
             suppressHydrationWarning
           >
-            <p className="max-w-md text-cream/75 text-base leading-relaxed">
+            <p className="max-w-md text-cream/90 text-base leading-relaxed">
               {homepageTexts.heroSubtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/portfolio" className="btn-ghost-light">{homepageTexts.heroCta1}</Link>
-              <Link to="/diario" className="btn-copper">{homepageTexts.heroCta2}</Link>
+              <Link to="/portfolio" className="btn-copper">{homepageTexts.heroCta1}</Link>
+              <Link to="/diario" className="btn-ghost-light">{homepageTexts.heroCta2}</Link>
             </div>
           </motion.div>
         </div>
@@ -465,7 +475,7 @@ function HomePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.6, duration: 1 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 text-cream/50 text-[10px] uppercase tracking-[0.5em]"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 text-cream/70 text-[10px] uppercase tracking-[0.5em]"
           suppressHydrationWarning
         >
           {homepageTexts.heroScrollHint}
@@ -473,7 +483,7 @@ function HomePage() {
       </section>
 
       {/* ============ MANIFESTO breve ============ */}
-      <Section className="px-6 md:px-12 py-28 md:py-40 bg-background">
+      <Section className="px-6 md:px-12 py-20 md:py-40 bg-background">
         <div className="max-w-5xl mx-auto relative">
           <p className="font-mono-label text-copper mb-8">§ 01 — Manifesto</p>
           <p className="font-display text-3xl md:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
@@ -487,7 +497,7 @@ function HomePage() {
       </Section>
 
       {/* ============ AUTORA — 7/5 asymmetric ============ */}
-      <Section className="px-6 md:px-12 py-28 md:py-40 bg-cream">
+      <Section className="px-6 md:px-12 py-20 md:py-40 bg-cream">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-end">
           <div className="md:col-span-5 order-2 md:order-1">
             <p className="font-mono-label text-copper mb-6">§ 02 — Autora</p>
@@ -528,7 +538,7 @@ function HomePage() {
       </Section>
 
       {/* ============ FRAGMENTOS — editorial series blocks ============ */}
-      <Section className="px-6 md:px-12 pt-28 md:pt-40 pb-0">
+      <Section className="px-6 md:px-12 pt-20 md:pt-40 pb-0">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
@@ -612,7 +622,7 @@ function HomePage() {
       </section>
 
       {/* ============ FRAGMENTO ============ */}
-      <Section className="px-6 md:px-12 py-24 md:py-32 bg-background">
+      <Section className="px-6 md:px-12 py-16 md:py-32 bg-background">
         <div className="max-w-2xl mx-auto text-center">
           <p className="font-italic-serif text-2xl md:text-3xl text-foreground/55 leading-[1.6]">
             "{homepageTexts.citacao}"
@@ -627,7 +637,7 @@ function HomePage() {
       </Section>
 
       {/* ============ CONTACTOS — film strip ============ */}
-      <section className="mt-20 md:mt-28 py-20 md:py-28 bg-[#0e0e0d] overflow-hidden">
+      <section className="mt-14 md:mt-28 py-14 md:py-28 bg-[#0e0e0d] overflow-hidden">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -709,7 +719,7 @@ function HomePage() {
       <DarkroomReveal hint={homepageTexts.salaHint} subhint={homepageTexts.salaSubhint} images={homepageTexts.darkroomImages} />
 
       {/* ============ DIÁRIO — última entrada em destaque ============ */}
-      <Section className="px-6 md:px-12 py-28 md:py-40 bg-foreground text-cream">
+      <Section className="px-6 md:px-12 py-20 md:py-40 bg-foreground text-cream">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
           <div className="md:col-span-7 hover-zoom warm-tone aspect-[4/3] relative">
             <img src={latestEntry.photoSrc} alt={latestEntry.photoTitle} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
@@ -760,7 +770,7 @@ function HomePage() {
       </Section>
 
       {/* ============ DIÁLOGO ============ */}
-      <Section className="px-6 md:px-12 py-32 md:py-44 bg-background">
+      <Section className="px-6 md:px-12 py-24 md:py-44 bg-background">
         <div className="max-w-4xl mx-auto text-center relative">
           <Whisper text={homepageTexts.dialogoWhisper} delay={1.6} className="mb-12" />
           <p className="font-mono-label text-copper mb-6">§ 05 — Diálogo</p>
@@ -777,7 +787,7 @@ function HomePage() {
       </Section>
 
       {/* ============ NOTA PESSOAL — sem número, sem botão ============ */}
-      <Section className="px-6 md:px-12 py-36 md:py-48 bg-cream">
+      <Section className="px-6 md:px-12 py-24 md:py-48 bg-cream">
         <div className="max-w-3xl mx-auto text-center relative">
           <p className="font-italic-serif text-5xl md:text-6xl text-foreground/75 leading-[1.2]">
             "{homepageTexts.notaPessoalLinha1}

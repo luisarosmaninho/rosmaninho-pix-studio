@@ -1,4 +1,5 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Link } from '@tanstack/react-router';
 import { useVideoPlayer } from '@/lib/video/hooks';
 import { Scene1 } from './video_scenes/Scene1';
 import { Scene2 } from './video_scenes/Scene2';
@@ -31,10 +32,11 @@ export const RosemarySvg = ({ className = '', animatePath = false, pathLength = 
 );
 
 export default function VideoTemplate() {
-  const { currentScene } = useVideoPlayer({ durations: SCENE_DURATIONS });
+  const { currentScene, paused, togglePaused, restart } = useVideoPlayer({ durations: SCENE_DURATIONS });
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative w-full h-screen overflow-hidden" style={{ backgroundColor: '#0e0e0d' }}>
+    <div className="relative w-full h-[100dvh] overflow-hidden" style={{ backgroundColor: '#0e0e0d' }}>
       {/* Global fonts */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600;1,700&family=Cinzel:wght@400;500&display=swap');
@@ -59,12 +61,12 @@ export default function VideoTemplate() {
       <motion.div
         className="absolute w-[80vw] h-[80vw] rounded-full blur-[100px] opacity-40 pointer-events-none z-0"
         style={{ background: 'radial-gradient(circle, oklch(0.66 0.115 55), transparent 70%)' }}
-        animate={{
+        animate={reduceMotion ? { x: '10vw', y: '10vh', scale: 1 } : {
           x: ['-20vw', '40vw', '10vw', '-20vw'],
           y: ['-20vh', '10vh', '50vh', '-20vh'],
           scale: [1, 1.2, 0.8, 1],
         }}
-        transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 25, repeat: Infinity, ease: 'linear' }}
       />
 
       {/* Persistent Rosemary Sprig in Midground */}
@@ -90,6 +92,22 @@ export default function VideoTemplate() {
         {currentScene === 3 && <Scene4 key="oArquivo" />}
         {currentScene === 4 && <Scene5 key="fecho" />}
       </AnimatePresence>
+
+      {/* Controlos mínimos */}
+      <div className="absolute bottom-6 inset-x-0 z-[60] flex items-center justify-center gap-8">
+        <button type="button" onClick={togglePaused} aria-pressed={paused}
+          className="font-mono-label text-cream/60 hover:text-copper transition-colors text-[10px] uppercase tracking-[0.35em] px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper">
+          {paused ? 'Continuar' : 'Pausar'}
+        </button>
+        <button type="button" onClick={restart}
+          className="font-mono-label text-cream/60 hover:text-copper transition-colors text-[10px] uppercase tracking-[0.35em] px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper">
+          Repetir
+        </button>
+        <Link to="/"
+          className="font-mono-label text-cream/60 hover:text-copper transition-colors text-[10px] uppercase tracking-[0.35em] px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper">
+          Voltar
+        </Link>
+      </div>
     </div>
   );
 }

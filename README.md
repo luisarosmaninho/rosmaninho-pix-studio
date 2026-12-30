@@ -40,7 +40,7 @@ Ver `.env.example` para todas as variáveis com descrições.
 
 | Variável | Obrigatório | Descrição |
 |---|---|---|
-| `ADMIN_PASSWORD` | Recomendado | Palavra-passe para `/admin` — omitir usa `"rosmaninho"` |
+| `ADMIN_PASSWORD` | **Obrigatório** | Palavra-passe do `/admin`, definida como segredo no alojamento — sem ela o admin fica fechado (não há palavra-passe por omissão) |
 | `DATABASE_URL` | Opcional | PostgreSQL — sem isto usa ficheiros JSON |
 | `GITHUB_TOKEN` | Opcional | PAT para o botão "Publicar no GitHub" no admin (HTTPS) |
 | `SMTP_HOST/PORT/USER/PASS` | Opcional | SMTP para o formulário de contacto enviar emails |

@@ -64,8 +64,8 @@ function SobrePage() {
         <motion.div variants={fadeUp} initial="hidden" animate="show" className="max-w-5xl">
           <p className="font-mono-label text-copper mb-8">Luísa Rosmaninho · Coimbra</p>
           <h1 className="font-display text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.92] tracking-tight">
-            Prefiro<br />chegar<br />
-            <span className="font-italic-serif text-copper">mais tarde</span>.
+            Reparo<br />no que passa<br />
+            <span className="font-italic-serif text-copper">despercebido</span>.
           </h1>
         </motion.div>
 
@@ -119,10 +119,10 @@ function SobrePage() {
       <div className="hairline mx-6 md:mx-12" />
 
       {/* ── O começo ── */}
-      <section className="px-6 md:px-12 py-28 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-start">
+      <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-start">
         <Fade className="md:col-span-5 md:sticky md:top-36">
           <div className="hover-zoom relative aspect-[3/4] overflow-hidden">
-            <img src={sobreTexts.comecoImage || farolPeniche} alt="Farol da fortaleza, Figueira da Foz" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img src={sobreTexts.comecoImage || farolPeniche} alt="Farolim vermelho do Forte de São Miguel Arcanjo, na Nazaré" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
           </div>
           <p className="font-mono-label text-foreground/30 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.comecoCaption}</p>
         </Fade>
@@ -173,7 +173,7 @@ function SobrePage() {
       </section>
 
       {/* ── Percurso ── */}
-      <section className="px-6 md:px-12 py-28 max-w-6xl mx-auto">
+      <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <Fade>
           <p className="font-mono-label text-copper mb-10">§ 04 — Percurso</p>
           <p className="font-display text-4xl md:text-5xl leading-[1.05] mb-16 max-w-2xl">
@@ -212,18 +212,25 @@ function SobrePage() {
       </div>
 
       {/* ── As quatro séries ── */}
-      <Fade className="px-6 md:px-12 py-28 max-w-6xl mx-auto">
+      <Fade className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <p className="font-mono-label text-copper mb-10">§ 05 — As séries</p>
         <p className="font-display text-4xl md:text-6xl leading-[1.05] mb-16 max-w-3xl">
-          Quatro séries paralelas.<br /><span className="font-italic-serif text-copper">Nenhuma fechada.</span>
+          {categories.length === 4 ? "Quatro séries paralelas." : "Séries paralelas."}<br /><span className="font-italic-serif text-copper">Nenhuma fechada.</span>
         </p>
+        {categories.length === 0 && (
+          <p className="font-italic-serif italic text-foreground/55 leading-relaxed mb-10">
+            As séries estão a revelar-se. Volta daqui a pouco — ou entra pelo arquivo.
+          </p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-foreground/10">
           {categories.map((cat, i) => (
-            <div key={cat.slug} className="bg-background px-8 py-10">
+            <Link key={cat.slug} to="/portfolio/$category" params={{ category: cat.slug }}
+              className="group bg-background px-8 py-10 block focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-inset">
               <p className="font-mono-label text-copper mb-6">{String(i + 1).padStart(2, "0")}</p>
-              <p className="font-display text-4xl mb-5">{cat.title}</p>
+              <p className="font-display text-4xl mb-5 group-hover:text-copper transition-colors duration-300">{cat.title}</p>
               <p className="text-foreground/60 leading-relaxed text-sm">{cat.description}</p>
-            </div>
+              <p className="mt-6 text-[10px] uppercase tracking-[0.32em] text-foreground/40 group-hover:text-copper transition-colors duration-300">Ver a série →</p>
+            </Link>
           ))}
         </div>
         <div className="mt-12">
@@ -234,7 +241,7 @@ function SobrePage() {
       </Fade>
 
       {/* ── Propósito ── */}
-      <Fade className="px-6 md:px-12 py-28 max-w-6xl mx-auto">
+      <Fade className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <p className="font-mono-label text-copper mb-8">§ 06 — O porquê</p>
         <p className="font-display text-4xl md:text-6xl leading-[1.05] mb-12 max-w-4xl">
           Nasceu de uma vontade simples: criar algo que se <span className="font-italic-serif text-copper">sinta</span> mais do que se veja.
@@ -250,7 +257,7 @@ function SobrePage() {
       </Fade>
 
       {/* ── Pequenas Constâncias ── */}
-      <section className="px-6 md:px-12 py-28 max-w-6xl mx-auto">
+      <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <Fade>
           <p className="font-mono-label text-copper mb-10">§ 07 — Pequenas constâncias</p>
           <p className="font-display text-4xl md:text-5xl leading-[1.05] mb-4 max-w-2xl">
@@ -294,7 +301,7 @@ function SobrePage() {
       </section>
 
       {/* ── Cartografia Pessoal ── */}
-      <section className="px-6 md:px-12 py-28 max-w-6xl mx-auto">
+      <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <Fade>
           <p className="font-mono-label text-copper mb-10">§ 09 — Cartografia pessoal</p>
           <p className="font-display text-4xl md:text-5xl leading-[1.05] mb-4 max-w-2xl">
@@ -333,7 +340,7 @@ function SobrePage() {
       </section>
 
       {/* ── Neste momento ── */}
-      <Fade className="px-6 md:px-12 py-28 max-w-6xl mx-auto">
+      <Fade className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <p className="font-mono-label text-copper mb-10">§ 10 — Neste momento</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-foreground/10 max-w-2xl">
           {[

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, createContext, useContext, type ReactNode } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { BotanicalMark } from "@/components/BotanicalMark";
 import { motion, AnimatePresence } from "framer-motion";
 import { isNightInPortugal, getSunTimes } from "@/lib/sun";
@@ -108,16 +108,60 @@ function SunIcon({ className }: { className?: string }) {
 }
 
 /* ── Modo noturno automático (Portugal — nascer/pôr do sol real) ─────────── */
+type ThemeMode = "auto" | "claro" | "escuro";
+const THEME_EVENT = "rosmaninho-tema-mudou";
+
+function applyThemeMode(mode: ThemeMode) {
+  const dark = mode === "escuro" || (mode === "auto" && isNightInPortugal());
+  document.documentElement.classList.toggle("dark", dark);
+}
+
 export function NightMode() {
   useEffect(() => {
     function apply() {
-      document.documentElement.classList.toggle("dark", isNightInPortugal());
+      const mode = (sessionStorage.getItem("rosmaninho-tema") as ThemeMode | null) ?? "auto";
+      applyThemeMode(mode);
     }
     apply();
     const id = setInterval(apply, 60_000); // verifica a cada minuto
-    return () => clearInterval(id);
+    window.addEventListener(THEME_EVENT, apply);
+    return () => { clearInterval(id); window.removeEventListener(THEME_EVENT, apply); };
   }, []);
   return null;
+}
+
+/** Controlo discreto do tema: automático (sol de Coimbra) → claro → escuro. */
+function ThemeToggle({ solarDark }: { solarDark: boolean }) {
+  const [mode, setMode] = useState<ThemeMode>("auto");
+  useEffect(() => {
+    setMode((sessionStorage.getItem("rosmaninho-tema") as ThemeMode | null) ?? "auto");
+  }, []);
+  function cycle() {
+    const next: ThemeMode = mode === "auto" ? "claro" : mode === "claro" ? "escuro" : "auto";
+    setMode(next);
+    if (next === "auto") sessionStorage.removeItem("rosmaninho-tema");
+    else sessionStorage.setItem("rosmaninho-tema", next);
+    applyThemeMode(next);
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }
+  const label =
+    mode === "auto"
+      ? "Tema automático, pelo sol de Coimbra. Tocar para forçar o tema claro."
+      : mode === "claro"
+        ? "Tema claro forçado nesta visita. Tocar para forçar o tema escuro."
+        : "Tema escuro forçado nesta visita. Tocar para voltar ao sol de Coimbra.";
+  return (
+    <button
+      type="button"
+      onClick={cycle}
+      aria-label={label}
+      title={label}
+      className="ml-1 inline-flex items-center justify-center w-9 h-9 rounded-full opacity-60 hover:opacity-100 hover:text-copper transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+    >
+      {mode === "escuro" || (mode === "auto" && solarDark) ? <MoonIcon /> : <SunIcon />}
+      <span className="sr-only">{label}</span>
+    </button>
+  );
 }
 
 /* ── Detector da palavra secreta "rosemary" ──────────────────────────────── */
@@ -272,12 +316,35 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
   const [menuOpen, setMenuOpen] = useState(false);
   const sunInfo = useSunInfo();
   const chrome = useChrome();
+  const { pathname } = useLocation();
+  const isCurrent = (to: string, exact?: boolean) =>
+    exact ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const menu = document.querySelector<HTMLElement>(".mobile-menu");
+    const focusables = () =>
+      Array.from(menu?.querySelectorAll<HTMLElement>("a[href], button") ?? []);
+    focusables()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setMenuOpen(false); return; }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -296,7 +363,7 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
 
           {/* ── Logo + easter egg lua/sol ── */}
-          <div className="relative group/logo">
+          <div className="relative group/logo flex items-center">
             <Link
               to="/"
               className="flex items-center gap-3"
@@ -345,6 +412,7 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
                 </span>
               )}
             </Link>
+            <ThemeToggle solarDark={sunInfo?.isDark ?? false} />
 
             {/* Tooltip — visível só em desktop ao hover, CSS puro */}
             {sunInfo && (
@@ -416,17 +484,21 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-10 text-[11px] tracking-[0.32em] uppercase">
-            {navLinks.map((l) => (
+            {navLinks.map((l) => {
+              const current = isCurrent(l.to, "exact" in l ? l.exact : undefined);
+              return (
               <Link
                 key={l.to}
                 to={l.to}
                 activeOptions={"exact" in l ? { exact: true } : undefined}
+                aria-current={current ? "page" : undefined}
                 className="link-underline hover:text-copper transition-colors"
-                style={{ color: "inherit" }}
+                style={{ color: current ? "var(--copper)" : "inherit" }}
               >
                 {chrome[l.labelKey]}
               </Link>
-            ))}
+              );
+            })}
             <div className="relative group/ig hidden md:block">
               <a
                 href={`https://instagram.com/${chrome.instagramHandle}`}
@@ -482,8 +554,9 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
           {/* Hamburger — mobile only */}
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 z-[310] relative"
+            className="md:hidden flex flex-col justify-center items-center w-11 h-11 gap-1.5 z-[310] relative"
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
             style={{ color: menuOpen ? "var(--cream)" : "inherit" }}
           >
             <span className={`block w-6 h-px bg-current transition-all duration-500 ${menuOpen ? "rotate-45 translate-y-[5px]" : ""}`} />
@@ -515,7 +588,10 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
                   <Link
                     to={l.to}
                     onClick={() => setMenuOpen(false)}
-                    className="font-display text-5xl text-cream hover:text-copper transition-colors duration-300 block py-2"
+                    aria-current={isCurrent(l.to, "exact" in l ? l.exact : undefined) ? "page" : undefined}
+                    className={`font-display text-5xl hover:text-copper transition-colors duration-300 block py-2 ${
+                      isCurrent(l.to, "exact" in l ? l.exact : undefined) ? "text-copper" : "text-cream"
+                    }`}
                   >
                     {chrome[l.labelKey]}
                   </Link>
@@ -549,6 +625,15 @@ function ClientYear() {
 /* ---------------- Footer ---------------- */
 export function SiteFooter() {
   const chrome = useChrome();
+  const navigate = useNavigate();
+  const pressTimer = useRef<number | null>(null);
+  const startPress = () => {
+    pressTimer.current = window.setTimeout(() => navigate({ to: "/rosemary" }), 900);
+  };
+  const cancelPress = () => {
+    if (pressTimer.current) window.clearTimeout(pressTimer.current);
+    pressTimer.current = null;
+  };
   return (
     <footer className="bg-foreground text-cream px-6 md:px-12 pt-28 pb-10">
       <div className="max-w-7xl mx-auto">
@@ -585,15 +670,19 @@ export function SiteFooter() {
         <p className="mt-6 text-[9px] tracking-[0.18em] text-cream/30 italic font-italic-serif lowercase text-center">
           {chrome.footerBotanical}
         </p>
-        <p className="mt-5 flex items-center justify-center gap-2.5 text-[9px] tracking-[0.18em] text-cream/35 font-mono-label lowercase">
-          <BotanicalMark size={12} className="text-copper/70" />
+        <p className="mt-5 flex items-center justify-center gap-2.5 text-[9px] tracking-[0.18em] text-cream/50 font-mono-label lowercase">
+          <span
+            role="presentation"
+            className="inline-flex p-1 cursor-pointer select-none"
+            onPointerDown={startPress}
+            onPointerUp={cancelPress}
+            onPointerLeave={cancelPress}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <BotanicalMark size={12} className="text-copper/80" />
+          </span>
           {chrome.footerSecret1}
-          <BotanicalMark size={12} className="text-copper/70" />
-        </p>
-        <p className="mt-4 flex items-center justify-center gap-2.5 text-[9px] tracking-[0.18em] text-cream/35 font-mono-label lowercase">
-          <BotanicalMark size={12} className="text-copper/70" />
-          {chrome.footerSecret2}
-          <BotanicalMark size={12} className="text-copper/70" />
+          <BotanicalMark size={12} className="text-copper/80" />
         </p>
       </div>
     </footer>

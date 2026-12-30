@@ -136,6 +136,11 @@ function JournalIndex() {
 
       {/* ── Lista de entradas — caderno ── */}
       <section className="px-6 md:px-12 max-w-4xl mx-auto pb-10">
+        {sorted.length === 0 && (
+          <p className="font-italic-serif italic text-lg text-foreground/55 leading-relaxed py-10">
+            O caderno está aberto, mas ainda sem entradas. A primeira página chega com a próxima pausa.
+          </p>
+        )}
         {sorted.map((entry, i) => {
           const d = new Date(entry.date);
           const dia = d.getDate();
@@ -154,19 +159,19 @@ function JournalIndex() {
               <Link
                 to="/diario/$slug"
                 params={{ slug: entry.slug }}
-                className="group relative block py-7 border-b border-foreground/6 overflow-hidden"
+                className="group relative block py-7 border-b border-foreground/6 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-inset"
               >
                 <div className="flex items-start gap-5 md:gap-8">
                   {/* Coluna data */}
                   <div className="shrink-0 w-14 md:w-20 pt-0.5 select-none flex flex-col items-start gap-0.5">
-                    <span className="font-mono-label text-[9px] text-foreground/25 tabular-nums leading-tight">
-                      {dia} {mes}.
+                    <span className="font-mono-label text-[9px] text-foreground/55 tabular-nums leading-tight">
+                      {dia} {mes}. {d.getFullYear()}
                     </span>
-                    <span className="font-mono-label text-[7px] text-copper/25 uppercase tracking-widest leading-tight">
+                    <span className="font-mono-label text-[8px] text-copper/80 uppercase tracking-widest leading-tight">
                       {entry.relatedCategory}
                     </span>
-                    <span className="font-mono-label text-[7px] text-foreground/12 mt-1.5 leading-tight">
-                      {String(i + 1).padStart(2, "0")}
+                    <span className="font-mono-label text-[8px] text-foreground/35 mt-1.5 leading-tight">
+                      {String(sorted.length - i).padStart(2, "0")}
                     </span>
                   </div>
 
@@ -176,12 +181,17 @@ function JournalIndex() {
                     <h2 className="font-display text-xl md:text-[1.85rem] leading-[1.1] group-hover:text-copper transition-colors duration-500">
                       {entry.title}
                     </h2>
-                    <p className="mt-3 text-foreground/42 leading-relaxed body-text text-sm max-w-xl">
+                    <p className="mt-3 text-foreground/65 leading-relaxed body-text text-sm max-w-xl">
                       {entry.excerpt}
                     </p>
-                    <span className="font-mono-label mt-5 inline-block text-foreground/20 group-hover:text-copper transition-colors duration-500 text-[9px] uppercase tracking-widest">
+                    <span className="font-mono-label mt-5 inline-block text-foreground/50 group-hover:text-copper transition-colors duration-500 text-[9px] uppercase tracking-widest">
                       ler →
                     </span>
+                  </div>
+
+                  {/* Miniatura fixa no telemóvel */}
+                  <div className="md:hidden shrink-0 w-16 h-20 overflow-hidden">
+                    <img src={entry.photoSrc} alt="" loading="lazy" className="w-full h-full object-cover" />
                   </div>
 
                   {/* Imagem ao hover */}

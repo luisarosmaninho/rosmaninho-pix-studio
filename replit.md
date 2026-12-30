@@ -35,7 +35,7 @@ See `.env.example` for all variables with descriptions.
 |---|---|---|
 | `NODE_ENV` | ✅ | Set to `production` — enables prod optimisations and startup DB seed |
 | `SITE_URL` | ✅ (behind proxy) | Public URL e.g. `https://rosmaninhofotografia.pt` — used for CSRF origin check |
-| `ADMIN_PASSWORD` | Recommended | Password for `/admin` — defaults to `"rosmaninho"` if unset (⚠️ change before going live) |
+| `ADMIN_PASSWORD` | ✅ | Password for `/admin`, set as a hosting secret — without it the admin stays closed (there is no default password) |
 | `DATABASE_URL` | Optional | PostgreSQL connection string — falls back to JSON files if not set |
 | `PORT` | Optional | HTTP port — hosting platforms inject this automatically; defaults to `5000` |
 | `GITHUB_TOKEN` | Optional | Personal access token for git push from the admin panel |

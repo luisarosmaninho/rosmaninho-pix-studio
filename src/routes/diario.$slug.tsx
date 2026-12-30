@@ -6,11 +6,17 @@ import { getJournalEntry } from "@/lib/journal";
 import { getJournal } from "@/lib/content-fns";
 
 export const Route = createFileRoute("/diario/$slug")({
-  beforeLoad: ({ params }) => {
-    if (!getJournalEntry(params.slug)) throw notFound();
+  beforeLoad: async ({ params }) => {
+    const journal = await getJournal().catch(() => []);
+    if (!journal.some((e) => e.slug === params.slug) && !getJournalEntry(params.slug)) {
+      throw notFound();
+    }
   },
   head: ({ params }) => {
     const e = getJournalEntry(params.slug);
+    const ogImage = e?.photoSrc
+      ? `https://rosmaninhofotografia.pt${e.photoSrc.startsWith("/") ? e.photoSrc : `/${e.photoSrc}`}`
+      : "https://rosmaninhofotografia.pt/og/diario.jpg";
     return {
       meta: [
         { title: `${e?.title ?? "Diário"} — Rosmaninho Fotografia` },
@@ -19,12 +25,12 @@ export const Route = createFileRoute("/diario/$slug")({
         { property: "og:description", content: e?.excerpt ?? "" },
         { property: "og:type", content: "article" },
         { property: "og:url", content: `https://rosmaninhofotografia.pt/diario/${params.slug}` },
-        { property: "og:image", content: "https://rosmaninhofotografia.pt/og/diario.jpg" },
+        { property: "og:image", content: ogImage },
         { property: "og:image:alt", content: `${e?.title ?? "Caderno de Matcha"} — Rosmaninho Fotografia` },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: `${e?.title ?? "Diário"} — Rosmaninho Fotografia` },
         { name: "twitter:description", content: e?.excerpt ?? "" },
-        { name: "twitter:image", content: "https://rosmaninhofotografia.pt/og/diario.jpg" },
+        { name: "twitter:image", content: ogImage },
       ],
       links: [{ rel: "canonical", href: `https://rosmaninhofotografia.pt/diario/${params.slug}` }],
     };
@@ -80,6 +86,7 @@ function EntryPage() {
   const { slug } = Route.useParams();
   const { journal } = Route.useLoaderData();
   const entry = journal.find((e) => e.slug === slug) ?? journal[0];
+  if (!entry) return <DiarioNotFound />;
   const sorted = [...journal].sort((a, b) => b.date.localeCompare(a.date));
   const currentIdx = sorted.findIndex((e) => e.slug === slug);
   const olderEntry = currentIdx < sorted.length - 1 ? sorted[currentIdx + 1] : null;
@@ -124,19 +131,22 @@ function EntryPage() {
         {/* ── Cabeçalho ── */}
         <header className="px-6 md:px-12 pt-32 md:pt-48 pb-12 max-w-6xl mx-auto">
           <motion.div variants={fadeUp} initial="hidden" animate="show">
-            <Link to="/diario" className="font-mono-label text-foreground/28 hover:text-copper transition-colors inline-block mb-14 text-[10px] uppercase tracking-[0.38em]">
+            <Link to="/diario" className="font-mono-label text-foreground/50 hover:text-copper transition-colors inline-block mb-14 text-[10px] uppercase tracking-[0.38em]">
               ← caderno de matcha
             </Link>
 
             {/* Layout com margem — caderno */}
-            <div className="flex gap-6 md:gap-10">
+            <div className="flex gap-4 md:gap-10">
               {/* Margem */}
-              <div className="shrink-0 w-16 md:w-24 border-r border-foreground/8 pr-4 pt-2 text-right select-none flex flex-col items-end gap-1.5">
-                <span className="font-mono-label text-[10px] text-foreground/30 tabular-nums">{dia} {mes}.</span>
-                <span className="font-mono-label text-[8px] text-foreground/20 tabular-nums">{ano}</span>
-                <span className="font-mono-label text-[8px] text-copper/30 uppercase tracking-widest mt-1">{entry.relatedCategory}</span>
+              <div className="shrink-0 w-10 md:w-24 border-r border-foreground/8 pr-2 md:pr-4 pt-2 text-right select-none flex flex-col items-end gap-1.5">
+                <span className="font-mono-label text-[10px] text-foreground/55 tabular-nums">{dia} {mes}.</span>
+                <span className="font-mono-label text-[8px] text-foreground/45 tabular-nums">{ano}</span>
+                <Link to="/portfolio/$category" params={{ category: entry.relatedCategory }}
+                  className="font-mono-label text-[8px] text-copper/80 hover:text-copper uppercase tracking-widest mt-1 underline-offset-4 hover:underline">
+                  {entry.relatedCategory}
+                </Link>
                 {entry.location && (
-                  <span className="font-mono-label text-[8px] text-foreground/22 uppercase tracking-widest mt-1">{entry.location}</span>
+                  <span className="font-mono-label text-[8px] text-foreground/45 uppercase tracking-widest mt-1">{entry.location}</span>
                 )}
               </div>
 
@@ -153,8 +163,8 @@ function EntryPage() {
         {/* ── Excerto ── */}
         <motion.div variants={fadeUp} initial="hidden" animate="show" transition={{ delay: 0.2 }}
           className="max-w-6xl mx-auto px-6 md:px-12 pb-16">
-          <div className="flex gap-6 md:gap-10">
-            <div className="shrink-0 w-16 md:w-24 border-r border-foreground/8" />
+          <div className="flex gap-4 md:gap-10">
+            <div className="shrink-0 w-10 md:w-24 border-r border-foreground/8" />
             <p className="font-italic-serif text-2xl md:text-4xl leading-[1.45] text-foreground/55 max-w-2xl">
               {entry.excerpt}
             </p>
@@ -173,8 +183,8 @@ function EntryPage() {
         >
           {/* Primeira parte do corpo */}
           <Fade className="max-w-6xl mx-auto px-6 md:px-12 pb-16">
-            <div className="flex gap-6 md:gap-10">
-              <div className="shrink-0 w-16 md:w-24 border-r border-foreground/8 pr-4 text-right select-none pt-1">
+            <div className="flex gap-4 md:gap-10">
+              <div className="shrink-0 w-10 md:w-24 border-r border-foreground/8 pr-2 md:pr-4 text-right select-none pt-1">
                 <span className="font-mono-label text-[8px] text-foreground/15">p.1</span>
               </div>
               <div className="flex-1 max-w-2xl space-y-8">
@@ -203,9 +213,9 @@ function EntryPage() {
                 />
               </motion.div>
 
-              <div className="max-w-6xl mx-auto px-6 md:px-12 mt-4 flex gap-6 md:gap-10">
-                <div className="shrink-0 w-16 md:w-24 border-r border-foreground/8" />
-                <figcaption className="font-mono-label text-foreground/22 text-[10px] italic">
+              <div className="max-w-6xl mx-auto px-6 md:px-12 mt-4 flex gap-4 md:gap-10">
+                <div className="shrink-0 w-10 md:w-24 border-r border-foreground/8" />
+                <figcaption className="font-mono-label text-foreground/45 text-[10px] italic">
                   {entry.photoTitle}
                 </figcaption>
               </div>
@@ -214,8 +224,8 @@ function EntryPage() {
 
           {/* Restante corpo */}
           <div className="max-w-6xl mx-auto px-6 md:px-12">
-            <div className="flex gap-6 md:gap-10">
-              <div className="shrink-0 w-16 md:w-24 border-r border-foreground/8 pr-4 text-right select-none pt-1">
+            <div className="flex gap-4 md:gap-10">
+              <div className="shrink-0 w-10 md:w-24 border-r border-foreground/8 pr-2 md:pr-4 text-right select-none pt-1">
                 {entry.body.length > 1 && (
                   <span className="font-mono-label text-[8px] text-foreground/15">p.2</span>
                 )}
@@ -249,7 +259,7 @@ function EntryPage() {
               <Link to="/diario/$slug" params={{ slug: olderEntry.slug }}
                 className="group block px-6 md:px-10 py-12 border-b md:border-b-0 md:border-r border-foreground/8 hover:bg-foreground/[0.018] transition-colors">
                 <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
-                  <p className="font-mono-label text-foreground/22 mb-4 text-[9px] uppercase tracking-[0.38em]">← entrada anterior</p>
+                  <p className="font-mono-label text-foreground/45 mb-4 text-[9px] uppercase tracking-[0.38em]">← entrada anterior</p>
                   <h3 className="font-display text-xl md:text-2xl leading-tight group-hover:text-copper transition-colors duration-500 max-w-sm">
                     {olderEntry.title}
                   </h3>
@@ -261,7 +271,7 @@ function EntryPage() {
               <Link to="/diario/$slug" params={{ slug: newerEntry.slug }}
                 className="group block px-6 md:px-10 py-12 md:text-right hover:bg-foreground/[0.018] transition-colors">
                 <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ delay: 0.1 }}>
-                  <p className="font-mono-label text-foreground/22 mb-4 text-[9px] uppercase tracking-[0.38em]">entrada seguinte →</p>
+                  <p className="font-mono-label text-foreground/45 mb-4 text-[9px] uppercase tracking-[0.38em]">entrada seguinte →</p>
                   <h3 className="font-display text-xl md:text-2xl leading-tight group-hover:text-copper transition-colors duration-500 max-w-sm md:ml-auto">
                     {newerEntry.title}
                   </h3>
