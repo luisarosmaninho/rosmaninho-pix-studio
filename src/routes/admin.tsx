@@ -1305,7 +1305,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
           placeholder="A fotografia tornou-se a minha forma de guardar emoções…" />
         <FreeBlock label="Parágrafo 2" value={p2}
           onChange={(v) => { setP2(v); setSaved(null); }} rows={3}
-          placeholder="Procuro criar fotografias que pareçam verdadeiras…" />
+          placeholder="Não procuro o perfeito. Procuro o verdadeiro…" />
         <div className="grid grid-cols-2 gap-3">
           <FreeBlock label="Whisper" hint="ex.: 'observação contínua · quatro séries abertas'" value={autoraW} onChange={setAutoraW} rows={1} />
           <FreeBlock label="Link 'Conhecer a autora'" hint="texto do link para /sobre" value={autoraLink} onChange={setAutoraLink} rows={1} />
