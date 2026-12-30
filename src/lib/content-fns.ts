@@ -644,7 +644,7 @@ export const HOMEPAGE_DEFAULTS: HomepageConfig = {
   heroHeadlinePart1: "Onde o tempo",
   heroHeadlineItalicWord: "para",
   heroHeadlinePart2: ", e a emoção fica.",
-  heroSubtitle: "Um caderno aberto de imagens — ruas, paisagens, rostos e mesas — feito devagar, com câmara e palavra. Por Luísa Rosmaninho.",
+  heroSubtitle: "Guardar o que o tempo leva, um instante de cada vez. Por Luísa Rosmaninho.",
   archiveWhisper: "arquivo lento · Coimbra · MMXX —",
   coordinatesWhisper: "40°12′N · 8°25′O",
   heroVolumeLabel: "N.º 001 · Vol. I",
