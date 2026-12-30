@@ -468,6 +468,46 @@ function base64ByteUpperBound(b64: string): number {
   return (clean.length / 4) * 3 - padding;
 }
 
+/**
+ * Variantes WebP leves (400/800/1600w, q~80, sem upscale) de um upload,
+ * geradas com sharp quando ele está disponível no servidor Node.
+ * Devolve null se o sharp não existir (ex.: Workers, ou produção só com
+ * dependências de runtime — o sharp é devDependency para o build) ou se
+ * a imagem não for processável (GIF animado, etc.): nesse caso o upload
+ * fica só com o original, como antes. O original é sempre guardado
+ * intacto; as variantes são cópias adicionais.
+ */
+async function makeUploadVariants(
+  buf: Buffer,
+): Promise<{ width: number; data: Buffer }[] | null> {
+  try {
+    // Import dinâmico e opcional: nunca deve partir o arranque do servidor.
+    const specifier = "sharp";
+    const mod = (await import(/* @vite-ignore */ specifier)) as {
+      default: (input: Buffer) => {
+        rotate: () => {
+          resize: (o: { width: number; withoutEnlargement: boolean }) => {
+            webp: (o: { quality: number }) => { toBuffer: () => Promise<Buffer> };
+          };
+        };
+      };
+    };
+    const sharp = mod.default;
+    const variants: { width: number; data: Buffer }[] = [];
+    for (const width of [400, 800, 1600]) {
+      const data = await sharp(buf)
+        .rotate()
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toBuffer();
+      variants.push({ width, data });
+    }
+    return variants;
+  } catch {
+    return null;
+  }
+}
+
 export const uploadSiteImage = createServerFn({ method: "POST" })
   .validator(
     (d: unknown) =>
@@ -503,6 +543,16 @@ export const uploadSiteImage = createServerFn({ method: "POST" })
       // being intercepted by the dev server's static-file handling.
       const name = `${base}-${unique}`;
       await saveImageToDb(name, sniffed, buf);
+      // Variantes leves ao lado do original (<nome>-400w, -800w, -1600w);
+      // o URL devolvido aponta para a maior e src/lib/img.ts monta o
+      // srcset a partir desse sufixo. Sem sharp, devolve o original.
+      const variants = sniffed === "image/gif" ? null : await makeUploadVariants(buf);
+      if (variants) {
+        for (const v of variants) {
+          await saveImageToDb(`${name}-${v.width}w`, "image/webp", v.data);
+        }
+        return { url: `/media/${name}-1600w` };
+      }
       return { url: `/media/${name}` };
     }
 
@@ -512,6 +562,16 @@ export const uploadSiteImage = createServerFn({ method: "POST" })
     const name = `${base}-${unique}${ext}`;
     await fs.promises.mkdir(UPLOAD_DIR, { recursive: true });
     await fs.promises.writeFile(path.join(UPLOAD_DIR, name), buf);
+    const variants = sniffed === "image/gif" ? null : await makeUploadVariants(buf);
+    if (variants) {
+      for (const v of variants) {
+        await fs.promises.writeFile(
+          path.join(UPLOAD_DIR, `${base}-${unique}-${v.width}w.webp`),
+          v.data,
+        );
+      }
+      return { url: `/uploads/${base}-${unique}-1600w.webp` };
+    }
     return { url: `/uploads/${name}` };
   });
 

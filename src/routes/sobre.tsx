@@ -5,11 +5,12 @@ import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { Whisper, WhisperLight } from "@/components/Whisper";
 import { getNesteMomento, MOMENTO_DEFAULT } from "@/lib/momento-fns";
 import { getSobre as getSobreTexts, getCategories, SOBRE_DEFAULTS } from "@/lib/content-fns";
-import portoRuaCalcada from "@/assets/porto-rua-calcada.jpg";
-import farolPeniche from "@/assets/farol-peniche.jpg";
-import barcoDouro from "@/assets/barco-douro.jpg";
-import portoAzulejos from "@/assets/porto-azulejos.jpg";
-import marTetrapodos from "@/assets/mar-tetrapodos.jpg";
+import { imgSrc, imgProps } from "@/lib/img";
+const portoRuaCalcada = imgSrc("porto-rua-calcada");
+const farolPeniche = imgSrc("farol-peniche");
+const barcoDouro = imgSrc("barco-douro");
+const portoAzulejos = imgSrc("porto-azulejos");
+const marTetrapodos = imgSrc("mar-tetrapodos");
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -20,10 +21,10 @@ export const Route = createFileRoute("/sobre")({
       { property: "og:description", content: "Sou a Luísa, ando muito a pé. Vivo em Coimbra, tenho sempre uma câmara comigo." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rosmaninhofotografia.pt/sobre" },
-      { property: "og:image", content: "https://rosmaninhofotografia.pt/og/sobre.jpg" },
+      { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-sobre.jpg" },
       { property: "og:image:alt", content: "Luísa Rosmaninho — fotógrafa, Coimbra" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/og/sobre.jpg" },
+      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/img/og-sobre.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://rosmaninhofotografia.pt/sobre" }],
   }),
@@ -101,7 +102,7 @@ function SobrePage() {
       {/* ── Imagem de abertura ── */}
       <Fade className="px-6 md:px-12 max-w-6xl mx-auto">
         <div className="hover-zoom relative aspect-[16/9] overflow-hidden">
-          <img src={sobreTexts.aberturaImage || portoRuaCalcada} alt="Rua de calçada ao entardecer" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img {...imgProps(sobreTexts.aberturaImage || portoRuaCalcada, "(min-width: 1152px) 1152px, 100vw", 1600)} alt="Rua de calçada ao entardecer" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           {sobreTexts.aberturaCaption && (
             <div className="absolute bottom-6 right-8 font-mono-label text-cream/50 text-[10px] uppercase tracking-[0.3em]">{sobreTexts.aberturaCaption}</div>
           )}
@@ -122,7 +123,7 @@ function SobrePage() {
       <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-start">
         <Fade className="md:col-span-5 md:sticky md:top-36">
           <div className="hover-zoom relative aspect-[3/4] overflow-hidden">
-            <img src={sobreTexts.comecoImage || farolPeniche} alt="Farolim vermelho sobre muralha de pedra junto ao mar" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img {...imgProps(sobreTexts.comecoImage || farolPeniche, "(min-width: 768px) 42vw, 100vw")} alt="Farolim vermelho sobre muralha de pedra junto ao mar" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           <p className="font-mono-label text-foreground/30 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.comecoCaption}</p>
         </Fade>
@@ -165,7 +166,7 @@ function SobrePage() {
           </Fade>
           <Fade delay={0.2} className="md:col-span-6">
             <div className="hover-zoom relative aspect-[4/5] overflow-hidden">
-              <img src={sobreTexts.detalheImage || barcoDouro} alt="Barco de madeira atracado no cais" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <img {...imgProps(sobreTexts.detalheImage || barcoDouro, "(min-width: 768px) 50vw, 100vw")} alt="Barco de madeira atracado no cais" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
             </div>
             <p className="font-mono-label text-cream/25 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.detalheCaption}</p>
           </Fade>
@@ -195,7 +196,7 @@ function SobrePage() {
       <div className="px-6 md:px-12 max-w-6xl mx-auto grid grid-cols-2 gap-px bg-foreground/10 mb-0">
         <Fade>
           <div className="hover-zoom relative aspect-[4/3] overflow-hidden">
-            <img src={sobreTexts.intermediaImage1 || portoAzulejos} alt="Esquina de prédio revestido a azulejos verdes" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img {...imgProps(sobreTexts.intermediaImage1 || portoAzulejos, "50vw", 400)} alt="Esquina de prédio revestido a azulejos verdes" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           {sobreTexts.intermediaCaption1 && (
             <p className="font-mono-label text-foreground/30 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.intermediaCaption1}</p>
@@ -203,7 +204,7 @@ function SobrePage() {
         </Fade>
         <Fade delay={0.1}>
           <div className="hover-zoom relative aspect-[4/3] overflow-hidden">
-            <img src={sobreTexts.intermediaImage2 || marTetrapodos} alt="Blocos de betão junto ao mar, com a costa ao fundo" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img {...imgProps(sobreTexts.intermediaImage2 || marTetrapodos, "50vw", 400)} alt="Blocos de betão junto ao mar, com a costa ao fundo" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           {sobreTexts.intermediaCaption2 && (
             <p className="font-mono-label text-foreground/30 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.intermediaCaption2}</p>

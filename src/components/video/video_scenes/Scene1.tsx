@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { RosemarySvg } from '../VideoTemplate';
+import { imgSrc, imgProps } from "@/lib/img";
 
 export function Scene1() {
   const [phase, setPhase] = useState(0);
@@ -26,7 +27,7 @@ export function Scene1() {
     >
       {/* Background Image */}
       <motion.img
-        src={`${import.meta.env.BASE_URL}images/darkroom-bg.png`}
+        {...imgProps(imgSrc("darkroom-bg"), "100vw", 1600)}
         className="absolute inset-0 w-full h-full object-cover opacity-30"
         initial={{ scale: 1.1, filter: 'blur(10px)' }}
         animate={{ scale: 1, filter: 'blur(0px)' }}

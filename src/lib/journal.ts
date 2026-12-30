@@ -1,4 +1,5 @@
 import type { CategorySlug } from "./photos";
+import { imgSrc } from "./img";
 
 export type JournalEntry = {
   slug: string;
@@ -12,13 +13,13 @@ export type JournalEntry = {
   relatedCategory: CategorySlug;
 };
 
-import mondegoFigura from "@/assets/mondego-figura.jpg";
-import telhadosNevoa from "@/assets/telhados-nevoa.jpg";
-import cafeMatcha from "@/assets/cafe-matcha.jpg";
-import retratoEsplanada from "@/assets/retrato-esplanada.jpg";
-import ribeiroMusgo from "@/assets/ribeiro-musgo.jpg";
-import barcoDouro from "@/assets/barco-douro.jpg";
-import ovosMexidos from "@/assets/ovos-mexidos.jpg";
+const mondegoFigura = imgSrc("mondego-figura");
+const telhadosNevoa = imgSrc("telhados-nevoa");
+const cafeMatcha = imgSrc("cafe-matcha");
+const retratoEsplanada = imgSrc("retrato-esplanada");
+const ribeiroMusgo = imgSrc("ribeiro-musgo");
+const barcoDouro = imgSrc("barco-douro");
+const ovosMexidos = imgSrc("ovos-mexidos");
 
 export const journal: JournalEntry[] = [
   {

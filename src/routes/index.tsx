@@ -7,21 +7,22 @@ import { Whisper, WhisperLight } from "@/components/Whisper";
 import { BotanicalMark } from "@/components/BotanicalMark";
 import { photos, categories, photosByCategory } from "@/lib/photos";
 import { journal } from "@/lib/journal";
-import portoStreet from "@/assets/porto-street.jpg";
-import sunsetBeach from "@/assets/sunset-beach.jpg";
-import river from "@/assets/river.jpg";
-import villageAlley from "@/assets/village-alley.jpg";
-import coimbraSkyline from "@/assets/coimbra-skyline.jpg";
-import waterSplash from "@/assets/water-splash.jpg";
-import arcoCoimbra from "@/assets/arco-coimbra.jpg";
-import retratoSol from "@/assets/retrato-sol.jpg";
-import ribeiroMusgo from "@/assets/ribeiro-musgo.jpg";
-import risottoCourgette from "@/assets/risotto-courgette.jpg";
-import portoRibeira from "@/assets/porto-ribeira.jpg";
-import farolPeniche from "@/assets/farol-peniche.jpg";
-import retratoEsplanada from "@/assets/retrato-esplanada.jpg";
-import cafeMatcha from "@/assets/cafe-matcha.jpg";
-import mondegoFigura from "@/assets/mondego-figura.jpg";
+import { imgSrc, imgProps, imgSrcSet } from "@/lib/img";
+const portoStreet = imgSrc("porto-street");
+const sunsetBeach = imgSrc("sunset-beach");
+const river = imgSrc("river");
+const villageAlley = imgSrc("village-alley");
+const coimbraSkyline = imgSrc("coimbra-skyline");
+const waterSplash = imgSrc("water-splash");
+const arcoCoimbra = imgSrc("arco-coimbra");
+const retratoSol = imgSrc("retrato-sol");
+const ribeiroMusgo = imgSrc("ribeiro-musgo");
+const risottoCourgette = imgSrc("risotto-courgette");
+const portoRibeira = imgSrc("porto-ribeira");
+const farolPeniche = imgSrc("farol-peniche");
+const retratoEsplanada = imgSrc("retrato-esplanada");
+const cafeMatcha = imgSrc("cafe-matcha");
+const mondegoFigura = imgSrc("mondego-figura");
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,12 +33,16 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Arquivo lento de imagens — urbanas, natureza, retratos e iguarias. Por Luísa Rosmaninho, Coimbra." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rosmaninhofotografia.pt" },
-      { property: "og:image", content: "https://rosmaninhofotografia.pt/og/cover.jpg" },
+      { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-cover.jpg" },
       { property: "og:image:alt", content: "Rosmaninho Fotografia — arquivo lento de imagens por Luísa Rosmaninho" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/og/cover.jpg" },
+      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/img/og-cover.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://rosmaninhofotografia.pt/" }],
+    links: [
+      { rel: "canonical", href: "https://rosmaninhofotografia.pt/" },
+      // Preload da variante certa do hero (a mesma que o srcset escolhe)
+      { rel: "preload", as: "image", href: portoStreet, imageSrcSet: imgSrcSet(portoStreet), imageSizes: "100vw", fetchPriority: "high" },
+    ],
   }),
   loader: async () => {
     const { getNesteMomento, MOMENTO_DEFAULT } = await import("@/lib/momento-fns");
@@ -141,10 +146,11 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
     <section className="relative w-full overflow-hidden select-none" style={{ height: "85vh", minHeight: 480 }}>
       {/* Photo layer — lazy: this section is well below the fold */}
       <img
-        src={photo.src}
+        {...imgProps(photo.src, "100vw", 1600)}
         alt={photo.caption}
         className="absolute inset-0 w-full h-full object-cover"
         loading="lazy"
+        decoding="async"
         draggable={false}
       />
       {/* Safelight tint — amber warm, visible only through the torch */}
@@ -329,10 +335,11 @@ function FilmLightbox({ index, frames, onClose, onPrev, onNext }: {
           <div className="flex-1 p-3 md:p-4">
             <div className="relative overflow-hidden" style={{ maxHeight: "62vh" }}>
               <img
-                src={frame.src}
+                {...imgProps(frame.src, "(max-width: 896px) 100vw, 896px", 1600)}
                 alt={frame.title}
                 className="w-full h-full object-contain"
                 style={{ maxHeight: "62vh", display: "block" }}
+                decoding="async"
               />
               {/* Very subtle vignette */}
               <div className="absolute inset-0 pointer-events-none"
@@ -408,7 +415,7 @@ function HomePage() {
       {/* ============ HERO — editorial, oversized ============ */}
       <section className="relative min-h-screen w-full overflow-hidden bg-foreground">
         <motion.img
-          src={homepageTexts.heroImage || portoStreet}
+          {...imgProps(homepageTexts.heroImage || portoStreet, "100vw", 1600)}
           alt="Rua antiga ao amanhecer: cadeiras de esplanada ainda encostadas, candeeiros acesos e a rua vazia a perder-se na primeira luz"
           className="absolute inset-0 h-full w-full object-cover opacity-80"
           initial={{ scale: 1.15 }}
@@ -531,7 +538,7 @@ function HomePage() {
 
           <div className="md:col-span-7 order-1 md:order-2 relative">
             <div className="hover-zoom warm-tone aspect-[4/5] relative">
-              <img src={homepageTexts.autoraImage || villageAlley} alt="Luísa Rosmaninho" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <img {...imgProps(homepageTexts.autoraImage || villageAlley, "(min-width: 768px) 58vw, 100vw")} alt="Luísa Rosmaninho" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
@@ -581,9 +588,10 @@ function HomePage() {
                   <div className="aspect-[4/3] lg:aspect-auto lg:h-full relative min-h-[340px]">
                     {coverPhoto && (
                       <img
-                        src={coverPhoto.src}
+                        {...imgProps(coverPhoto.src, "(min-width: 1024px) 50vw, 100vw")}
                         alt={c.title}
                         loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.04]"
                       />
                     )}
@@ -685,10 +693,11 @@ function HomePage() {
               >
                 <div className="relative overflow-hidden" style={{ height: 300 }}>
                   <img
-                    src={frame.src}
+                    {...imgProps(frame.src, "220px", 400)}
                     alt={frame.title}
                     className="w-full h-full object-cover grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <p className="absolute bottom-3 inset-x-3 font-display text-cream text-sm leading-tight opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -722,7 +731,7 @@ function HomePage() {
       <Section className="px-6 md:px-12 py-20 md:py-40 bg-foreground text-cream">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
           <div className="md:col-span-7 hover-zoom warm-tone aspect-[4/3] relative">
-            <img src={latestEntry.photoSrc} alt={latestEntry.photoTitle} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img {...imgProps(latestEntry.photoSrc, "(min-width: 768px) 58vw, 100vw")} alt={latestEntry.photoTitle} className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           <div className="md:col-span-5">
             <p className="font-mono-label text-copper mb-6">§ 04 — Diário · última entrada</p>

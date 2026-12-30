@@ -12,7 +12,8 @@
 
 import { createServer }            from "node:http";
 import { Readable }                from "node:stream";
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, readFileSync, statSync } from "node:fs";
+import { brotliCompressSync, gzipSync } from "node:zlib";
 import { join, extname }           from "node:path";
 import { fileURLToPath }           from "node:url";
 
@@ -42,6 +43,49 @@ const MIME = {
   ".txt":   "text/plain; charset=utf-8",
 };
 
+// Tipos de texto que vale a pena comprimir (imagens já vêm comprimidas).
+const COMPRESSIBLE = new Set([".js", ".mjs", ".css", ".html", ".json", ".svg", ".xml", ".txt"]);
+const compressedCache = new Map(); // filePath+encoding -> { mtimeMs, body }
+
+/** Corpo comprimido (brotli/gzip) de um ficheiro de texto, com cache em memória. */
+function compressedBody(filePath, stat, acceptEncoding) {
+  const encoding = /\bbr\b/.test(acceptEncoding)
+    ? "br"
+    : /\bgzip\b/.test(acceptEncoding)
+      ? "gzip"
+      : null;
+  if (!encoding || stat.size < 1024 || stat.size > 2 * 1024 * 1024) return null;
+  const key = `${filePath}:${encoding}`;
+  const hit = compressedCache.get(key);
+  if (hit && hit.mtimeMs === stat.mtimeMs) return { encoding, body: hit.body };
+  const raw = readFileSync(filePath);
+  const body = encoding === "br" ? brotliCompressSync(raw) : gzipSync(raw, { level: 9 });
+  compressedCache.set(key, { mtimeMs: stat.mtimeMs, body });
+  return { encoding, body };
+}
+
+/**
+ * Cache-Control por caminho:
+ * - /assets/ (hash do Vite), /img/<nome>-<hash>-<largura>.webp (hash do
+ *   original, gerado no build) e /uploads/ (nome único por upload):
+ *   imutável, 1 ano.
+ * - Restantes /img/ (favicon, ícones, OG — nomes estáveis): 1 dia.
+ * - O resto: 1 hora.
+ */
+function cacheControlFor(pathname) {
+  if (
+    pathname.startsWith("/assets/") ||
+    pathname.startsWith("/uploads/") ||
+    /^\/img\/.+-[0-9a-f]{8}-\d+\.webp$/.test(pathname)
+  ) {
+    return "public, max-age=31536000, immutable";
+  }
+  if (pathname.startsWith("/img/")) {
+    return "public, max-age=86400, stale-while-revalidate=604800";
+  }
+  return "public, max-age=3600";
+}
+
 /**
  * Try to serve a static file from dist/client/.
  * Returns true if the response was handled, false to fall through to SSR.
@@ -57,17 +101,28 @@ function tryServeStatic(nodeReq, nodeRes) {
     const stat = statSync(filePath);
     if (!stat.isFile()) return false;
 
-    const mime = MIME[extname(filePath)] ?? "application/octet-stream";
+    const ext = extname(filePath);
+    const mime = MIME[ext] ?? "application/octet-stream";
     nodeRes.statusCode = 200;
     nodeRes.setHeader("Content-Type", mime);
+    nodeRes.setHeader("Cache-Control", cacheControlFor(pathname));
+
+    const compressed = COMPRESSIBLE.has(ext)
+      ? compressedBody(filePath, stat, nodeReq.headers["accept-encoding"] ?? "")
+      : null;
+    if (compressed) {
+      nodeRes.setHeader("Content-Encoding", compressed.encoding);
+      nodeRes.setHeader("Vary", "Accept-Encoding");
+      nodeRes.setHeader("Content-Length", compressed.body.length);
+      nodeRes.end(nodeReq.method === "HEAD" ? undefined : compressed.body);
+      return true;
+    }
+
     nodeRes.setHeader("Content-Length", stat.size);
-    // Fingerprinted assets (content-hashed) can be cached forever; others: 1 h
-    nodeRes.setHeader(
-      "Cache-Control",
-      pathname.startsWith("/assets/")
-        ? "public, max-age=31536000, immutable"
-        : "public, max-age=3600",
-    );
+    if (nodeReq.method === "HEAD") {
+      nodeRes.end();
+      return true;
+    }
     createReadStream(filePath).pipe(nodeRes);
     return true;
   } catch {

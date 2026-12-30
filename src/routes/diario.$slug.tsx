@@ -4,6 +4,7 @@ import type { Variants } from "framer-motion";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { getJournalEntry } from "@/lib/journal";
 import { getJournal } from "@/lib/content-fns";
+import { imgProps } from "@/lib/img";
 
 export const Route = createFileRoute("/diario/$slug")({
   beforeLoad: async ({ params }) => {
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/diario/$slug")({
     const e = getJournalEntry(params.slug);
     const ogImage = e?.photoSrc
       ? `https://rosmaninhofotografia.pt${e.photoSrc.startsWith("/") ? e.photoSrc : `/${e.photoSrc}`}`
-      : "https://rosmaninhofotografia.pt/og/diario.jpg";
+      : "https://rosmaninhofotografia.pt/img/og-diario.jpg";
     return {
       meta: [
         { title: `${e?.title ?? "Diário"} — Rosmaninho Fotografia` },
@@ -113,7 +114,7 @@ function EntryPage() {
     "publisher": { "@id": "https://rosmaninhofotografia.pt/#organization" },
     "image": {
       "@type": "ImageObject",
-      "url": "https://rosmaninhofotografia.pt/og/diario.jpg",
+      "url": "https://rosmaninhofotografia.pt/img/og-diario.jpg",
     },
     "isPartOf": {
       "@type": "Blog",
@@ -206,10 +207,11 @@ function EntryPage() {
                 transition={{ duration: 1.2, ease: "easeOut" }}
               >
                 <img
-                  src={entry.photoSrc}
+                  {...imgProps(entry.photoSrc, "100vw", 1600)}
                   alt={entry.photoTitle}
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
               </motion.div>
 

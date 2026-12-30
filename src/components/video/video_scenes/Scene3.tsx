@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { imgSrc, imgProps } from "@/lib/img";
 
 export function Scene3() {
   const [phase, setPhase] = useState(0);
@@ -26,7 +27,7 @@ export function Scene3() {
       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
     >
       <motion.img
-        src={`${import.meta.env.BASE_URL}images/coimbra-bg.png`}
+        {...imgProps(imgSrc("coimbra-bg"), "100vw", 1600)}
         className="absolute inset-0 w-full h-full object-cover opacity-15"
         initial={{ x: '5%' }}
         animate={{ x: '-5%' }}

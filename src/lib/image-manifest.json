@@ -1,0 +1,728 @@
+{
+  "arco-coimbra": {
+    "w": 1440,
+    "h": 1800,
+    "hash": "97a1c76c",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "areia-onda": {
+    "w": 1702,
+    "h": 1277,
+    "hash": "b74f5bab",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "arvore-calcada": {
+    "w": 2304,
+    "h": 4096,
+    "hash": "090629ff",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "banco-entardecer": {
+    "w": 2112,
+    "h": 1584,
+    "hash": "025b6a8b",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "barco-douro": {
+    "w": 2976,
+    "h": 1680,
+    "hash": "d56bb1b9",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "cafe-matcha": {
+    "w": 2820,
+    "h": 1680,
+    "hash": "f6161cbf",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "candeeiro-rua": {
+    "w": 1792,
+    "h": 1344,
+    "hash": "ac417e22",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "cidade-cores": {
+    "w": 4608,
+    "h": 3456,
+    "hash": "f8bc3fc6",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "cidade-nevoa": {
+    "w": 1025,
+    "h": 769,
+    "hash": "2c1cd19c",
+    "widths": [
+      400,
+      800,
+      1025
+    ]
+  },
+  "cocktail-frasco": {
+    "w": 1844,
+    "h": 3148,
+    "hash": "e22d8783",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "coimbra": {
+    "w": 1440,
+    "h": 1440,
+    "hash": "6350e399",
+    "widths": [
+      400,
+      800,
+      1440
+    ]
+  },
+  "coimbra-bg": {
+    "w": 1408,
+    "h": 768,
+    "hash": "272379f3",
+    "widths": [
+      400,
+      800,
+      1408
+    ]
+  },
+  "coimbra-cima": {
+    "w": 2721,
+    "h": 2041,
+    "hash": "13be3e5f",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "coimbra-skyline": {
+    "w": 1824,
+    "h": 1368,
+    "hash": "3f11ecca",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "costa-floresta": {
+    "w": 2040,
+    "h": 942,
+    "hash": "dca22e2f",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "costa-vila": {
+    "w": 2040,
+    "h": 942,
+    "hash": "d30d9522",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "darkroom-bg": {
+    "w": 1408,
+    "h": 768,
+    "hash": "1391e2e1",
+    "widths": [
+      400,
+      800,
+      1408
+    ]
+  },
+  "dom-luis-douro": {
+    "w": 1792,
+    "h": 1344,
+    "hash": "5360c60d",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "edificio-classico": {
+    "w": 2721,
+    "h": 2041,
+    "hash": "1273c1ab",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "edificio-moderno": {
+    "w": 1956,
+    "h": 1468,
+    "hash": "3db23885",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "exposicao-rua": {
+    "w": 1956,
+    "h": 2445,
+    "hash": "acdbc332",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "fabrica-cabo": {
+    "w": 2040,
+    "h": 942,
+    "hash": "eb800938",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "fachada-ornamentos": {
+    "w": 1790,
+    "h": 1344,
+    "hash": "dbdd9796",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "fachada-trepadeira": {
+    "w": 1954,
+    "h": 1954,
+    "hash": "1b3747e1",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "farol-entrada": {
+    "w": 2040,
+    "h": 942,
+    "hash": "50f6a4a0",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "farol-frente": {
+    "w": 2040,
+    "h": 942,
+    "hash": "b534370b",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "farol-peniche": {
+    "w": 1148,
+    "h": 2040,
+    "hash": "86be2120",
+    "widths": [
+      400,
+      800,
+      1148
+    ]
+  },
+  "fio-agua": {
+    "w": 1026,
+    "h": 770,
+    "hash": "d5a63048",
+    "widths": [
+      400,
+      800,
+      1026
+    ]
+  },
+  "gelado-bolacha": {
+    "w": 1920,
+    "h": 1454,
+    "hash": "721dc582",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "hamburguer-tabua": {
+    "w": 2040,
+    "h": 942,
+    "hash": "06a3f435",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "janela-antiga": {
+    "w": 2112,
+    "h": 1600,
+    "hash": "1bf3ee74",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "logo-header-dark": {
+    "w": 808,
+    "h": 375,
+    "hash": "42e5c51f",
+    "widths": [
+      400
+    ]
+  },
+  "logo-header-light": {
+    "w": 808,
+    "h": 375,
+    "hash": "4dbf938b",
+    "widths": [
+      400
+    ]
+  },
+  "mar-calmo": {
+    "w": 2040,
+    "h": 942,
+    "hash": "760c09e8",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "mar-edificio": {
+    "w": 2040,
+    "h": 942,
+    "hash": "49f28eaf",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "mar-nuvens": {
+    "w": 2040,
+    "h": 942,
+    "hash": "a9ddb83a",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "mar-panorama": {
+    "w": 2040,
+    "h": 942,
+    "hash": "2518603b",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "mar-tetrapodos": {
+    "w": 2040,
+    "h": 1148,
+    "hash": "4efa824b",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "mar-vasto": {
+    "w": 2040,
+    "h": 942,
+    "hash": "8ffab4c1",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "metro-porto": {
+    "w": 1342,
+    "h": 1342,
+    "hash": "dea5bea1",
+    "widths": [
+      400,
+      800,
+      1342
+    ]
+  },
+  "mondego-figura": {
+    "w": 3264,
+    "h": 2448,
+    "hash": "0e813be0",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "monte-outono": {
+    "w": 2112,
+    "h": 1600,
+    "hash": "65f1887c",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "mural-reflexo": {
+    "w": 876,
+    "h": 658,
+    "hash": "67472814",
+    "widths": [
+      400,
+      800,
+      876
+    ]
+  },
+  "ovos-mexidos": {
+    "w": 1824,
+    "h": 1368,
+    "hash": "d3710df6",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-azulejos": {
+    "w": 1536,
+    "h": 2722,
+    "hash": "06e54b49",
+    "widths": [
+      400,
+      800,
+      1536
+    ]
+  },
+  "porto-bridge": {
+    "w": 1792,
+    "h": 1344,
+    "hash": "e743a06f",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-cupula": {
+    "w": 2976,
+    "h": 1680,
+    "hash": "b1772c12",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-douro": {
+    "w": 1791,
+    "h": 1343,
+    "hash": "d6dd7c2a",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-douro-barco": {
+    "w": 1790,
+    "h": 1343,
+    "hash": "7ca5cedf",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-luisi": {
+    "w": 2976,
+    "h": 1680,
+    "hash": "f133af8f",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-ribeira": {
+    "w": 2976,
+    "h": 1680,
+    "hash": "9d39bf55",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-ribeira-panorama": {
+    "w": 1792,
+    "h": 1340,
+    "hash": "ece65e36",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-rua-calcada": {
+    "w": 1643,
+    "h": 2910,
+    "hash": "c8b72fac",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "porto-street": {
+    "w": 1083,
+    "h": 1920,
+    "hash": "8d853d0f",
+    "widths": [
+      400,
+      800,
+      1083
+    ]
+  },
+  "praca-fonte": {
+    "w": 2588,
+    "h": 2588,
+    "hash": "376836f9",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "praia-longa": {
+    "w": 2040,
+    "h": 942,
+    "hash": "b7bd0f13",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "queda-agua": {
+    "w": 1824,
+    "h": 1367,
+    "hash": "7fc0fa94",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "retrato-cidade": {
+    "w": 2976,
+    "h": 1680,
+    "hash": "44e3c69f",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "retrato-esplanada": {
+    "w": 2048,
+    "h": 1146,
+    "hash": "d5bcea36",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "retrato-sol": {
+    "w": 2048,
+    "h": 1146,
+    "hash": "1d048867",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "ribeiro-musgo": {
+    "w": 1789,
+    "h": 1342,
+    "hash": "5516688e",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "risotto-courgette": {
+    "w": 1824,
+    "h": 1367,
+    "hash": "06a9aef7",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "river": {
+    "w": 1080,
+    "h": 810,
+    "hash": "616f1d99",
+    "widths": [
+      400,
+      800,
+      1080
+    ]
+  },
+  "rua-descida": {
+    "w": 1865,
+    "h": 1399,
+    "hash": "3d6ae3d4",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "rua-figura": {
+    "w": 3456,
+    "h": 2591,
+    "hash": "b00d4f96",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "sandes-ribs": {
+    "w": 1824,
+    "h": 1367,
+    "hash": "f73f5b8f",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "stone-village": {
+    "w": 1025,
+    "h": 1824,
+    "hash": "e61ac264",
+    "widths": [
+      400,
+      800,
+      1025
+    ]
+  },
+  "sunset-beach": {
+    "w": 1920,
+    "h": 1440,
+    "hash": "e72f8b49",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "telhados-nevoa": {
+    "w": 2986,
+    "h": 2239,
+    "hash": "d04920cb",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "village-alley": {
+    "w": 1025,
+    "h": 1824,
+    "hash": "24116de5",
+    "widths": [
+      400,
+      800,
+      1025
+    ]
+  },
+  "waffle-ovo": {
+    "w": 1920,
+    "h": 1440,
+    "hash": "62e65919",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "water-splash": {
+    "w": 1026,
+    "h": 770,
+    "hash": "e8c59b83",
+    "widths": [
+      400,
+      800,
+      1026
+    ]
+  },
+  "waterfall": {
+    "w": 1824,
+    "h": 1367,
+    "hash": "2d9251fc",
+    "widths": [
+      400,
+      800,
+      1600
+    ]
+  }
+}
