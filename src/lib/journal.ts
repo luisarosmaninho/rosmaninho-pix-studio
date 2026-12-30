@@ -65,7 +65,7 @@ export const journal: JournalEntry[] = [
       "Fiz estas fotografias em silêncio. Sem música, sem ninguém ao telefone, sem a urgência habitual de registar depressa antes que desapareça. A névoa pede quietude em troca de se deixar fotografar. Cumpri — e ela ficou o tempo suficiente para eu perceber que não estava a fotografar a névoa. Estava a fotografar o que a névoa escondia ao escolher o que mostrar.",
     ],
     photoSrc: telhadosNevoa,
-    photoTitle: "Telhados de Coimbra na névoa",
+    photoTitle: "Telhados que descem devagar",
     relatedCategory: "urbanas",
   },
   {
@@ -125,7 +125,7 @@ export const journal: JournalEntry[] = [
       "Não há ninguém nesta fotografia. É exactamente isso que me interessa nela. O barco existe. O cais existe. O rio existe. Mas o tempo parou — ou pelo menos parou o suficiente para eu ter a fotografia antes de voltar a andar. Há imagens que são sobre a ausência. Sobre o que está mas não interfere. Sobre o silêncio das coisas antes de alguém chegar para lhes pedir que sirvam para alguma coisa.",
     ],
     photoSrc: barcoDouro,
-    photoTitle: "Barco ancorado no Douro",
+    photoTitle: "Barco ancorado",
     relatedCategory: "urbanas",
   },
 ];

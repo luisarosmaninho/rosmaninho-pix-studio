@@ -44,6 +44,7 @@ function ContactoPage() {
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
+  const [submitted, setSubmitted] = useState<{ nome: string; email: string; assunto?: string; mensagem: string } | null>(null);
   const [assunto, setAssunto] = useState<string | null>(null);
 
   const [notaPessoal, setNotaPessoal] = useState(texts.notasPool[0] ?? "");
@@ -73,6 +74,7 @@ function ContactoPage() {
     setSending(true);
     try {
       const result = await sendContactEmail({ data: parsed.data });
+      setSubmitted(parsed.data);
       setSmtpMissing(result.smtpMissing === true);
       setSent(true);
     } catch {
@@ -141,11 +143,14 @@ function ContactoPage() {
                       <p className="font-italic-serif text-4xl text-foreground/50 mb-4">Falta um passo.</p>
                       <p className="text-foreground/55 leading-relaxed" role="status">
                         O formulário está temporariamente indisponível e a tua mensagem ainda não saiu daqui.
-                        Para não se perder, escreve-me diretamente para{" "}
-                        <a href="mailto:ola@rosmaninhofotografia.pt" className="text-copper underline underline-offset-4">
-                          ola@rosmaninhofotografia.pt
-                        </a>
-                        .
+                        Para não se perder,{" "}
+                        <a
+                          href={`mailto:ola@rosmaninhofotografia.pt?subject=${encodeURIComponent(`Mensagem de ${submitted?.nome ?? ""}${submitted?.assunto ? ` · ${submitted.assunto}` : ""} — Rosmaninho Fotografia`)}&body=${encodeURIComponent(`${submitted?.mensagem ?? ""}\n\n— ${submitted?.nome ?? ""} (${submitted?.email ?? ""})`)}`}
+                          className="text-copper underline underline-offset-4"
+                        >
+                          envia-ma diretamente por email
+                        </a>{" "}
+                        — já vai escrita, é só carregares em enviar.
                       </p>
                     </>
                   ) : (

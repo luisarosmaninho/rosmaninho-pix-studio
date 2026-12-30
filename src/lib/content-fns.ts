@@ -1,9 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import fs from "fs";
 import path from "path";
-import { readConfig, writeConfig, syncDbToJson, getConfigFilenames, saveImageToDb, hasDb } from "./db";
+import { readConfig, writeConfig, syncDbToJson, getConfigFilenames, saveImageToDb, readImageFromDb, hasDb } from "./db";
 import { MAX_IMAGE_SIZE_BYTES } from "./upload-limits";
-import { checkAdminPassword as checkPassword } from "./admin-auth";
+import { checkAdminPassword as checkPassword, requireAdmin } from "./admin-auth";
+import { PHOTO_LOCATIONS } from "./photo-locations.server";
+import { planPublishImages } from "./publish-images.server";
 import { categories as staticCategories, photos as staticPhotos } from "./photos";
 import type { Category, Photo } from "./photos";
 import { journal as staticJournal } from "./journal";
@@ -79,6 +81,11 @@ async function readNewPhotos(): Promise<NewPhotoEntry[]> {
   return cfg<NewPhotoEntry[]>("new_photos", NEW_PHOTOS_JSON, []);
 }
 
+/**
+ * Fotografias para o VISITANTE: título, descrição e condições.
+ * Local e data nunca saem daqui — o local é só interno (admin) e a
+ * data da fotografia não se mostra.
+ */
 export const getPhotosWithMeta = createServerFn({ method: "GET" }).handler(async (): Promise<Photo[]> => {
   const overrides = await cfg<PhotosMetaConfig>("photos_meta", PHOTOS_META_JSON, {});
   const staticWithMeta = staticPhotos.map((photo) => {
@@ -90,8 +97,6 @@ export const getPhotosWithMeta = createServerFn({ method: "GET" }).handler(async
       meta: {
         description: ov.description ?? photo.meta.description,
         ...(ov.conditions ? { conditions: ov.conditions } : photo.meta.conditions ? { conditions: photo.meta.conditions } : {}),
-        ...(ov.date ? { date: ov.date } : {}),
-        ...(ov.location ? { location: ov.location } : {}),
       },
     };
   });
@@ -104,16 +109,56 @@ export const getPhotosWithMeta = createServerFn({ method: "GET" }).handler(async
     meta: {
       description: np.description,
       ...(np.conditions ? { conditions: np.conditions } : {}),
-      ...(np.date ? { date: np.date } : {}),
-      ...(np.location ? { location: np.location } : {}),
     },
   }));
   return [...staticWithMeta, ...newPhotos];
 });
 
-export const getNewPhotos = createServerFn({ method: "GET" }).handler(async (): Promise<NewPhotoEntry[]> => {
-  return readNewPhotos();
+/** Fotografia tal como o admin a vê: com local e data internos. */
+export type AdminPhoto = Photo & { meta: Photo["meta"] & { date: string; location: string } };
+
+/**
+ * Fotografias completas, só para o admin autenticado (sessão ou
+ * palavra-passe). É aqui — e só aqui — que o local interno aparece.
+ */
+export const getAdminPhotos = createServerFn({ method: "GET" }).handler(async (): Promise<AdminPhoto[]> => {
+  requireAdmin();
+  const overrides = await cfg<PhotosMetaConfig>("photos_meta", PHOTOS_META_JSON, {});
+  const staticWithMeta: AdminPhoto[] = staticPhotos.map((photo) => {
+    const ov = overrides[photo.id];
+    return {
+      ...photo,
+      title: ov?.title ?? photo.title,
+      meta: {
+        description: ov?.description ?? photo.meta.description,
+        conditions: ov?.conditions ?? photo.meta.conditions,
+        date: ov?.date ?? "",
+        location: ov?.location ?? PHOTO_LOCATIONS[photo.id] ?? "",
+      },
+    };
+  });
+  const newPhotos: AdminPhoto[] = (await readNewPhotos()).map((np) => ({
+    id: np.id,
+    src: np.src,
+    title: np.title,
+    category: np.category as Photo["category"],
+    orientation: (np.orientation ?? "landscape") as Photo["orientation"],
+    meta: {
+      description: np.description,
+      conditions: np.conditions || undefined,
+      date: np.date ?? "",
+      location: np.location ?? "",
+    },
+  }));
+  return [...staticWithMeta, ...newPhotos];
 });
+
+/** Fotos novas sem local/data — o visitante nunca recebe esses campos. */
+export const getNewPhotos = createServerFn({ method: "GET" }).handler(
+  async (): Promise<Omit<NewPhotoEntry, "location" | "date">[]> => {
+    return (await readNewPhotos()).map(({ location: _location, date: _date, ...rest }) => rest);
+  }
+);
 
 export const savePhotoMeta = createServerFn({ method: "POST" })
   .validator((d: unknown) => d as { password: string; photoId: string; title: string; description: string; conditions: string; date: string; location: string })
@@ -1019,6 +1064,7 @@ export type GitInfo = {
 };
 
 export const getGitInfo = createServerFn({ method: "GET" }).handler(async (): Promise<GitInfo> => {
+  requireAdmin();
   // Try git CLI first (works in dev / Replit workspace).
   try {
     const { spawnSync } = await import("child_process");
@@ -1124,16 +1170,33 @@ export const gitCommitAndPush = createServerFn({ method: "POST" })
     const cwd = process.cwd();
     const filenames = getConfigFilenames();
 
-    const treeItems: { path: string; mode: string; type: string; sha: string }[] = [];
+    // Fotografias novas (BD, /media/…) também vão no commit, em
+    // public/uploads/, e os JSON do commit apontam para lá — um deploy
+    // novo a partir do GitHub serve-as sem a BD antiga. Só as
+    // referenciadas; se faltar alguma, isto lança erro e nada publica.
+    const rawContents = new Map<string, string>();
     for (const filename of filenames) {
-      let content: string;
-      try { content = readFileSync(join(cwd, filename), "utf-8"); }
-      catch { continue; } // file doesn't exist yet, skip
+      try { rawContents.set(filename, readFileSync(join(cwd, filename), "utf-8")); }
+      catch { /* file doesn't exist yet, skip */ }
+    }
+    const planned = await planPublishImages(rawContents, readImageFromDb);
+
+    const treeItems: { path: string; mode: string; type: string; sha: string }[] = [];
+    const treePaths = new Set<string>();
+    const addBlob = async (path: string, data: Buffer) => {
+      if (treePaths.has(path)) return;
+      treePaths.add(path);
       const blob = await gh("POST", "/git/blobs", {
-        content: Buffer.from(content).toString("base64"),
+        content: data.toString("base64"),
         encoding: "base64",
       });
-      treeItems.push({ path: filename, mode: "100644", type: "blob", sha: blob.sha });
+      treeItems.push({ path, mode: "100644", type: "blob", sha: blob.sha });
+    };
+    for (const [filename, content] of planned.contents) {
+      await addBlob(filename, Buffer.from(content));
+    }
+    for (const file of planned.files) {
+      await addBlob(file.path, file.data);
     }
 
     // Also publish uploaded image binaries so the /uploads/... URLs referenced
@@ -1145,11 +1208,7 @@ export const gitCommitAndPush = createServerFn({ method: "POST" })
       for (const ent of readdirSync(join(cwd, uploadsRel), { withFileTypes: true })) {
         if (!ent.isFile() || ent.name.startsWith(".")) continue;
         const bin = readFileSync(join(cwd, uploadsRel, ent.name));
-        const blob = await gh("POST", "/git/blobs", {
-          content: bin.toString("base64"),
-          encoding: "base64",
-        });
-        treeItems.push({ path: `${uploadsRel}/${ent.name}`, mode: "100644", type: "blob", sha: blob.sha });
+        await addBlob(`${uploadsRel}/${ent.name}`, bin);
       }
     } catch { /* uploads dir may not exist yet — nothing to publish */ }
 
@@ -1164,7 +1223,9 @@ export const gitCommitAndPush = createServerFn({ method: "POST" })
 
     return {
       ok: true,
-      message: "Publicado no GitHub com sucesso.",
+      message: planned.files.length > 0
+        ? `Publicado no GitHub com sucesso, com ${planned.files.length} ${planned.files.length === 1 ? "fotografia nova" : "fotografias novas"}.`
+        : "Publicado no GitHub com sucesso.",
       commitHash: (newCommit.sha as string).slice(0, 7),
       commitMessage: msg,
     };

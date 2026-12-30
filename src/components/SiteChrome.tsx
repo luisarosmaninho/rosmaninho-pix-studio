@@ -317,6 +317,7 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
   const [menuOpen, setMenuOpen] = useState(false);
   const sunInfo = useSunInfo();
   const chrome = useChrome();
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   const isCurrent = (to: string, exact?: boolean) =>
     exact ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
@@ -334,7 +335,7 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
       Array.from(menu?.querySelectorAll<HTMLElement>("a[href], button") ?? []);
     focusables()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setMenuOpen(false); return; }
+      if (e.key === "Escape") { setMenuOpen(false); hamburgerRef.current?.focus(); return; }
       if (e.key !== "Tab") return;
       const items = focusables();
       if (items.length === 0) return;
@@ -353,14 +354,16 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
   }, [menuOpen]);
 
   const isOverlay = variant === "overlay" && !scrolled;
-  const headerBg = scrolled
-    ? "bg-background/95 backdrop-blur-md border-b border-border"
-    : isOverlay ? "bg-transparent" : "bg-background";
-  const text = isOverlay ? "text-cream" : "text-foreground";
+  const headerBg = menuOpen
+    ? "bg-transparent"
+    : scrolled
+      ? "bg-background/95 backdrop-blur-md border-b border-border"
+      : isOverlay ? "bg-transparent" : "bg-background";
+  const text = menuOpen || isOverlay ? "text-cream" : "text-foreground";
 
   return (
     <>
-      <header className={`fixed top-0 inset-x-0 z-40 transition-all duration-700 ${headerBg} ${text}`}>
+      <header className={`fixed top-0 inset-x-0 ${menuOpen ? "z-[320]" : "z-40"} transition-all duration-700 ${headerBg} ${text}`}>
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
 
           {/* ── Logo + easter egg lua/sol ── */}
@@ -554,6 +557,7 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
 
           {/* Hamburger — mobile only */}
           <button
+            ref={hamburgerRef}
             onClick={() => setMenuOpen((v) => !v)}
             className="md:hidden flex flex-col justify-center items-center w-11 h-11 gap-1.5 z-[310] relative"
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
@@ -577,6 +581,14 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           >
+            <button
+              type="button"
+              onClick={() => { setMenuOpen(false); hamburgerRef.current?.focus(); }}
+              aria-label="Fechar menu"
+              className="absolute top-5 right-6 w-11 h-11 flex items-center justify-center text-cream text-2xl leading-none"
+            >
+              ×
+            </button>
             <p className="font-mono-label text-cream/30 mb-12">Rosmaninho Fotografia</p>
             <nav className="flex flex-col gap-1">
               {navLinks.map((l, i) => (

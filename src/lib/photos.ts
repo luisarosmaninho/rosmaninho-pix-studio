@@ -83,11 +83,14 @@ export type Category = {
   quoteSource: string;
 };
 
+/**
+ * Metadados PÚBLICOS da fotografia. Local e data nunca entram aqui:
+ * o local vive só no servidor (photo-locations.server.ts) e a data da
+ * fotografia não é mostrada em lado nenhum.
+ */
 export type PhotoMeta = {
   description: string;
   conditions?: string;
-  date?: string;
-  location?: string;
 };
 
 export type Photo = {
@@ -178,7 +181,7 @@ export const photos: Photo[] = [
     title: "As cadeiras ainda dormem",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Há ruas que nascem de hortas e aprendem devagar a ser comércio, entre ourives, cafés e passos apressados. Esta ainda guarda esse ritmo antigo, como se acordasse sempre um pouco depois das outras.", location: "Rua das Flores, Porto", conditions: "entardecer · luz rasante · inverno" },
+    meta: { description: "Há ruas que nascem de hortas e aprendem devagar a ser comércio, entre ourives, cafés e passos apressados. Esta ainda guarda esse ritmo antigo, como se acordasse sempre um pouco depois das outras.", conditions: "entardecer · luz rasante · inverno" },
   },
   {
     id: "coimbra",
@@ -186,7 +189,7 @@ export const photos: Photo[] = [
     title: "A colina aprende a ficar",
     category: "urbanas",
     orientation: "square",
-    meta: { description: "Durante séculos, reis, estudantes e sinos partilharam a mesma colina, até a cidade aprender a viver ao ritmo das aulas. Quem chega de novo sente que as pedras já sabiam o seu nome.", location: "Alta de Coimbra, vista do Mondego" },
+    meta: { description: "Durante séculos, reis, estudantes e sinos partilharam a mesma colina, até a cidade aprender a viver ao ritmo das aulas. Quem chega de novo sente que as pedras já sabiam o seu nome." },
   },
   {
     id: "porto-bridge",
@@ -194,7 +197,7 @@ export const photos: Photo[] = [
     title: "Atravessar duas vezes",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Uma ponte pode ter dois tempos: primeiro a passagem alta, depois a de baixo, como se o rio pedisse calma. Desde o século XIX, atravessar aqui é também mudar de margem interior.", location: "Ponte Luiz I, Porto–Gaia" },
+    meta: { description: "Uma ponte pode ter dois tempos: primeiro a passagem alta, depois a de baixo, como se o rio pedisse calma. Desde o século XIX, atravessar aqui é também mudar de margem interior." },
   },
   {
     id: "coimbra-skyline",
@@ -202,7 +205,7 @@ export const photos: Photo[] = [
     title: "Mais céu do que cidade",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Há cidades que crescem para cima porque o rio lhes roubou o chão e os livros lhes deram altura. Vistas de longe, parecem pequenas; por dentro, guardam séculos de chegadas e despedidas.", location: "Coimbra", conditions: "nuvens altas · vento fraco · outono" },
+    meta: { description: "Há cidades que crescem para cima porque o rio lhes roubou o chão e os livros lhes deram altura. Vistas de longe, parecem pequenas; por dentro, guardam séculos de chegadas e despedidas.", conditions: "nuvens altas · vento fraco · outono" },
   },
   {
     id: "porto-douro",
@@ -210,7 +213,7 @@ export const photos: Photo[] = [
     title: "O rio no fim da escada",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Antes das estradas, o vinho descia o rio em barcos de vela quadrada, rumo às caves da outra margem. Ainda hoje, descer até à água é descer também a essa memória.", location: "Porto, descida para o Douro" },
+    meta: { description: "Antes das estradas, o vinho descia o rio em barcos de vela quadrada, rumo às caves da outra margem. Ainda hoje, descer até à água é descer também a essa memória." },
   },
   {
     id: "arco-coimbra",
@@ -218,7 +221,7 @@ export const photos: Photo[] = [
     title: "Passar sem pedir licença",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Toda a cidade antiga teve uma porta onde se decidia quem entrava e quem ficava de fora. Hoje passa-se sem pedir licença, mas a pedra continua a lembrar o tempo das muralhas.", location: "Arco de Almedina, Coimbra", conditions: "manhã · pedra molhada · inverno" },
+    meta: { description: "Toda a cidade antiga teve uma porta onde se decidia quem entrava e quem ficava de fora. Hoje passa-se sem pedir licença, mas a pedra continua a lembrar o tempo das muralhas.", conditions: "manhã · pedra molhada · inverno" },
   },
   {
     id: "village-alley",
@@ -226,7 +229,7 @@ export const photos: Photo[] = [
     title: "A sombra como abrigo",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Foi terra de fronteira, entregue a cavaleiros e guardada por um castelo, mas quem ficou foram as famílias e o granito. Nas ruas estreitas, a sombra ainda parece uma forma de abrigo.", location: "Monsanto, Idanha-a-Nova" },
+    meta: { description: "Foi terra de fronteira, entregue a cavaleiros e guardada por um castelo, mas quem ficou foram as famílias e o granito. Nas ruas estreitas, a sombra ainda parece uma forma de abrigo." },
   },
   {
     id: "stone-village",
@@ -234,7 +237,7 @@ export const photos: Photo[] = [
     title: "A pedra guarda melhor",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Recebeu foral ainda na Idade Média e aprendeu a durar longe de tudo, entre feiras, rebanhos e invernos compridos. Quem aqui vive sabe que a pedra guarda melhor do que a pressa.", location: "Monsanto, Idanha-a-Nova" },
+    meta: { description: "Recebeu foral ainda na Idade Média e aprendeu a durar longe de tudo, entre feiras, rebanhos e invernos compridos. Quem aqui vive sabe que a pedra guarda melhor do que a pressa." },
   },
   {
     id: "farol-peniche",
@@ -242,7 +245,7 @@ export const photos: Photo[] = [
     title: "Vigiar sem sair do sítio",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Primeiro foi defesa contra piratas, séculos depois ganhou uma luz para avisar quem vinha do mar. Há lugares que passam a vida a vigiar os outros sem nunca sair do sítio.", location: "Forte de São Miguel Arcanjo, Nazaré", conditions: "vento forte · mar agitado" },
+    meta: { description: "Primeiro foi defesa contra piratas, séculos depois ganhou uma luz para avisar quem vinha do mar. Há lugares que passam a vida a vigiar os outros sem nunca sair do sítio.", conditions: "vento forte · mar agitado" },
   },
   {
     id: "arvore-calcada",
@@ -250,7 +253,7 @@ export const photos: Photo[] = [
     title: "Domingo comprido",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "No século XIX, ir a banhos era cerimónia: chapéus, barracas alinhadas e o passeio junto ao mar como sala de visitas. A avenida ainda guarda esse ar de domingo comprido.", location: "Avenida do Brasil, Figueira da Foz" },
+    meta: { description: "No século XIX, ir a banhos era cerimónia: chapéus, barracas alinhadas e o passeio junto ao mar como sala de visitas. A avenida ainda guarda esse ar de domingo comprido." },
   },
   {
     id: "porto-cupula",
@@ -258,7 +261,7 @@ export const photos: Photo[] = [
     title: "A grua passa, a cúpula fica",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "No início do século XX, coroar um edifício com uma cúpula era declarar ambição sem dizer uma palavra. A cidade crescia para cima e queria ser vista de longe.", location: "Baixa do Porto" },
+    meta: { description: "No início do século XX, coroar um edifício com uma cúpula era declarar ambição sem dizer uma palavra. A cidade crescia para cima e queria ser vista de longe." },
   },
   {
     id: "porto-azulejos",
@@ -266,7 +269,7 @@ export const photos: Photo[] = [
     title: "Verde mesmo sem folhas",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Revestir a fachada a azulejo era beleza e defesa: a cerâmica segurava a humidade e devolvia a luz das ruas estreitas. Algumas esquinas ainda brilham como se tivessem acabado de chover.", location: "Porto" },
+    meta: { description: "Revestir a fachada a azulejo era beleza e defesa: a cerâmica segurava a humidade e devolvia a luz das ruas estreitas. Algumas esquinas ainda brilham como se tivessem acabado de chover." },
   },
   {
     id: "porto-rua-calcada",
@@ -274,7 +277,7 @@ export const photos: Photo[] = [
     title: "A luz encosta-se às fachadas",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Nasceu como caminho entre quintas e, com o tempo, encheu-se de lojas, cafés e gente a ver montras. Há ruas comerciais que, de manhã cedo, ainda parecem guardar segredo.", location: "Rua de Santa Catarina, Porto" },
+    meta: { description: "Nasceu como caminho entre quintas e, com o tempo, encheu-se de lojas, cafés e gente a ver montras. Há ruas comerciais que, de manhã cedo, ainda parecem guardar segredo." },
   },
   {
     id: "porto-ribeira",
@@ -282,7 +285,7 @@ export const photos: Photo[] = [
     title: "Viver com o rio à porta",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Casas estreitas e altas nasceram para caber junto ao cais, onde mercadorias, peixe e notícias chegavam pela água. Morar aqui sempre foi viver com o rio à porta.", location: "Cais da Ribeira, Porto", conditions: "névoa leve · manhã cedo" },
+    meta: { description: "Casas estreitas e altas nasceram para caber junto ao cais, onde mercadorias, peixe e notícias chegavam pela água. Morar aqui sempre foi viver com o rio à porta.", conditions: "névoa leve · manhã cedo" },
   },
   {
     id: "porto-luisi",
@@ -290,7 +293,7 @@ export const photos: Photo[] = [
     title: "Travessias com os olhos",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Na outra margem, um convento antigo vigia a cidade há séculos, entre orações e o ruído dos barcos. Há travessias que se fazem também com os olhos, sem sair do cais.", location: "Ribeira, Porto" },
+    meta: { description: "Na outra margem, um convento antigo vigia a cidade há séculos, entre orações e o ruído dos barcos. Há travessias que se fazem também com os olhos, sem sair do cais." },
   },
 
   // Natureza
@@ -308,7 +311,7 @@ export const photos: Photo[] = [
     title: "Cada um com a sua parte do sol",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "O dia acaba sem pressa onde o rio aprende a ser mar. Durante séculos, a areia mudou a entrada da barra, até dois molhes a segurarem no mesmo sítio.", location: "Foz do Mondego, Figueira da Foz", conditions: "pôr do sol · vento calmo" },
+    meta: { description: "O dia acaba sem pressa onde o rio aprende a ser mar. Durante séculos, a areia mudou a entrada da barra, até dois molhes a segurarem no mesmo sítio.", conditions: "pôr do sol · vento calmo" },
   },
   {
     id: "queda-agua",
@@ -348,7 +351,7 @@ export const photos: Photo[] = [
     title: "A forma da viagem",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Há barcos que já não carregam o que os fez nascer, mas continuam a guardar a forma da viagem. Durante séculos, barris de vinho desceram o rio guiados por um remo comprido.", location: "Rio Douro, cais do Porto/Gaia" },
+    meta: { description: "Há barcos que já não carregam o que os fez nascer, mas continuam a guardar a forma da viagem. Durante séculos, barris de vinho desceram o rio guiados por um remo comprido." },
   },
   {
     id: "mar-tetrapodos",
@@ -356,7 +359,7 @@ export const photos: Photo[] = [
     title: "Quatro pés contra a vaga",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Há costas onde defender a terra foi aprender a não enfrentar o mar de frente: deixar a água passar e gastar-lhe a força antes da pedra. Nem toda a resistência precisa de ser uma parede.", location: "Molhe sul, Figueira da Foz" },
+    meta: { description: "Há costas onde defender a terra foi aprender a não enfrentar o mar de frente: deixar a água passar e gastar-lhe a força antes da pedra. Nem toda a resistência precisa de ser uma parede." },
   },
 
   // Retratos
@@ -442,7 +445,7 @@ export const photos: Photo[] = [
     title: "Só descer",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Há ruas que só descem, entre casas que cresceram onde antes havia campos e caminhos de terra. Guardei-a pelo instante antes de saber onde a descida acabava.", location: "Novo Horizonte, Eiras/Santa Apolónia, Coimbra" },
+    meta: { description: "Há ruas que só descem, entre casas que cresceram onde antes havia campos e caminhos de terra. Guardei-a pelo instante antes de saber onde a descida acabava." },
   },
   {
     id: "janela-antiga",
@@ -458,7 +461,7 @@ export const photos: Photo[] = [
     title: "Apagado, mas já de guarda",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Quando a tração elétrica chegou, no início do século XX, a cidade ganhou fios, horários e uma nova pressa. Os candeeiros ficaram, a fingir que ainda mandam na noite.", location: "Coimbra" },
+    meta: { description: "Quando a tração elétrica chegou, no início do século XX, a cidade ganhou fios, horários e uma nova pressa. Os candeeiros ficaram, a fingir que ainda mandam na noite." },
   },
   {
     id: "cidade-nevoa",
@@ -466,7 +469,7 @@ export const photos: Photo[] = [
     title: "A névoa ficou no vale",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "O rio que passa em baixo foi, durante séculos, estrada, sustento e ameaça nas cheias de inverno. Em manhãs assim, a cidade parece lembrar-se de quando dependia só dele.", location: "Coimbra" },
+    meta: { description: "O rio que passa em baixo foi, durante séculos, estrada, sustento e ameaça nas cheias de inverno. Em manhãs assim, a cidade parece lembrar-se de quando dependia só dele." },
   },
   {
     id: "telhados-nevoa",
@@ -482,7 +485,7 @@ export const photos: Photo[] = [
     title: "Cada janela, uma chegada",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Há cidades habituadas a receber quem vem de fora para estudar e ficar uns anos, deixando casas, saudades e cores misturadas. Cada janela parece guardar uma chegada diferente.", location: "Coimbra" },
+    meta: { description: "Há cidades habituadas a receber quem vem de fora para estudar e ficar uns anos, deixando casas, saudades e cores misturadas. Cada janela parece guardar uma chegada diferente." },
   },
   {
     id: "praca-fonte",
@@ -490,7 +493,7 @@ export const photos: Photo[] = [
     title: "Onde o comércio vira memória",
     category: "urbanas",
     orientation: "square",
-    meta: { description: "Aberta na Idade Média para acolher mercadorias, a praça aprendeu depois o café, a conversa e a espera sem destino. Os lugares de comércio são, muitas vezes, os primeiros a virar memória.", location: "Praça da República (Arcada), Braga" },
+    meta: { description: "Aberta na Idade Média para acolher mercadorias, a praça aprendeu depois o café, a conversa e a espera sem destino. Os lugares de comércio são, muitas vezes, os primeiros a virar memória." },
   },
   {
     id: "exposicao-rua",
@@ -498,7 +501,7 @@ export const photos: Photo[] = [
     title: "O museu sem paredes",
     category: "urbanas",
     orientation: "portrait",
-    meta: { description: "Esta praça nasceu de antigas quintas e tornou-se, com o tempo, lugar de encontro, festa e contestação de quem estudava. De manhã, porém, sabe fingir que nunca houve ruído.", location: "Praça da República, Coimbra" },
+    meta: { description: "Esta praça nasceu de antigas quintas e tornou-se, com o tempo, lugar de encontro, festa e contestação de quem estudava. De manhã, porém, sabe fingir que nunca houve ruído." },
   },
   {
     id: "fachada-trepadeira",
@@ -514,7 +517,7 @@ export const photos: Photo[] = [
     title: "Telhados que descem",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Uma cidade de estudantes guarda um desenho secreto: ruas que descem, telhados que se encostam, vidas que se cruzam sem se conhecerem. Há alturas de onde tudo parece, finalmente, caber.", location: "Coimbra" },
+    meta: { description: "Uma cidade de estudantes guarda um desenho secreto: ruas que descem, telhados que se encostam, vidas que se cruzam sem se conhecerem. Há alturas de onde tudo parece, finalmente, caber." },
   },
   {
     id: "edificio-classico",
@@ -522,7 +525,7 @@ export const photos: Photo[] = [
     title: "O ruído escondido de um ofício",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Nasceu como casa e fábrica de fio de ouro e prata, quando a indústria ainda morava atrás de grades e jardins. Alguns palácios guardam, escondido, o ruído de um ofício.", location: "Palácio dos Carrancas, Porto" },
+    meta: { description: "Nasceu como casa e fábrica de fio de ouro e prata, quando a indústria ainda morava atrás de grades e jardins. Alguns palácios guardam, escondido, o ruído de um ofício." },
   },
   {
     id: "porto-ribeira-panorama",
@@ -530,7 +533,7 @@ export const photos: Photo[] = [
     title: "À espera de embarcar",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "A frente de casas junto ao cais cresceu apertada, disputando luz, vista e lugar para descarregar mercadorias. Séculos depois, continua a parecer uma fila à espera de embarcar.", location: "Ribeira, Porto" },
+    meta: { description: "A frente de casas junto ao cais cresceu apertada, disputando luz, vista e lugar para descarregar mercadorias. Séculos depois, continua a parecer uma fila à espera de embarcar." },
   },
   {
     id: "metro-porto",
@@ -538,7 +541,7 @@ export const photos: Photo[] = [
     title: "Laranja sobre a água",
     category: "urbanas",
     orientation: "square",
-    meta: { description: "A travessia alta, pensada no século XIX para ligar margens, recebe hoje quem vai e vem em minutos. Há pontes que envelhecem sem nunca deixar de ser caminho.", location: "Ponte D. Luís I, Porto" },
+    meta: { description: "A travessia alta, pensada no século XIX para ligar margens, recebe hoje quem vai e vem em minutos. Há pontes que envelhecem sem nunca deixar de ser caminho." },
   },
 
   // Novas natureza
@@ -564,7 +567,7 @@ export const photos: Photo[] = [
     title: "Uma pedra para ficar",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Desde tempos antigos, quem passava parava onde a água nascia quente da terra, à beira do rio. Há sítios assim: não fazemos nada de especial e, mesmo assim, custa ir embora.", location: "Ourense, Galiza" },
+    meta: { description: "Desde tempos antigos, quem passava parava onde a água nascia quente da terra, à beira do rio. Há sítios assim: não fazemos nada de especial e, mesmo assim, custa ir embora." },
   },
 
   // Novas urbanas (lote 2)
@@ -574,7 +577,7 @@ export const photos: Photo[] = [
     title: "Feita para quem chega",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Já na Idade Média se descarregava peixe neste cais, entre gritos, redes e o cheiro salgado da manhã. A cidade continua a parecer feita para quem chega.", location: "Ribeira, Porto" },
+    meta: { description: "Já na Idade Média se descarregava peixe neste cais, entre gritos, redes e o cheiro salgado da manhã. A cidade continua a parecer feita para quem chega." },
   },
   {
     id: "rua-figura",
@@ -598,7 +601,7 @@ export const photos: Photo[] = [
     title: "Duas velocidades, um só arco",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Dois tabuleiros, duas velocidades, um só arco de ferro a segurar a travessia desde o século XIX. Há engenharia que, com o tempo, se torna simplesmente paisagem do coração.", location: "Ponte D. Luís I, Porto–Gaia" },
+    meta: { description: "Dois tabuleiros, duas velocidades, um só arco de ferro a segurar a travessia desde o século XIX. Há engenharia que, com o tempo, se torna simplesmente paisagem do coração." },
   },
   {
     id: "mural-reflexo",
@@ -632,7 +635,7 @@ export const photos: Photo[] = [
     title: "Areia sem pedir licença",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Debaixo da calma há um mar muito mais antigo, guardado em camadas de pedra. As arribas jurássicas lembram que esta costa já foi fundo antes de ser margem.", location: "Cabo Mondego, Figueira da Foz" },
+    meta: { description: "Debaixo da calma há um mar muito mais antigo, guardado em camadas de pedra. As arribas jurássicas lembram que esta costa já foi fundo antes de ser margem." },
   },
   {
     id: "mar-nuvens",
@@ -640,7 +643,7 @@ export const photos: Photo[] = [
     title: "Prata só de um lado",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "A luz muda depressa; a pedra, não. Camada sobre camada, calcário e marga guardam um fundo marinho jurássico, como páginas que o mar continua a folhear devagar.", location: "Cabo Mondego, Figueira da Foz" },
+    meta: { description: "A luz muda depressa; a pedra, não. Camada sobre camada, calcário e marga guardam um fundo marinho jurássico, como páginas que o mar continua a folhear devagar." },
   },
   {
     id: "mar-vasto",
@@ -648,7 +651,7 @@ export const photos: Photo[] = [
     title: "Vagas sempre novas",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "As vagas chegam sempre novas a uma costa feita de vidas antigas. Nas rochas jurássicas dormem conchas enroladas de animais que nadaram aqui há mais de cem milhões de anos.", location: "Cabo Mondego, Figueira da Foz" },
+    meta: { description: "As vagas chegam sempre novas a uma costa feita de vidas antigas. Nas rochas jurássicas dormem conchas enroladas de animais que nadaram aqui há mais de cem milhões de anos." },
   },
   {
     id: "mar-calmo",
@@ -656,7 +659,7 @@ export const photos: Photo[] = [
     title: "Quando a serra era despida",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Nem sempre esta encosta teve tanta sombra. Há cerca de um século, plantar árvores na serra foi um projeto para lhe dar sombra e caminhos, quando ela era muito mais despida.", location: "Cabo Mondego, Figueira da Foz" },
+    meta: { description: "Nem sempre esta encosta teve tanta sombra. Há cerca de um século, plantar árvores na serra foi um projeto para lhe dar sombra e caminhos, quando ela era muito mais despida." },
   },
   {
     id: "mar-edificio",
@@ -664,7 +667,7 @@ export const photos: Photo[] = [
     title: "Quando a indústria se cala",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "O silêncio de agora esconde um passado de trabalho junto às ondas. Durante gerações, tirou-se carvão da encosta e fez-se cal da pedra, até a indústria se calar.", location: "Cabo Mondego, Figueira da Foz" },
+    meta: { description: "O silêncio de agora esconde um passado de trabalho junto às ondas. Durante gerações, tirou-se carvão da encosta e fez-se cal da pedra, até a indústria se calar." },
   },
   {
     id: "praia-longa",
@@ -672,7 +675,7 @@ export const photos: Photo[] = [
     title: "Areia até perder o nome",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "A areia só parece livre porque alguém a ensinou a ficar. No século passado, plantou-se pinhal sobre as dunas para travar o avanço das areias sobre campos e casas.", location: "Quiaios, Figueira da Foz" },
+    meta: { description: "A areia só parece livre porque alguém a ensinou a ficar. No século passado, plantou-se pinhal sobre as dunas para travar o avanço das areias sobre campos e casas." },
   },
   {
     id: "costa-vila",
@@ -680,7 +683,7 @@ export const photos: Photo[] = [
     title: "Entre a terra e o mar",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Antes das casas de férias, já havia quem vivesse entre a terra e o mar. Pescava-se a partir da praia e cultivava-se o vale, com o pinhal a segurar as areias.", location: "Praia de Quiaios, Figueira da Foz" },
+    meta: { description: "Antes das casas de férias, já havia quem vivesse entre a terra e o mar. Pescava-se a partir da praia e cultivava-se o vale, com o pinhal a segurar as areias." },
   },
   {
     id: "costa-floresta",
@@ -688,7 +691,7 @@ export const photos: Photo[] = [
     title: "Água doce escondida",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Entre o mar e os campos, as dunas guardam água doce escondida. Nas depressões da areia nasceram lagoas, e o pinhal plantado à volta ajudou a fixar este chão instável.", location: "Praia de Quiaios, Figueira da Foz" },
+    meta: { description: "Entre o mar e os campos, as dunas guardam água doce escondida. Nas depressões da areia nasceram lagoas, e o pinhal plantado à volta ajudou a fixar este chão instável." },
   },
 
   // Urbanas · costa
@@ -698,7 +701,7 @@ export const photos: Photo[] = [
     title: "O único ruído constante",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Houve carvão debaixo desta terra e, mais tarde, uma fábrica a aproveitar o que o cabo escondia. Quando a indústria cala, o mar volta a ser o único ruído constante.", location: "Cabo Mondego, Figueira da Foz" },
+    meta: { description: "Houve carvão debaixo desta terra e, mais tarde, uma fábrica a aproveitar o que o cabo escondia. Quando a indústria cala, o mar volta a ser o único ruído constante." },
   },
   {
     id: "farol-entrada",
@@ -706,7 +709,7 @@ export const photos: Photo[] = [
     title: "A companhia da própria luz",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Construído já no século XX e automático há décadas, este farol dispensou quem o guardava todas as noites. Há casas cuja única companhia, agora, é a própria luz.", location: "Farol do Cabo Mondego, Figueira da Foz" },
+    meta: { description: "Construído já no século XX e automático há décadas, este farol dispensou quem o guardava todas as noites. Há casas cuja única companhia, agora, é a própria luz." },
   },
   {
     id: "farol-frente",
@@ -714,7 +717,7 @@ export const photos: Photo[] = [
     title: "A casa que espera pela noite",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Substituiu um farol mais antigo e assumiu, sozinho, o aviso a quem navegava junto à costa. De dia descansa; é à noite que a sua solidão trabalha para os outros.", location: "Farol do Cabo Mondego, Figueira da Foz" },
+    meta: { description: "Substituiu um farol mais antigo e assumiu, sozinho, o aviso a quem navegava junto à costa. De dia descansa; é à noite que a sua solidão trabalha para os outros." },
   },
 
   // Iguarias

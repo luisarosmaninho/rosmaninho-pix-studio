@@ -2,7 +2,10 @@ import { createServerFn } from "@tanstack/react-start";
 import fs from "fs";
 import path from "path";
 import { readConfig, writeConfig } from "./db";
-import { checkAdminPassword } from "./admin-auth";
+import {
+  checkAdminPassword, hasAdminSession, startAdminSession, endAdminSession,
+  assertLoginAllowed, recordLoginFailure, recordLoginSuccess, verifyPasswordOnly,
+} from "./admin-auth";
 
 export type PhotoConfig = {
   hidden: string[];
@@ -28,12 +31,33 @@ export const getPhotoConfig = createServerFn({ method: "GET" }).handler(
   async () => readPhotoConfig()
 );
 
+/** Login: verifica a palavra-passe (com travão) e emite a sessão. */
 export const verifyAdminPassword = createServerFn({ method: "POST" })
   .validator((data: unknown) => data as { password: string })
   .handler(({ data }) => {
-    checkAdminPassword(data.password);
+    assertLoginAllowed();
+    try {
+      verifyPasswordOnly(data.password);
+    } catch (err) {
+      // Falta de configuração não conta como tentativa falhada dela.
+      if (process.env.ADMIN_PASSWORD) recordLoginFailure();
+      throw err;
+    }
+    recordLoginSuccess();
+    startAdminSession();
     return { ok: true };
   });
+
+/** A página do admin pergunta isto antes de pedir qualquer conteúdo. */
+export const getAdminSession = createServerFn({ method: "GET" }).handler(async () => {
+  return { authenticated: hasAdminSession() };
+});
+
+/** Botão Sair: apaga a sessão. */
+export const logoutAdmin = createServerFn({ method: "POST" }).handler(async () => {
+  endAdminSession();
+  return { ok: true };
+});
 
 export const savePhotoConfig = createServerFn({ method: "POST" })
   .validator(

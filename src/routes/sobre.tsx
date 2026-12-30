@@ -99,7 +99,7 @@ function SobrePage() {
       {/* ── Imagem de abertura ── */}
       <Fade className="px-6 md:px-12 max-w-6xl mx-auto">
         <div className="hover-zoom relative aspect-[16/9] overflow-hidden">
-          <img {...imgProps(sobreTexts.aberturaImage || portoRuaCalcada, "(min-width: 1152px) 1152px, 100vw", 1600)} alt="Rua de calçada ao entardecer" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+          <img {...imgProps(sobreTexts.aberturaImage || portoRuaCalcada, "(min-width: 1152px) 800px, 100vw", 800)} alt="Rua de calçada ao entardecer" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           {sobreTexts.aberturaCaption && (
             <div className="absolute bottom-6 right-8 font-mono-label text-cream/50 text-[10px] uppercase tracking-[0.3em]">{sobreTexts.aberturaCaption}</div>
           )}
