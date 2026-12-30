@@ -50,8 +50,8 @@ export const CHROME_DEFAULTS: ChromeConfig = {
 
   footerBrand: "Rosmaninho",
   footerDescription:
-    "Um arquivo lento de imagens e notas — urbanas, natureza, retratos e iguarias. Feito devagar, em Coimbra.",
-  footerEst: "est. 2020 · Coimbra · Portugal",
+    "Um arquivo de instantes — imagens e notas — urbanas, natureza, retratos e iguarias. Feito devagar, em Coimbra.",
+  footerEst: "Coimbra · Portugal",
   footerNavHeading: "Navegação",
   footerLinkInicio: "Início",
   footerLinkAutora: "Autora",
@@ -62,7 +62,7 @@ export const CHROME_DEFAULTS: ChromeConfig = {
   footerContactHeading: "Contacto",
   footerCopyright: "Rosmaninho Fotografia",
   footerTagline: "Feito com luz, café e paciência",
-  footerBotanical: "rosmarinus officinalis · a planta que dá nome a tudo isto.",
+  footerBotanical: "Rosmarinus officinalis · a planta que dá nome a tudo isto.",
   footerSecret1: "algumas entradas não estão no menu. estão escondidas no nome.",
   footerSecret2: "este arquivo tem uma sala que não aparece na navegação.",
 };

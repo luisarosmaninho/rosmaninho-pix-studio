@@ -83,14 +83,14 @@ function SobrePage() {
               <span>Fotografia de autor</span>
             </div>
             <div className="flex justify-between font-mono-label text-foreground/32">
-              <span>Coimbra, Portugal</span><span>40°12'N · 8°25'O</span>
+              <span>Coimbra, Portugal</span><span>40°12′N · 8°25′O</span>
             </div>
             <div className="flex justify-between font-mono-label text-foreground/20">
               <span>nem tudo o que sou</span><span>cabe no menu</span>
             </div>
             <div className="h-px bg-foreground/15 w-full" />
             <p className="font-italic-serif text-foreground/35 text-base mt-2">
-              "só atenção ao que insiste em ficar"
+              «só atenção ao que insiste em ficar»
             </p>
           </div>
         </motion.div>
@@ -109,7 +109,7 @@ function SobrePage() {
       {/* ── Frase de abertura ── */}
       <Fade className="px-6 md:px-12 py-28 md:py-36 max-w-3xl mx-auto">
         <p className="font-display italic text-4xl md:text-5xl leading-[1.15] text-foreground/80">
-          "{sobreTexts.introQuote}"
+          «{sobreTexts.introQuote}»
         </p>
         <Whisper text="Coimbra —" delay={2} className="mt-8" />
       </Fade>
@@ -135,7 +135,7 @@ function SobrePage() {
           <Fade delay={0.1}>
             <div className="border-l-2 border-copper/30 pl-8 py-2">
               <p className="font-italic-serif text-2xl md:text-3xl text-foreground/75 leading-relaxed">
-                "{sobreTexts.secaoGuardarCitacao}"
+                «{sobreTexts.secaoGuardarCitacao}»
               </p>
             </div>
           </Fade>

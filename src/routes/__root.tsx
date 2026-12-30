@@ -40,7 +40,7 @@ const JSONLD_SITE = JSON.stringify({
       "@id": "https://rosmaninhofotografia.pt/#website",
       "url": "https://rosmaninhofotografia.pt",
       "name": "Rosmaninho Fotografia",
-      "description": "Fotografia de urbanas, natureza, retratos e iguarias por Luísa Rosmaninho. Coimbra, Portugal.",
+      "description": "Fotografia urbana, de natureza, retratos e iguarias, por Luísa Rosmaninho. Coimbra, Portugal.",
       "inLanguage": "pt-PT",
       "publisher": { "@id": "https://rosmaninhofotografia.pt/#organization" },
     },
@@ -79,7 +79,7 @@ function NotFoundComponent() {
           </Link>
         </div>
         <p className="font-mono-label text-foreground/20 mt-20 text-[10px] uppercase tracking-[0.35em]">
-          40°12'N · 8°25'O · Coimbra
+          40°12′N · 8°25′O · Coimbra
         </p>
       </div>
     </div>
@@ -121,8 +121,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Rosmaninho" },
-      { title: "Rosmaninho Fotografia — Onde o tempo para e a emoção fica" },
-      { name: "description", content: "Fotografia de urbanas, natureza, retratos e iguarias por Luísa Rosmaninho. Coimbra, Portugal." },
+      { title: "Rosmaninho Fotografia — O mundo por dentro da lente." },
+      { name: "description", content: "Fotografia urbana, de natureza, retratos e iguarias, por Luísa Rosmaninho. Coimbra, Portugal." },
       { property: "og:title", content: "Rosmaninho Fotografia" },
       { property: "og:description", content: "Arquivo lento de imagens — urbanas, natureza, retratos e iguarias. Por Luísa Rosmaninho, Coimbra." },
       { property: "og:type", content: "website" },
@@ -131,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-cover.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Rosmaninho Fotografia — arquivo lento de imagens por Luísa Rosmaninho" },
+      { property: "og:image:alt", content: "Rosmaninho Fotografia — arquivo de instantes — imagens por Luísa Rosmaninho" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Rosmaninho Fotografia" },
       { name: "twitter:description", content: "Arquivo lento de imagens — urbanas, natureza, retratos e iguarias." },

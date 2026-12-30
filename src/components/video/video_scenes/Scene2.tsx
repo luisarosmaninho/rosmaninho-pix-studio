@@ -58,7 +58,7 @@ export function Scene2() {
         animate={phase >= 2 ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 2, delay: 0.5 }}
       >
-        40°12'N · 8°25'O
+        40°12′N · 8°25′O
       </motion.div>
       <motion.div 
         className="absolute bottom-[4vh] right-[4vw] font-cinzel text-[1vw] text-[#2a2520] tracking-widest"

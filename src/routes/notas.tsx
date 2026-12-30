@@ -8,7 +8,7 @@ import { getNotas, getNotasPageTexts, NOTAS_PAGE_DEFAULTS } from "@/lib/content-
 export const Route = createFileRoute("/notas")({
   head: () => ({
     meta: [
-      { title: "Notas de Campo — Rosmaninho" },
+      { title: "Notas de Campo — Rosmaninho Fotografia" },
       { name: "description", content: "Pensamentos curtos, observações poéticas e reflexões sobre fotografia, luz, cidades e momentos." },
       { property: "og:title", content: "Notas de Campo — Rosmaninho Fotografia" },
       { property: "og:description", content: "Pensamentos curtos, observações poéticas e reflexões sobre fotografia, luz, cidades e momentos." },

@@ -151,7 +151,7 @@ function RosemaryPage() {
             className="font-italic-serif text-[11px] mt-8 italic"
             style={{ color: "oklch(0.52 0.012 45)" }}
           >
-            rosmarinus officinalis — persistência, memória, retorno.
+            Rosmarinus officinalis — persistência, memória, retorno.
           </p>
           <div className="mt-10 flex justify-center">
             <BotanicalMark size={22} className="opacity-65" style={{ color: "oklch(0.66 0.115 55)" }} />

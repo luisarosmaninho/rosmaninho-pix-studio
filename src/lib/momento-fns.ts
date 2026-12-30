@@ -21,7 +21,7 @@ export const MOMENTO_DEFAULT: NesteMomento = {
   aEscutar: "a minha playlist de 2026 no Spotify, feita por mim ao longo do ano.",
   aEscutarUrl: "https://open.spotify.com/playlist/5gVgViaBeZPuLPwYtDQZWS?si=cR3NzMnJSn-gIyW1vznRKQ&pi=bx8aUmcUQfKXd",
   aFotografar: "os telhados ao entardecer. sempre os telhados — como se houvesse sempre mais um ângulo que ainda não vi.",
-  aPensarEm: "Bruges. e numa caminhada de novembro que ainda não aconteceu mas que já tem rota definida na cabeça.",
+  aPensarEm: "Bruges. e numa caminhada de novembro que ainda não aconteceu, mas que já tem rota definida na cabeça.",
 };
 
 async function readMomento(): Promise<NesteMomento> {

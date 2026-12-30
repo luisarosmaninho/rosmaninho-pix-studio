@@ -196,7 +196,7 @@ function EntryPage() {
             </div>
           </Fade>
 
-          {/* Imagem — aparece directamente */}
+          {/* Imagem — aparece diretamente */}
           <Fade delay={0.1} className="mb-16">
             <figure>
               <motion.div

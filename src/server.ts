@@ -155,7 +155,7 @@ async function handleRss(): Promise<Response> {
     });
   } catch (err) {
     console.error("RSS generation error:", err);
-    return new Response("RSS unavailable", { status: 500 });
+    return new Response("RSS indisponível", { status: 500 });
   }
 }
 

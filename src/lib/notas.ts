@@ -10,7 +10,7 @@ export type Nota = {
 export const notas: Nota[] = [
   {
     id: "luz-tarde-lateral",
-    text: "A luz das cinco da tarde de setembro não dura mais do que vinte minutos naquele ângulo exacto. Aprendi isso ao fim de três visitas sem fotografia nenhuma — três vezes a chegar tarde, a perceber o que perdi, a prometer que da próxima não chegava tarde. Na quarta vez estava lá às quatro e meia.",
+    text: "A luz das cinco da tarde de setembro não dura mais do que vinte minutos naquele ângulo exato. Aprendi isso ao fim de três visitas sem fotografia nenhuma — três vezes a chegar tarde, a perceber o que perdi, a prometer que da próxima não chegava tarde. Na quarta vez estava lá às quatro e meia.",
     tag: "luz",
     size: "large",
   },
@@ -22,7 +22,7 @@ export const notas: Nota[] = [
   },
   {
     id: "olhar-antes",
-    text: "Ponho a câmara em baixo e fico a olhar. Só depois decido se vale a pena levantar os braços. Na maior parte das vezes não vale — e isso é um progresso.",
+    text: "Baixo a câmara e fico a olhar. Só depois decido se vale a pena levantar os braços. Na maior parte das vezes não vale — e isso é um progresso.",
     tag: "olhar",
     size: "medium",
   },
@@ -82,13 +82,13 @@ export const notas: Nota[] = [
   },
   {
     id: "luz-fresta",
-    text: "Uma fresta de dois centímetros num estore partido iluminou o chão de uma forma que me deixou parada durante minutos. Era uma faixa de luz perfeita — com bordas nítidas, ângulo preciso, poeira visível dentro dela. A arquitectura não planeou aquilo. O tempo e o descuido fizeram.",
+    text: "Uma fresta de dois centímetros num estore partido iluminou o chão de uma forma que me deixou parada durante minutos. Era uma faixa de luz perfeita — com bordas nítidas, ângulo preciso, poeira visível dentro dela. A arquitetura não planeou aquilo. O tempo e o descuido fizeram.",
     tag: "luz",
     size: "large",
   },
   {
     id: "cidade-escadas",
-    text: "Coimbra é uma cidade de escadas. Eventualmente o coração aceita-o como parte do percurso, os joelhos resignam-se, e começas a perceber que as melhores vistas não estão no destino — estão a meio caminho, quando tens de parar para respirar.",
+    text: "Coimbra é uma cidade de escadas. Com o tempo, o coração aceita-o como parte do percurso, os joelhos resignam-se, e começas a perceber que as melhores vistas não estão no destino — estão a meio caminho, quando tens de parar para respirar.",
     tag: "cidade",
     size: "small",
   },
@@ -178,7 +178,7 @@ export const notas: Nota[] = [
   },
   {
     id: "tempo-livros",
-    text: "Tenho uma pilha de livros na mesa-de-cabeceira que cresce mais depressa do que os leio. Às vezes olho para eles antes de dormir com uma mistura de culpa e antecipação. São também um arquivo — dos sítios que ainda quero ir, das ideias que ainda não tive, das versões de mim que ainda não existem.",
+    text: "Tenho uma pilha de livros na mesa-de-cabeceira que cresce mais depressa do que os leio. Às vezes olho para eles antes de dormir com uma mistura de culpa e antecipação. São também um arquivo — dos sítios aonde ainda quero ir, das ideias que ainda não tive, das versões de mim que ainda não existem.",
     tag: "tempo",
     size: "medium",
   },
@@ -190,19 +190,19 @@ export const notas: Nota[] = [
   },
   {
     id: "olhar-cansaco",
-    text: "Há dias em que o olho não quer trabalhar. Recusa-se a ver com interesse, trata tudo como equivalente, não distingue o que vale da pena do que não vale. Respeito isso. O cansaço do olhar é tão real como qualquer outro.",
+    text: "Há dias em que o olho não quer trabalhar. Recusa-se a ver com interesse, trata tudo como equivalente, não distingue o que vale a pena do que não vale. Respeito isso. O cansaço do olhar é tão real como qualquer outro.",
     tag: "olhar",
     size: "small",
   },
   {
     id: "luz-nuvem",
-    text: "A nuvem que passou na frente do sol mudou tudo naquela tarde — e não foi o escurecer. Foi o momento exacto antes, quando a luz ficou com uma qualidade dourada e urgente que durou menos de um minuto.",
+    text: "A nuvem que passou na frente do sol mudou tudo naquela tarde — e não foi o escurecer. Foi o momento exato antes, quando a luz ficou com uma qualidade dourada e urgente que durou menos de um minuto.",
     tag: "luz",
     size: "fragment",
   },
   {
     id: "cidade-barulho",
-    text: "Aprendi a fotografar com barulho à volta. Não é prática que escolhi — é necessidade. As cidades não constroem silêncio à volta das tuas fotografias. Tens de aprender a isolar o que vês do que ouves, que é mais difícil do que parece.",
+    text: "Aprendi a fotografar com barulho à volta. Não é uma prática que escolhi — é necessidade. As cidades não constroem silêncio à volta das tuas fotografias. Tens de aprender a isolar o que vês do que ouves, que é mais difícil do que parece.",
     tag: "cidade",
     size: "small",
   },

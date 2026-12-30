@@ -29,12 +29,12 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Rosmaninho Fotografia — Arquivo lento de imagens" },
       { name: "description", content: "Fotografia de autor: séries urbanas, natureza, retratos e iguarias. Por Luísa Rosmaninho, Coimbra." },
-      { property: "og:title", content: "Rosmaninho Fotografia — Onde o tempo para e a emoção fica" },
+      { property: "og:title", content: "Rosmaninho Fotografia — O mundo por dentro da lente." },
       { property: "og:description", content: "Arquivo lento de imagens — urbanas, natureza, retratos e iguarias. Por Luísa Rosmaninho, Coimbra." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rosmaninhofotografia.pt" },
       { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-cover.jpg" },
-      { property: "og:image:alt", content: "Rosmaninho Fotografia — arquivo lento de imagens por Luísa Rosmaninho" },
+      { property: "og:image:alt", content: "Rosmaninho Fotografia — arquivo de instantes — imagens por Luísa Rosmaninho" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://rosmaninhofotografia.pt/img/og-cover.jpg" },
     ],
@@ -358,7 +358,7 @@ function FilmLightbox({ index, frames, onClose, onPrev, onNext }: {
           <div className="flex items-center gap-4">
             <span className="font-mono-label text-copper/50 text-[9px] tracking-[0.4em]">{frame.n}</span>
             <span className="font-mono-label text-white/15 text-[9px]">·</span>
-            <span className="font-mono-label text-white/20 text-[9px] uppercase tracking-[0.3em]">35mm · ISO 400</span>
+            <span className="font-mono-label text-white/20 text-[9px] uppercase tracking-[0.3em]">35 mm · ISO 400</span>
           </div>
           <div className="flex gap-[10px] overflow-hidden">
             {Array.from({ length: 15 }).map((_, i) => (
@@ -406,7 +406,7 @@ function HomePage() {
   function prevFrame() { setLightboxIndex((i) => i === null ? null : (i - 1 + frames.length) % frames.length); }
   function nextFrame() { setLightboxIndex((i) => i === null ? null : (i + 1) % frames.length); }
 
-  const latestEntry = journal[0];
+  const latestEntry = [...journal].sort((a, b) => b.date.localeCompare(a.date))[0];
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden">
@@ -618,7 +618,7 @@ function HomePage() {
                     className="mt-10 self-start inline-flex items-center gap-4 group/link"
                   >
                     <span className="font-mono-label text-[10px] uppercase tracking-[0.38em] text-foreground group-hover/link:text-copper transition-colors duration-300">
-                      Abrir colecção
+                      Abrir coleção
                     </span>
                     <span className="block w-7 h-px bg-foreground/40 group-hover/link:bg-copper group-hover/link:w-12 transition-all duration-500" />
                   </Link>
@@ -633,7 +633,7 @@ function HomePage() {
       <Section className="px-6 md:px-12 py-16 md:py-32 bg-background">
         <div className="max-w-2xl mx-auto text-center">
           <p className="font-italic-serif text-2xl md:text-3xl text-foreground/55 leading-[1.6]">
-            "{homepageTexts.citacao}"
+            «{homepageTexts.citacao}»
           </p>
           <Whisper text={homepageTexts.citacaoWhisper} delay={1.6} className="mt-8 justify-center" />
           <p className="flex items-center justify-center gap-2.5 font-mono-label text-[9px] text-foreground/35 mt-10 lowercase tracking-[0.3em]">
@@ -799,10 +799,10 @@ function HomePage() {
       <Section className="px-6 md:px-12 py-24 md:py-48 bg-cream">
         <div className="max-w-3xl mx-auto text-center relative">
           <p className="font-italic-serif text-5xl md:text-6xl text-foreground/75 leading-[1.2]">
-            "{homepageTexts.notaPessoalLinha1}
+            «{homepageTexts.notaPessoalLinha1}
           </p>
           <p className="font-display text-2xl md:text-3xl text-foreground/50 mt-6 leading-relaxed">
-            {homepageTexts.notaPessoalLinha2}"
+            {homepageTexts.notaPessoalLinha2}»
           </p>
           <p className="font-mono-label text-foreground/30 mt-12 uppercase tracking-[0.4em]">{homepageTexts.notaPessoalAutor}</p>
           <p className="flex items-center justify-center gap-2.5 font-italic-serif text-sm text-foreground/50 mt-10 italic">
