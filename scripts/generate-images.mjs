@@ -66,7 +66,7 @@ async function variantsFor({ name, file }) {
   const meta = await sharp(file).metadata();
   const hash = hashOf(file);
   // Logótipos do cabeçalho são mostrados pequenos (h-11/h-14): 400w chega.
-  const wanted = name.startsWith("logo-") ? [400] : WIDTHS;
+  const wanted = name.startsWith("logo-") ? [200, 400] : WIDTHS;
   // Sem upscale: larguras acima do original colapsam na largura real.
   const widths = [...new Set(wanted.map((w) => Math.min(w, meta.width)))].sort((a, b) => a - b);
   for (const w of widths) {

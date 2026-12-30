@@ -1,11 +1,11 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useState, useMemo, useEffect, useRef, createContext, useContext, type ReactNode } from "react";
 import { photos as staticPhotos, categories as staticCategories, type Photo, type CategorySlug } from "@/lib/photos";
-import { getPhotoConfig, savePhotoConfig, verifyAdminPassword } from "@/lib/photo-config-fns";
+import { getPhotoConfig, savePhotoConfig, verifyAdminPassword, getAdminSession, logoutAdmin } from "@/lib/photo-config-fns";
 import { getNesteMomento, saveNesteMomento } from "@/lib/momento-fns";
 import {
   getCategories, saveCategoryTexts,
-  getPhotosWithMeta, savePhotoMeta, getNewPhotos, addNewPhoto, deleteNewPhoto,
+  getAdminPhotos, type AdminPhoto as AdminPhotoData, savePhotoMeta, getNewPhotos, addNewPhoto, deleteNewPhoto,
   getJournal, getNewJournalEntries, saveJournalEntry, addNewJournalEntry, deleteNewJournalEntry,
   getNotas, saveNotas,
   getSobreTexts, saveSobreTexts,
@@ -51,27 +51,18 @@ const DARKROOM_DEFAULTS = [mondegoFigura, portoRibeira, farolPeniche, arcoCoimbr
 const FILMFRAME_DEFAULTS = [arcoCoimbra, retratoSol, ribeiroMusgo, risottoCourgette, portoRibeira, farolPeniche, retratoEsplanada, cafeMatcha];
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin — Rosmaninho Fotografia" }] }),
+  head: () => ({
+    meta: [
+      { title: "Admin — Rosmaninho Fotografia" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
+  // O loader NÃO traz conteúdo nenhum: só diz se há sessão. O conteúdo
+  // do admin (incl. página interior e locais das fotos) só é pedido
+  // depois de entrar — não vai no HTML de quem não fez login.
   loader: async () => {
-    const [config, momento, categories, photosWithMeta, newPhotos, journalEntries, newJournalEntries, notasList, sobreTexts, homepageTexts, contactoTexts, portfolioPageTexts, notasPageTexts, diarioConfig, rosemaryConfig, chromeConfig] = await Promise.all([
-      getPhotoConfig(),
-      getNesteMomento(),
-      getCategories(),
-      getPhotosWithMeta(),
-      getNewPhotos(),
-      getJournal(),
-      getNewJournalEntries(),
-      getNotas(),
-      getSobreTexts(),
-      getHomepageTexts(),
-      getContactoTexts(),
-      getPortfolioPageTexts(),
-      getNotasPageTexts(),
-      getDiarioConfig(),
-      getRosemary(),
-      getChrome(),
-    ]);
-    return { config, momento, categories, photosWithMeta, newPhotos, journalEntries, newJournalEntries, notasList, sobreTexts, homepageTexts, contactoTexts, portfolioPageTexts, notasPageTexts, diarioConfig, rosemaryConfig, chromeConfig };
+    const session = await getAdminSession().catch(() => ({ authenticated: false }));
+    return { authenticated: session.authenticated };
   },
   component: AdminPage,
 });
@@ -110,8 +101,10 @@ function PasswordGate({ onAuth }: { onAuth: (pw: string) => void }) {
     setLoading(true); setError("");
     try {
       await verifyAdminPassword({ data: { password } });
-      onAuth(password);
-    } catch { setError("Palavra-passe incorreta."); }
+      onAuth("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Palavra-passe incorreta.");
+    }
     finally { setLoading(false); }
   }
 
@@ -141,6 +134,10 @@ function PasswordGate({ onAuth }: { onAuth: (pw: string) => void }) {
 // ── Shared helpers ───────────────────────────────────────────────────────────
 
 const now = () => new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+
+/** Avisa a página do admin de que um guardar resultou mesmo. */
+const notifySaved = () => window.dispatchEvent(new Event("admin-saved"));
+const SAVE_ERROR = "Não consegui guardar. O que escreveste continua aí — tenta outra vez daqui a pouco.";
 
 function SaveBtn({ saving, ok, label = "Guardar" }: { saving: boolean; ok?: boolean; label?: string }) {
   return (
@@ -296,8 +293,8 @@ function MomentoSection({ password, initial }: {
     setSaving(true); setErr(""); setOk(false);
     try {
       await saveNesteMomento({ data: { password, aLer, aLerUrl, aEscutar, aEscutarUrl, aFotografar, aPensarEm } });
-      setOk(true); setSavedAt(now()); router.invalidate();
-    } catch { setErr("Erro ao guardar."); }
+      setOk(true); setSavedAt(now()); notifySaved(); router.invalidate();
+    } catch { setErr(SAVE_ERROR); }
     finally { setSaving(false); }
   }
 
@@ -348,8 +345,8 @@ function SeriesSection({ password, initial }: { password: string; initial: Categ
     setSaving(true); setErr(""); setOk(false);
     try {
       await saveCategoryTexts({ data: { password, slug: activeCat, data: data[activeCat] } });
-      setOk(true); setSavedAt(now()); router.invalidate();
-    } catch { setErr("Erro ao guardar."); }
+      setOk(true); setSavedAt(now()); notifySaved(); router.invalidate();
+    } catch { setErr(SAVE_ERROR); }
     finally { setSaving(false); }
   }
 
@@ -398,7 +395,7 @@ type NewPhotoForm = { title: string; category: CategorySlug; orientation: "portr
 const emptyPhotoForm = (): NewPhotoForm => ({ title: "", category: "urbanas", orientation: "landscape", src: "", description: "", conditions: "", date: "", location: "" });
 
 function FotosSection({ password, initial, initialNewPhotos }: {
-  password: string; initial: Photo[]; initialNewPhotos: NewPhotoEntry[];
+  password: string; initial: AdminPhotoData[]; initialNewPhotos: { id: string }[];
 }) {
   const router = useRouter();
   const [filter, setFilter] = useState<CategorySlug | "all">("all");
@@ -431,8 +428,8 @@ function FotosSection({ password, initial, initialNewPhotos }: {
     setSaving(photoId); setSaved(null);
     try {
       await savePhotoMeta({ data: { password, photoId, ...e } });
-      setSaved(photoId); setSavedTimes((prev) => ({ ...prev, [photoId]: now() })); router.invalidate();
-    } catch { alert("Erro ao guardar."); }
+      setSaved(photoId); setSavedTimes((prev) => ({ ...prev, [photoId]: now() })); notifySaved(); router.invalidate();
+    } catch { alert(SAVE_ERROR); }
     finally { setSaving(null); }
   }
 
@@ -448,6 +445,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
       setNewPhotoIds((prev) => new Set([...prev, id]));
       setNewForm(emptyPhotoForm());
       setShowNewForm(false);
+      notifySaved();
       router.invalidate();
     } catch (err: unknown) { setAddErr(err instanceof Error ? err.message : "Erro ao adicionar."); }
     finally { setAddSaving(false); }
@@ -459,6 +457,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
     try {
       await deleteNewPhoto({ data: { password, photoId } });
       setNewPhotoIds((prev) => { const s = new Set(prev); s.delete(photoId); return s; });
+      notifySaved();
       router.invalidate();
     } catch { alert("Erro ao apagar."); }
     finally { setDeleting(null); }
@@ -680,7 +679,7 @@ function NewEntryForm({ password, onSaved, onCancel }: {
       await addNewJournalEntry({ data: { password, entry } });
       onSaved();
     } catch (e: unknown) {
-      setErr(e instanceof Error ? e.message : "Erro ao guardar.");
+      setErr(e instanceof Error ? e.message : SAVE_ERROR);
     } finally { setSaving(false); }
   }
 
@@ -850,8 +849,8 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
     setSaving(slug); setSaved(null);
     try {
       await saveJournalEntry({ data: { password, slug, data: { ...e, body: e.body.split("\n\n").map((s) => s.trim()).filter(Boolean) } } });
-      setSaved(slug); setSavedTimes((prev) => ({ ...prev, [slug]: now() })); router.invalidate();
-    } catch { alert("Erro ao guardar."); }
+      setSaved(slug); setSavedTimes((prev) => ({ ...prev, [slug]: now() })); notifySaved(); router.invalidate();
+    } catch { alert(SAVE_ERROR); }
     finally { setSaving(null); }
   }
 
@@ -861,6 +860,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
     try {
       await deleteNewJournalEntry({ data: { password, slug } });
       setNewSlugs((prev) => { const next = new Set(prev); next.delete(slug); return next; });
+      notifySaved();
       router.invalidate();
     } catch { alert("Erro ao apagar."); }
     finally { setDeleting(null); }
@@ -868,6 +868,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
 
   function handleNewSaved() {
     setShowNewForm(false);
+    notifySaved();
     router.invalidate();
   }
 
@@ -1009,8 +1010,8 @@ function NotasSection({ password, initial }: { password: string; initial: Nota[]
     setSaving(true); setOk(false);
     try {
       await saveNotas({ data: { password, notas: list } });
-      setOk(true); setSavedAt(now()); router.invalidate();
-    } catch { alert("Erro ao guardar."); }
+      setOk(true); setSavedAt(now()); notifySaved(); router.invalidate();
+    } catch { alert(SAVE_ERROR); }
     finally { setSaving(false); }
   }
 
@@ -1469,6 +1470,7 @@ function useSave(password: string, sectionLabel: string) {
     setPubStatus((p) => ({ ...p, [id]: "idle" }));
     try {
       await saveFn();
+      notifySaved();
       setSaved(id);
       setSavedTime(now());
       router.invalidate();
@@ -1487,7 +1489,7 @@ function useSave(password: string, sectionLabel: string) {
         setPubStatus((p) => ({ ...p, [id]: "error" }));
       }
     } catch {
-      alert("Erro ao guardar.");
+      alert(SAVE_ERROR);
     } finally {
       setSaving(null);
     }
@@ -1926,8 +1928,8 @@ function OrdemSection({ password, initialConfig }: { password: string; initialCo
     setSaving(true); setErr(""); setOk(false);
     try {
       await savePhotoConfig({ data: { password, hidden: list.filter((p) => p.hidden).map((p) => p.id), order: list.map((p) => p.id) } });
-      setOk(true); setSavedAt(now()); router.invalidate();
-    } catch (e: unknown) { setErr(e instanceof Error ? e.message : "Erro ao guardar."); }
+      setOk(true); setSavedAt(now()); notifySaved(); router.invalidate();
+    } catch (e: unknown) { setErr(e instanceof Error ? e.message : SAVE_ERROR); }
     finally { setSaving(false); }
   }
 
@@ -2494,12 +2496,81 @@ function GitHubSection({ password }: { password: string }) {
 
 // ── Main page ─────────────────────────────────────────────────────────────────
 
+type AdminData = Awaited<ReturnType<typeof loadAdminData>>;
+
+async function loadAdminData() {
+  const [config, momento, categories, photosWithMeta, newPhotos, journalEntries, newJournalEntries, notasList, sobreTexts, homepageTexts, contactoTexts, portfolioPageTexts, notasPageTexts, diarioConfig, rosemaryConfig, chromeConfig] = await Promise.all([
+    getPhotoConfig(),
+    getNesteMomento(),
+    getCategories(),
+    getAdminPhotos(),
+    getNewPhotos(),
+    getJournal(),
+    getNewJournalEntries(),
+    getNotas(),
+    getSobreTexts(),
+    getHomepageTexts(),
+    getContactoTexts(),
+    getPortfolioPageTexts(),
+    getNotasPageTexts(),
+    getDiarioConfig(),
+    getRosemary(),
+    getChrome(),
+  ]);
+  return { config, momento, categories, photosWithMeta, newPhotos, journalEntries, newJournalEntries, notasList, sobreTexts, homepageTexts, contactoTexts, portfolioPageTexts, notasPageTexts, diarioConfig, rosemaryConfig, chromeConfig };
+}
+
 function AdminPage() {
-  const { config, momento, categories, photosWithMeta, newPhotos, journalEntries, newJournalEntries, notasList, sobreTexts, homepageTexts, contactoTexts, portfolioPageTexts, notasPageTexts, diarioConfig, rosemaryConfig, chromeConfig } = Route.useLoaderData();
-  const [password, setPassword] = useState("");
-  const [authed, setAuthed] = useState(false);
+  const { authenticated } = Route.useLoaderData();
+  // A palavra-passe não fica guardada no browser: quem autoriza os
+  // guardares é o cookie de sessão. `password` segue vazio por
+  // compatibilidade com as secções.
+  const [password] = useState("");
+  const [authed, setAuthed] = useState(authenticated);
   const [tab, setTab] = useState<TabId>("momento");
+  const [data, setData] = useState<AdminData | null>(null);
+  const [loadError, setLoadError] = useState("");
+
+  // Aviso «por guardar» por bloco (formulário): guardar um bloco não
+  // apaga o aviso de outro, e o aviso só sai quando o servidor confirma
+  // o guardar (evento admin-saved) — nunca sozinho, nunca por tempo.
+  const dirtyBlocks = useRef(new Set<string>());
+  const pendingSaveBlock = useRef<string | null>(null);
   const [dirty, setDirty] = useState(false);
+  const syncDirty = () => setDirty(dirtyBlocks.current.size > 0);
+  const blockKey = (el: Element | null): string => {
+    const form = el?.closest("form");
+    if (form) {
+      if (!form.dataset.dirtyKey) form.dataset.dirtyKey = `f${Math.random().toString(36).slice(2)}`;
+      return form.dataset.dirtyKey;
+    }
+    return `tab:${tab}`;
+  };
+  const markDirty = (el: Element | null) => { dirtyBlocks.current.add(blockKey(el)); syncDirty(); };
+
+  useEffect(() => {
+    const onSaved = () => {
+      if (pendingSaveBlock.current) dirtyBlocks.current.delete(pendingSaveBlock.current);
+      else dirtyBlocks.current.clear();
+      pendingSaveBlock.current = null;
+      syncDirty();
+      // Recarrega os dados em segundo plano: se ela mudar de separador e
+      // voltar, vê o que acabou de guardar (não a versão antiga).
+      loadAdminData().then(setData).catch(() => { /* mantém o que tem */ });
+    };
+    window.addEventListener("admin-saved", onSaved);
+    return () => window.removeEventListener("admin-saved", onSaved);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!authed || data) return;
+    let cancelled = false;
+    loadAdminData()
+      .then((d) => { if (!cancelled) setData(d); })
+      .catch((e) => { if (!cancelled) setLoadError(e instanceof Error ? e.message : "Não consegui carregar o admin."); });
+    return () => { cancelled = true; };
+  }, [authed, data]);
 
   useEffect(() => {
     if (!dirty) return;
@@ -2513,25 +2584,63 @@ function AdminPage() {
     if (dirty && !window.confirm(
       "Tens alterações por guardar neste separador. Se mudares agora, perdes o que escreveste.\n\nMudar mesmo assim?"
     )) return;
-    setDirty(false);
+    dirtyBlocks.current.clear();
+    pendingSaveBlock.current = null;
+    syncDirty();
     setTab(next);
   }
 
-  const newJournalSlugs = useMemo(() => new Set(newJournalEntries.map((e) => e.slug)), [newJournalEntries]);
+  async function handleLogout() {
+    if (dirty && !window.confirm(
+      "Tens alterações por guardar. Se saíres agora, perdes o que escreveste.\n\nSair mesmo assim?"
+    )) return;
+    try { await logoutAdmin(); } catch { /* mesmo assim sai daqui */ }
+    dirtyBlocks.current.clear();
+    setData(null);
+    setAuthed(false);
+  }
+
+  const newJournalSlugs = useMemo(() => new Set((data?.newJournalEntries ?? []).map((e) => e.slug)), [data]);
 
   if (!authed) {
-    return <PasswordGate onAuth={(pw) => { setPassword(pw); setAuthed(true); }} />;
+    return <PasswordGate onAuth={() => setAuthed(true)} />;
   }
+
+  if (!data) {
+    return (
+      <div className="min-h-screen bg-[#0e0e0d] text-white flex items-center justify-center px-6">
+        {loadError ? (
+          <div className="max-w-sm space-y-4 text-center">
+            <p className="text-sm text-white/80">{loadError}</p>
+            <button onClick={() => { setLoadError(""); loadAdminData().then(setData).catch((e) => setLoadError(e instanceof Error ? e.message : "Não consegui carregar o admin.")); }}
+              className="bg-white text-black text-[11px] uppercase tracking-[0.28em] px-6 py-3 hover:bg-white/90 transition-colors">
+              Tentar outra vez
+            </button>
+          </div>
+        ) : (
+          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-white/55">A abrir o arquivo…</p>
+        )}
+      </div>
+    );
+  }
+
+  const { config, momento, categories, photosWithMeta, newPhotos, journalEntries, notasList, sobreTexts, homepageTexts, contactoTexts, portfolioPageTexts, notasPageTexts, diarioConfig, rosemaryConfig, chromeConfig } = data;
 
   return (
     <div className="min-h-screen bg-[#0e0e0d] text-white">
       <header className="sticky top-0 z-20 bg-[#0e0e0d]/95 backdrop-blur border-b border-white/8">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Rosmaninho Fotografia — Admin</p>
-          <a href="/" target="_blank" rel="noopener noreferrer"
-            className="font-mono text-[10px] uppercase tracking-widest text-white/40 hover:text-white/50 transition-colors">
-            Ver site →
-          </a>
+          <div className="flex items-center gap-6">
+            <a href="/" target="_blank" rel="noopener noreferrer"
+              className="font-mono text-[10px] uppercase tracking-widest text-white/40 hover:text-white/50 transition-colors">
+              Ver site →
+            </a>
+            <button onClick={handleLogout}
+              className="font-mono text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors">
+              Sair
+            </button>
+          </div>
         </div>
         <div className="relative border-t border-white/8">
           <div className="overflow-x-auto">
@@ -2557,12 +2666,17 @@ function AdminPage() {
 
       <div
         className="max-w-6xl mx-auto px-6 py-10"
-        onInput={() => setDirty(true)}
+        onInput={(e) => markDirty(e.target as Element)}
+        onChange={(e) => markDirty(e.target as Element)}
         onClick={(e) => {
           const btn = (e.target as HTMLElement).closest("button");
-          const label = btn?.textContent?.trim() ?? "";
-          if (/^(Guardar|Publicar)/.test(label)) {
-            window.setTimeout(() => setDirty(false), 1800);
+          if (!btn) return;
+          const label = btn.textContent?.trim() ?? "";
+          if (/^(Guardar|Publicar|Adicionar|Apagar)/.test(label)) {
+            // Só sai do aviso quando o servidor confirmar (admin-saved).
+            pendingSaveBlock.current = blockKey(btn);
+          } else if (/^(↑|↓|Ocultar|Mostrar|Remover|\+|Nova|Novo)/.test(label)) {
+            markDirty(btn);
           }
         }}
       >

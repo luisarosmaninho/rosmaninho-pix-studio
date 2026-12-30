@@ -55,11 +55,8 @@ function readJsonFile<T>(filePath: string, fallback: T): T {
 }
 
 function writeJsonFile(filePath: string, value: unknown): void {
-  try {
-    fs.writeFileSync(filePath, JSON.stringify(value, null, 2), "utf-8");
-  } catch (err) {
-    console.warn(`[db] Could not write JSON file ${filePath}:`, err);
-  }
+  // Sem engolir erros: quem guarda tem de saber se guardou mesmo.
+  fs.writeFileSync(filePath, JSON.stringify(value, null, 2), "utf-8");
 }
 
 // ── Database pool ─────────────────────────────────────────────────────────────
@@ -76,7 +73,7 @@ export function getPool(): pg.Pool {
   if (!pool) {
     pool = new Pool({
       connectionString: process.env.DATABASE_URL,
-      connectionTimeoutMillis: 5000,  // fail fast if DB unreachable
+      connectionTimeoutMillis: 15000, // Neon gratuito pode demorar a acordar
       statement_timeout: 8000,        // kill hung queries after 8 s
       idleTimeoutMillis: 30000,
     });
@@ -139,23 +136,34 @@ export async function readConfig<T>(key: string, fallback: T): Promise<T> {
     );
     if (result.rows.length > 0) return result.rows[0].value as T;
     return fallback;
-  } catch {
-    return fallback;
+  } catch (err) {
+    // Nunca fingir que está vazio: servir valores por omissão com a BD
+    // em baixo fazia um guardar seguinte gravar por cima do conteúdo real.
+    console.error(`[db] readConfig("${key}") falhou:`, err);
+    throw new Error("Não consegui ler o conteúdo guardado. Tenta outra vez daqui a pouco — nada foi alterado.");
   }
 }
 
 export async function writeConfig(key: string, value: unknown): Promise<void> {
-  // Always sync the JSON file so git commits capture the latest content.
-  // This is the bridge between dev and prod: admin saves → JSON updated →
-  // git push commits JSON → fresh deployment reads JSON → migrates to DB.
   const jp = jsonFilePath(key);
-  if (jp) writeJsonFile(jp, value);
 
-  if (!HAS_DB) return;   // JSON-only mode — file write above is the only store
+  if (!HAS_DB) {
+    // JSON-only mode — o ficheiro é a única fonte; se falhar, é erro a sério.
+    if (jp) {
+      try {
+        writeJsonFile(jp, value);
+      } catch (err) {
+        console.error(`[db] writeConfig("${key}") JSON falhou:`, err);
+        throw new Error("Não consegui guardar. O texto continua aí — tenta outra vez, por favor.");
+      }
+    }
+    return;
+  }
 
-  // Ensure schema exists before writing (handles race on first request)
+  // Com base de dados, ela é a fonte de verdade: grava PRIMEIRO na BD e só
+  // depois espelha para JSON. Se a BD falhar, lança erro — o admin nunca
+  // diz «guardado» quando não guardou (o JSON no alojamento é efémero).
   await ensureSchema();
-
   try {
     await getPool().query(
       `INSERT INTO admin_config (key, value, updated_at)
@@ -166,9 +174,11 @@ export async function writeConfig(key: string, value: unknown): Promise<void> {
       [key, JSON.stringify(value)]
     );
   } catch (err) {
-    // DB write failed but JSON file is already saved — log and continue.
-    // Content is safe; DB will sync on next successful write.
-    console.warn(`[db] writeConfig("${key}") DB write failed (JSON saved):`, err);
+    console.error(`[db] writeConfig("${key}") BD falhou:`, err);
+    throw new Error("Não consegui guardar na base de dados. O texto continua aí — tenta outra vez daqui a pouco.");
+  }
+  if (jp) {
+    try { writeJsonFile(jp, value); } catch { /* espelho local é secundário */ }
   }
 }
 

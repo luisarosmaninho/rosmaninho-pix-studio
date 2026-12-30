@@ -90,6 +90,27 @@ function cacheControlFor(pathname) {
  * Try to serve a static file from dist/client/.
  * Returns true if the response was handled, false to fall through to SSR.
  */
+/**
+ * Headers de segurança em todas as respostas. CSP completa fica para
+ * depois (fontes Google + script inline do tema); frame-ancestors já
+ * impede emoldurar o site/admin noutra página (clickjacking).
+ */
+function securityHeaders(nodeReq, nodeRes, pathname) {
+  nodeRes.setHeader("X-Content-Type-Options", "nosniff");
+  nodeRes.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  nodeRes.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  nodeRes.setHeader("X-Frame-Options", "DENY");
+  nodeRes.setHeader("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
+  const proto = nodeReq.headers["x-forwarded-proto"];
+  if (proto === "https") {
+    nodeRes.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    nodeRes.setHeader("X-Robots-Tag", "noindex, nofollow");
+    nodeRes.setHeader("Cache-Control", "no-store");
+  }
+}
+
 function tryServeStatic(nodeReq, nodeRes) {
   const pathname = decodeURIComponent(nodeReq.url.split("?")[0]);
   const filePath = join(STATIC_DIR, pathname);
@@ -104,6 +125,7 @@ function tryServeStatic(nodeReq, nodeRes) {
     const ext = extname(filePath);
     const mime = MIME[ext] ?? "application/octet-stream";
     nodeRes.statusCode = 200;
+    securityHeaders(nodeReq, nodeRes, pathname);
     nodeRes.setHeader("Content-Type", mime);
     nodeRes.setHeader("Cache-Control", cacheControlFor(pathname));
 
@@ -172,13 +194,43 @@ const server = createServer(async (nodeReq, nodeRes) => {
 
     nodeRes.statusCode = response.status;
     response.headers.forEach((v, k) => nodeRes.setHeader(k, v));
+    const pathname = decodeURIComponent(nodeReq.url.split("?")[0]);
+    securityHeaders(nodeReq, nodeRes, pathname);
 
-    if (response.body) {
-      // Stream the response — required for TanStack Start streaming SSR
-      Readable.fromWeb(response.body).pipe(nodeRes);
-    } else {
+    if (!response.body) {
       nodeRes.end();
+      return;
     }
+
+    // Compressão das respostas SSR (HTML/JSON/XML): o HTML da inicial
+    // passa de ~65 kB para ~12 kB. Bufferiza só texto compressível e
+    // pequeno; o resto continua em streaming.
+    const contentType = response.headers.get("content-type") ?? "";
+    const compressible =
+      /^(text\/|application\/(json|xml))/.test(contentType) &&
+      !response.headers.get("content-encoding");
+    const acceptEncoding = nodeReq.headers["accept-encoding"] ?? "";
+    const encoding = /\bbr\b/.test(acceptEncoding) ? "br" : /\bgzip\b/.test(acceptEncoding) ? "gzip" : null;
+
+    if (compressible && encoding && nodeReq.method !== "HEAD") {
+      const raw = Buffer.from(await response.arrayBuffer());
+      if (raw.length > 1024) {
+        const body = encoding === "br" ? brotliCompressSync(raw) : gzipSync(raw, { level: 9 });
+        nodeRes.setHeader("Content-Encoding", encoding);
+        nodeRes.setHeader("Vary", "Accept-Encoding");
+        nodeRes.setHeader("Content-Length", body.length);
+        if (!nodeRes.getHeader("Cache-Control") && contentType.includes("text/html")) {
+          nodeRes.setHeader("Cache-Control", "no-cache");
+        }
+        nodeRes.end(body);
+        return;
+      }
+      nodeRes.setHeader("Content-Length", raw.length);
+      nodeRes.end(raw);
+      return;
+    }
+
+    Readable.fromWeb(response.body).pipe(nodeRes);
   } catch (err) {
     console.error("[server] unhandled error:", err);
     if (!nodeRes.headersSent) {
