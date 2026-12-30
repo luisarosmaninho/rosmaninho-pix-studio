@@ -1,0 +1,46 @@
+# Rosmaninho Fotografia — deploy no Render (plano gratuito, endereço de teste)
+# Blueprint: no painel do Render, "New +" → "Blueprint" → ligar este repositório.
+# Os valores secretos (sync: false) são pedidos no painel e nunca ficam no código.
+services:
+  - type: web
+    name: rosmaninho-fotografia
+    runtime: node
+    region: frankfurt
+    plan: free
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Repositório para o botão "Publicar no GitHub" do admin
+      - key: REPO_URL
+        value: https://github.com/luisarosmaninho/rosmaninho-pix-studio
+      # ── Segredos: preencher no painel do Render ──────────────────────────
+      # Palavra-passe do /admin (forte, nova; sem ela o admin fica fechado)
+      - key: ADMIN_PASSWORD
+        sync: false
+      # PostgreSQL da Neon (connection string completa)
+      - key: DATABASE_URL
+        sync: false
+      # Token fine-grained do GitHub, só este repositório, Contents read/write
+      - key: GITHUB_TOKEN
+        sync: false
+      # Endereço público do site (ex.: https://rosmaninho-fotografia.onrender.com)
+      - key: SITE_URL
+        sync: false
+      # ── Opcionais: formulário de contacto por email ───────────────────────
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false

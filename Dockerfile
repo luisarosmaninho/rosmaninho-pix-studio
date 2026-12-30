@@ -23,9 +23,12 @@ ENV PORT=3000
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/*.json ./
+COPY --from=builder /app/server.prod.mjs ./
 RUN npm ci --omit=dev
 
 EXPOSE 3000
 
-# TanStack Start builds to dist/server/server.js (Nitro/h3 server)
-CMD ["node", "dist/server/server.js"]
+# server.prod.mjs serve os estáticos de dist/client (cache/compressão)
+# e passa o resto ao handler SSR de dist/server/server.js.
+# A porta vem de $PORT (Render/Fly definem-na); 3000 é só o valor por omissão.
+CMD ["node", "server.prod.mjs"]
