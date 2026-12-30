@@ -71,6 +71,9 @@ export function isNightInPortugal(): boolean {
  * Executa sincronamente antes de qualquer paint.
  */
 export const THEME_SCRIPT = /* js */ `(function(){
+  try{var m=sessionStorage.getItem('rosmaninho-tema');
+  if(m==='escuro'){document.documentElement.classList.add('dark');return;}
+  if(m==='claro'){return;}}catch(e){}
   var lat=40.2033,lon=-8.4103,R=Math.PI/180;
   var now=new Date(),JD=now.getTime()/86400000+2440587.5;
   var n=Math.round(JD-2451545),Js=n-lon/360;

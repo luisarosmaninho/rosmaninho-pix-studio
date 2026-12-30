@@ -105,12 +105,12 @@ function PasswordGate({ onAuth }: { onAuth: (pw: string) => void }) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!password.trim()) { setError("Preenche a password."); return; }
+    if (!password.trim()) { setError("Preenche a palavra-passe."); return; }
     setLoading(true); setError("");
     try {
       await verifyAdminPassword({ data: { password } });
       onAuth(password);
-    } catch { setError("Password incorrecta."); }
+    } catch { setError("Palavra-passe incorreta."); }
     finally { setLoading(false); }
   }
 
@@ -118,14 +118,14 @@ function PasswordGate({ onAuth }: { onAuth: (pw: string) => void }) {
     <div className="min-h-screen bg-[#0e0e0d] flex items-center justify-center px-6">
       <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-6">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-white/30 mb-2">Rosmaninho Fotografia</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-white/55 mb-2">Rosmaninho Fotografia</p>
           <h1 className="text-white text-3xl font-light tracking-tight">Área reservada</h1>
         </div>
         <input
           type="password" value={password} onChange={(e) => { setPassword(e.target.value); setError(""); }}
-          placeholder="Password" autoComplete="current-password" autoFocus disabled={loading}
+          placeholder="Palavra-passe" autoComplete="current-password" autoFocus disabled={loading}
           suppressHydrationWarning
-          className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/20 disabled:opacity-50"
+          className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/40 disabled:opacity-50"
         />
         {error && <p className="text-red-400 text-xs">{error}</p>}
         <button type="submit" disabled={loading}
@@ -153,15 +153,15 @@ function SaveBtn({ saving, ok, label = "Guardar" }: { saving: boolean; ok?: bool
 function Field({ label, value, onChange, rows = 1, mono = false, hint }: {
   label: string; value: string; onChange: (v: string) => void; rows?: number; mono?: boolean; hint?: string;
 }) {
-  const cls = `w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/20 ${mono ? "font-mono" : ""} resize-none`;
+  const cls = `w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/40 ${mono ? "font-mono" : ""} resize-none`;
   return (
     <div className="space-y-1">
-      <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">{label}</p>
       {rows > 1
         ? <textarea className={cls} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} />
         : <input className={cls} value={value} onChange={(e) => onChange(e.target.value)} />
       }
-      {hint && <p className="font-mono text-[9px] text-white/20">{hint}</p>}
+      {hint && <p className="font-mono text-[10px] text-white/40">{hint}</p>}
     </div>
   );
 }
@@ -172,7 +172,7 @@ function SelectField({ label, value, onChange, options }: {
 }) {
   return (
     <div className="space-y-1">
-      <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">{label}</p>
       <select value={value} onChange={(e) => onChange(e.target.value)}
         className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors">
         {options.map((o) => <option key={o.value} value={o.value} className="bg-[#1a1a18]">{o.label}</option>)}
@@ -211,8 +211,8 @@ function ImageField({ label, hint, value, defaultPreview, onChange, password }: 
 
   return (
     <div className="space-y-2">
-      <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">{label}</p>
-      {hint && <p className="font-mono text-[9px] text-white/20">{hint}</p>}
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">{label}</p>
+      {hint && <p className="font-mono text-[10px] text-white/40">{hint}</p>}
       <div className="flex items-start gap-4">
         <div className="w-28 h-28 shrink-0 bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center">
           {preview
@@ -247,7 +247,7 @@ function ImageField({ label, hint, value, defaultPreview, onChange, password }: 
               </button>
             )}
           </div>
-          <p className="font-mono text-[8px] text-white/20">
+          <p className="font-mono text-[8px] text-white/40">
             {value ? "A usar imagem carregada." : "A usar a imagem original do site."}
           </p>
           {err && <p className="text-red-400 text-xs">{err}</p>}
@@ -467,7 +467,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
     <div className="max-w-4xl">
       <SectionHeader label="Fotos — títulos e descrições">
         <div className="flex items-center gap-4">
-          <p className="font-mono text-[9px] text-white/25 uppercase tracking-widest">{initial.length} fotos</p>
+          <p className="font-mono text-[10px] text-white/25 uppercase tracking-widest">{initial.length} fotos</p>
           <button onClick={() => setShowNewForm(true)}
             className="bg-white text-black text-[11px] uppercase tracking-widest px-5 py-2 hover:bg-white/90 transition-colors">
             + Nova foto
@@ -481,7 +481,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
           <div className="flex items-center justify-between mb-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-white/60">Nova foto</p>
             <button onClick={() => { setShowNewForm(false); setAddErr(""); setNewForm(emptyPhotoForm()); }}
-              className="text-white/30 hover:text-white text-lg leading-none transition-colors">×</button>
+              className="text-white/55 hover:text-white text-lg leading-none transition-colors">×</button>
           </div>
           <form onSubmit={handleAddPhoto} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -501,7 +501,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
             <Field label="Condições (ex: entardecer · luz rasante · inverno)" value={newForm.conditions} onChange={(v) => setNewForm((p) => ({ ...p, conditions: v }))} />
             {newForm.src && (
               <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Pré-visualização</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Pré-visualização</p>
                 <img src={newForm.src} alt="" className="h-32 object-cover grayscale" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
               </div>
             )}
@@ -548,9 +548,9 @@ function FotosSection({ password, initial, initialNewPhotos }: {
                     <p className="text-white text-sm font-light truncate">{e.title}</p>
                     {isNew && <span className="font-mono text-[8px] uppercase tracking-widest border border-white/20 text-white/40 px-1.5 py-0.5 shrink-0">Nova</span>}
                   </div>
-                  <p className="font-mono text-[9px] text-white/30 uppercase tracking-widest">{catLabel[photo.category]} · {photo.id}</p>
+                  <p className="font-mono text-[10px] text-white/55 uppercase tracking-widest">{catLabel[photo.category]} · {photo.id}</p>
                 </div>
-                <span className="text-white/30 text-xs">{isOpen ? "▲" : "▼"}</span>
+                <span className="text-white/55 text-xs">{isOpen ? "▲" : "▼"}</span>
               </button>
               {isOpen && (
                 <div className="px-4 pb-4 space-y-3 border-t border-white/8">
@@ -689,7 +689,7 @@ function NewEntryForm({ password, onSaved, onCancel }: {
     <div className="bg-white/4 border border-white/20 mb-4">
       <div className="flex items-center justify-between px-6 py-4 border-b border-white/8">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/60">Nova entrada do Caderno</p>
-        <button onClick={onCancel} className="text-white/30 hover:text-white text-lg leading-none transition-colors">×</button>
+        <button onClick={onCancel} className="text-white/55 hover:text-white text-lg leading-none transition-colors">×</button>
       </div>
 
       <form onSubmit={handleSave}>
@@ -700,17 +700,17 @@ function NewEntryForm({ password, onSaved, onCancel }: {
             onChange={(e) => upd("title", e.target.value)}
             placeholder="Título da entrada…"
             rows={2}
-            className="w-full bg-transparent text-white text-2xl font-light placeholder:text-white/20 outline-none resize-none leading-snug"
+            className="w-full bg-transparent text-white text-2xl font-light placeholder:text-white/40 outline-none resize-none leading-snug"
           />
           <textarea
             value={d.body}
             onChange={(e) => upd("body", e.target.value)}
             placeholder="Escreve livremente. Não precisas de pensar em parágrafos — escreve como escreverias num diário. Podes separar ideias com uma linha em branco ou simplesmente com Enter."
             rows={18}
-            className="w-full bg-transparent text-white/85 text-sm leading-relaxed placeholder:text-white/20 outline-none resize-none font-light"
+            className="w-full bg-transparent text-white/85 text-sm leading-relaxed placeholder:text-white/40 outline-none resize-none font-light"
           />
           <div className="flex items-center justify-between border-t border-white/6 pt-3">
-            <p className="font-mono text-[9px] text-white/20 uppercase tracking-widest">
+            <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">
               {wordCount > 0 ? `${wordCount} palavras` : ""}
             </p>
           </div>
@@ -719,12 +719,12 @@ function NewEntryForm({ password, onSaved, onCancel }: {
         {/* Excerpt */}
         <div className="px-6 pb-4 space-y-1">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">
               Resumo <span className="text-white/15 normal-case tracking-normal">(aparece no índice)</span>
             </p>
             {customExcerpt && (
               <button type="button" onClick={() => { setCustomExcerpt(false); setD((p) => ({ ...p, excerpt: autoExcerpt(p.body) })); }}
-                className="font-mono text-[9px] text-white/30 hover:text-white transition-colors">
+                className="font-mono text-[10px] text-white/55 hover:text-white transition-colors">
                 ← gerar do texto
               </button>
             )}
@@ -740,17 +740,17 @@ function NewEntryForm({ password, onSaved, onCancel }: {
 
         {/* Metadata */}
         <div className="px-6 pb-4 border-t border-white/6 pt-4 space-y-4">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/20">Detalhes</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">Detalhes</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">Data *</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">Data *</p>
               <input
                 value={d.date} onChange={(e) => upd("date", e.target.value)}
                 className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm font-mono outline-none focus:border-white/30 transition-colors"
               />
             </div>
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">Local</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">Local</p>
               <input
                 value={d.location} onChange={(e) => upd("location", e.target.value)}
                 placeholder="Coimbra · Porto"
@@ -758,14 +758,14 @@ function NewEntryForm({ password, onSaved, onCancel }: {
               />
             </div>
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">Série</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">Série</p>
               <select value={d.relatedCategory} onChange={(e) => upd("relatedCategory", e.target.value)}
                 className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors">
                 {CAT_OPTIONS.map((o) => <option key={o.value} value={o.value} className="bg-[#1a1a18]">{o.label}</option>)}
               </select>
             </div>
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">Legenda da foto</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">Legenda da foto</p>
               <input
                 value={d.photoTitle} onChange={(e) => upd("photoTitle", e.target.value)}
                 placeholder="Opcional"
@@ -774,7 +774,7 @@ function NewEntryForm({ password, onSaved, onCancel }: {
             </div>
           </div>
           <div className="space-y-1">
-            <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">URL da foto</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">URL da foto</p>
             <input
               value={d.photoSrc} onChange={(e) => upd("photoSrc", e.target.value)}
               placeholder="https://… ou caminho relativo"
@@ -782,7 +782,7 @@ function NewEntryForm({ password, onSaved, onCancel }: {
             />
           </div>
           <div className="space-y-1">
-            <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/30">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">
               URL da entrada <span className="text-white/15 normal-case tracking-normal">(gerado do título)</span>
             </p>
             <div className="flex gap-2">
@@ -798,7 +798,7 @@ function NewEntryForm({ password, onSaved, onCancel }: {
                 </button>
               )}
             </div>
-            <p className="font-mono text-[9px] text-white/15">rosmaninhofotografia.pt/diario/{slug || "…"}</p>
+            <p className="font-mono text-[10px] text-white/15">rosmaninhofotografia.pt/diario/{slug || "…"}</p>
           </div>
         </div>
 
@@ -874,7 +874,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
     <div className="max-w-3xl">
       <SectionHeader label="Caderno de Matcha — entradas">
         <div className="flex items-center gap-4">
-          <p className="font-mono text-[9px] text-white/25 uppercase tracking-widest">{initial.length} entradas</p>
+          <p className="font-mono text-[10px] text-white/25 uppercase tracking-widest">{initial.length} entradas</p>
           <button onClick={() => setShowNewForm(true)}
             className="bg-white text-black text-[11px] uppercase tracking-widest px-5 py-2 hover:bg-white/90 transition-colors">
             + Nova entrada
@@ -910,9 +910,9 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
                       <span className="font-mono text-[8px] uppercase tracking-widest border border-white/20 text-white/40 px-1.5 py-0.5 shrink-0">Nova</span>
                     )}
                   </div>
-                  <p className="font-mono text-[9px] text-white/30 uppercase tracking-widest mt-0.5">{e.date} · {entry.slug}</p>
+                  <p className="font-mono text-[10px] text-white/55 uppercase tracking-widest mt-0.5">{e.date} · {entry.slug}</p>
                 </div>
-                <span className="text-white/30 text-xs">{isOpen ? "▲" : "▼"}</span>
+                <span className="text-white/55 text-xs">{isOpen ? "▲" : "▼"}</span>
               </button>
               {isOpen && (
                 <div className="px-4 pb-5 space-y-3 border-t border-white/8 pt-4">
@@ -1037,19 +1037,19 @@ function NotasSection({ password, initial }: { password: string; initial: Nota[]
       {/* Stats */}
       <div className="grid grid-cols-4 gap-px bg-white/8 mb-8">
         <div className="bg-[#0e0e0d] px-4 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Total</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Total</p>
           <p className="text-white text-xl font-light mt-0.5">{list.length}</p>
         </div>
         <div className="bg-[#0e0e0d] px-4 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Notas</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Notas</p>
           <p className="text-white text-xl font-light mt-0.5">{nonFragments.length}</p>
         </div>
         <div className="bg-[#0e0e0d] px-4 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Fragmentos</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Fragmentos</p>
           <p className="text-white text-xl font-light mt-0.5">{fragments.length}</p>
         </div>
         <div className="bg-[#0e0e0d] px-4 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">A editar</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">A editar</p>
           <p className="text-white text-xl font-light mt-0.5">{filtered.length}</p>
         </div>
       </div>
@@ -1071,7 +1071,7 @@ function NotasSection({ password, initial }: { password: string; initial: Nota[]
         <div className="flex gap-1">
           {(["todas", ...NOTA_TAGS] as string[]).map((t) => (
             <button key={t} onClick={() => setFilterTag(t)}
-              className={`font-mono text-[9px] uppercase tracking-widest border px-3 py-1 transition-colors ${filterTag === t ? "bg-white text-black border-white" : "border-white/15 text-white/40 hover:border-white/30"}`}>
+              className={`font-mono text-[10px] uppercase tracking-widest border px-3 py-1 transition-colors ${filterTag === t ? "bg-white text-black border-white" : "border-white/15 text-white/40 hover:border-white/30"}`}>
               {t}
             </button>
           ))}
@@ -1079,7 +1079,7 @@ function NotasSection({ password, initial }: { password: string; initial: Nota[]
         <div className="flex gap-1">
           {(["todos", ...NOTA_SIZES] as string[]).map((s) => (
             <button key={s} onClick={() => setFilterSize(s)}
-              className={`font-mono text-[9px] uppercase tracking-widest border px-3 py-1 transition-colors ${filterSize === s ? "bg-white text-black border-white" : "border-white/15 text-white/40 hover:border-white/30"}`}>
+              className={`font-mono text-[10px] uppercase tracking-widest border px-3 py-1 transition-colors ${filterSize === s ? "bg-white text-black border-white" : "border-white/15 text-white/40 hover:border-white/30"}`}>
               {s === "todos" ? "todos" : SIZE_LABELS[s]}
             </button>
           ))}
@@ -1097,8 +1097,8 @@ function NotasSection({ password, initial }: { password: string; initial: Nota[]
             <div key={nota.id} className={`bg-white/4 border p-4 space-y-3 ${nota.size === "fragment" ? "border-white/12" : "border-white/6"}`}>
               <div className="flex items-start gap-3">
                 <div className="flex flex-col gap-0.5 shrink-0 mt-1">
-                  <button onClick={() => moveUp(nota.id)} disabled={globalIdx === 0} className="text-white/30 hover:text-white disabled:opacity-10 text-xs px-1">↑</button>
-                  <button onClick={() => moveDown(nota.id)} disabled={globalIdx === list.length - 1} className="text-white/30 hover:text-white disabled:opacity-10 text-xs px-1">↓</button>
+                  <button onClick={() => moveUp(nota.id)} disabled={globalIdx === 0} className="text-white/55 hover:text-white disabled:opacity-10 text-xs px-1">↑</button>
+                  <button onClick={() => moveDown(nota.id)} disabled={globalIdx === list.length - 1} className="text-white/55 hover:text-white disabled:opacity-10 text-xs px-1">↓</button>
                 </div>
                 <div className="flex-1 space-y-2">
                   <textarea
@@ -1109,27 +1109,27 @@ function NotasSection({ password, initial }: { password: string; initial: Nota[]
                   />
                   <div className="flex gap-3 flex-wrap">
                     <div className="space-y-1">
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Tag</p>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Tag</p>
                       <select value={nota.tag} onChange={(e) => update(nota.id, "tag", e.target.value)}
                         className="bg-white/5 border border-white/10 text-white text-xs px-2 py-1.5 outline-none focus:border-white/30">
                         {NOTA_TAGS.map((t) => <option key={t} value={t} className="bg-[#1a1a18]">{t}</option>)}
                       </select>
                     </div>
                     <div className="space-y-1">
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Tamanho</p>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Tamanho</p>
                       <select value={nota.size} onChange={(e) => update(nota.id, "size", e.target.value)}
                         className="bg-white/5 border border-white/10 text-white text-xs px-2 py-1.5 outline-none focus:border-white/30">
                         {NOTA_SIZES.map((s) => <option key={s} value={s} className="bg-[#1a1a18]">{SIZE_LABELS[s]}</option>)}
                       </select>
                     </div>
                     <div className="flex items-end">
-                      <span className={`font-mono text-[8px] uppercase tracking-widest border px-1.5 py-0.5 ${nota.size === "fragment" ? "border-white/15 text-white/30" : "border-white/10 text-white/20"}`}>
+                      <span className={`font-mono text-[8px] uppercase tracking-widest border px-1.5 py-0.5 ${nota.size === "fragment" ? "border-white/15 text-white/55" : "border-white/10 text-white/40"}`}>
                         #{globalIdx + 1}
                       </span>
                     </div>
                   </div>
                 </div>
-                <button onClick={() => remove(nota.id)} className="shrink-0 text-white/20 hover:text-red-400 transition-colors text-lg leading-none mt-1">×</button>
+                <button onClick={() => remove(nota.id)} className="shrink-0 text-white/40 hover:text-red-400 transition-colors text-lg leading-none mt-1">×</button>
               </div>
             </div>
           );
@@ -1226,14 +1226,14 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Hero ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Hero — secção inicial</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Hero — secção inicial</p>
         <ImageField label="Imagem de fundo (hero)" hint="a fotografia grande no topo da página inicial"
           value={heroImage} defaultPreview={portoStreet}
           onChange={(v) => { setHeroImage(v); setSaved(null); }} password={password} />
         <FreeBlock label="Tagline" hint="linha pequena acima do título · ex: 'Arquivo lento · Coimbra'"
           value={tagline} onChange={setTagline} rows={1} />
         <div className="border-t border-white/8 pt-4 space-y-3">
-          <p className="font-mono text-[9px] text-white/20 uppercase tracking-widest">Título grande</p>
+          <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Título grande</p>
           <FreeBlock label="Linha 1 (texto normal)" hint="ex: 'Onde o tempo'" value={headline1} onChange={setHeadline1} rows={1} />
           <FreeBlock label="Palavra em itálico cobre" hint="ex: 'para'" value={headlineItalic} onChange={setHeadlineItalic} rows={1} />
           <FreeBlock label="Continuação" hint="ex: ', e a emoção fica.'" value={headline2} onChange={setHeadline2} rows={1} />
@@ -1241,7 +1241,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
         <FreeBlock label="Subtítulo" hint="parágrafo abaixo do título grande"
           value={subtitle} onChange={(v) => { setSubtitle(v); setSaved(null); }} rows={3} />
         <div className="border-t border-white/8 pt-4 space-y-3">
-          <p className="font-mono text-[9px] text-white/20 uppercase tracking-widest">Metadados (barra superior do hero)</p>
+          <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Metadados (barra superior do hero)</p>
           <div className="grid grid-cols-3 gap-3">
             <FreeBlock label="Esquerda" hint="ex: 'N.º 001 · Vol. I'" value={volumeLabel} onChange={setVolumeLabel} rows={1} />
             <FreeBlock label="Centro" hint="ex: '40°12'N · 8°25'W'" value={coordsLabel} onChange={setCoordsLabel} rows={1} />
@@ -1249,14 +1249,14 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
           </div>
         </div>
         <div className="border-t border-white/8 pt-4 space-y-3">
-          <p className="font-mono text-[9px] text-white/20 uppercase tracking-widest">Whispers (manifesto)</p>
+          <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Whispers (manifesto)</p>
           <div className="grid grid-cols-2 gap-3">
             <FreeBlock label="Whisper esquerdo" hint="ex: 'arquivo lento · Coimbra · MMXX —'" value={archiveW} onChange={setArchiveW} rows={1} />
             <FreeBlock label="Whisper direito" hint="ex: '40°12′N · 8°25′O'" value={coordsW} onChange={setCoordsW} rows={1} />
           </div>
         </div>
         <div className="border-t border-white/8 pt-4 space-y-3">
-          <p className="font-mono text-[9px] text-white/20 uppercase tracking-widest">Botões e dica de scroll</p>
+          <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Botões e dica de scroll</p>
           <div className="grid grid-cols-2 gap-3">
             <FreeBlock label="Botão 1 (fantasma)" hint="ex: 'Fragmentos'" value={cta1} onChange={setCta1} rows={1} />
             <FreeBlock label="Botão 2 (cobre)" hint="ex: 'Ler diário'" value={cta2} onChange={setCta2} rows={1} />
@@ -1276,7 +1276,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Manifesto ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 01 — Manifesto</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 01 — Manifesto</p>
         <FreeBlock label="Texto do manifesto" hint="frase grande após o hero"
           value={manifesto} onChange={(v) => { setManifesto(v); setSaved(null); }} rows={5}
           placeholder="Não fotografo para mostrar — fotografo para demorar…" />
@@ -1286,12 +1286,12 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Autora ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 02 — Autora (bloco creme)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 02 — Autora (bloco creme)</p>
         <ImageField label="Retrato da autora" hint="a fotografia grande ao lado do texto da autora"
           value={autoraImage} defaultPreview={villageAlley}
           onChange={(v) => { setAutoraImage(v); setSaved(null); }} password={password} />
         <div className="space-y-3">
-          <p className="font-mono text-[9px] text-white/20 uppercase tracking-widest">Título da secção</p>
+          <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Título da secção</p>
           <div className="grid grid-cols-3 gap-3">
             <FreeBlock label="Linha 1" hint="ex: 'Nunca apenas'" value={autoraTL1} onChange={setAutoraTL1} rows={1} />
             <FreeBlock label="Palavra itálico cobre" hint="ex: 'tirar'" value={autoraTItalic} onChange={setAutoraTItalic} rows={1} />
@@ -1318,7 +1318,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Fragmentos ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 03 — Fragmentos (séries)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 03 — Fragmentos (séries)</p>
         <div className="grid grid-cols-2 gap-3">
           <FreeBlock label="Título linha 1" hint="ex: 'Quatro maneiras'" value={fragTL1} onChange={setFragTL1} rows={1} />
           <FreeBlock label="Itálico cobre" hint="ex: 'de olhar'" value={fragTItalic} onChange={setFragTItalic} rows={1} />
@@ -1335,7 +1335,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Citação ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Citação (bloco central)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Citação (bloco central)</p>
         <FreeBlock label="Citação" hint="frase em itálico grande no centro da página" value={citacao}
           onChange={(v) => { setCitacao(v); setSaved(null); }} rows={4}
           placeholder="Às vezes passo dez minutos à frente de uma esquina…" />
@@ -1347,7 +1347,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Contactos (film strip) ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ — Contactos (tira de filme)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ — Contactos (tira de filme)</p>
         <div className="grid grid-cols-2 gap-3">
           <FreeBlock label="Título linha 1" hint="ex: 'O arquivo em'" value={contTL1} onChange={setContTL1} rows={1} />
           <FreeBlock label="Itálico cobre" hint="ex: 'tira de filme'" value={contTItalic} onChange={setContTItalic} rows={1} />
@@ -1362,7 +1362,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Sala de revelação ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Sala de revelação (efeito torch)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Sala de revelação (efeito torch)</p>
         <div className="grid grid-cols-2 gap-3">
           <FreeBlock label="Frase principal" hint="ex: 'Entra no escuro.'" value={salaHint} onChange={setSalaHint} rows={1} />
           <FreeBlock label="Instrução (pequena)" hint="ex: 'move o cursor para revelar'" value={salaSubhint} onChange={setSalaSubhint} rows={1} />
@@ -1373,8 +1373,8 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Galeria da câmara escura ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Galeria da câmara escura (8 imagens)</p>
-        <p className="font-mono text-[9px] text-white/20 -mt-3">uma destas aparece aleatoriamente na secção da sala de revelação</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Galeria da câmara escura (8 imagens)</p>
+        <p className="font-mono text-[10px] text-white/40 -mt-3">uma destas aparece aleatoriamente na secção da sala de revelação</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {DARKROOM_DEFAULTS.map((def, i) => (
             <ImageField key={i} label={`Imagem ${i + 1}`}
@@ -1389,8 +1389,8 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Galeria da tira de filme ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Galeria da tira de filme (8 imagens)</p>
-        <p className="font-mono text-[9px] text-white/20 -mt-3">a tira de filme horizontal com lightbox, na secção Contactos</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Galeria da tira de filme (8 imagens)</p>
+        <p className="font-mono text-[10px] text-white/40 -mt-3">a tira de filme horizontal com lightbox, na secção Contactos</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {FILMFRAME_DEFAULTS.map((def, i) => (
             <ImageField key={i} label={`Frame ${i + 1}`}
@@ -1405,7 +1405,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Diálogo ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 05 — Diálogo (secção de contacto)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 05 — Diálogo (secção de contacto)</p>
         <FreeBlock label="Whisper" hint="ex: 'escreve devagar · há uma conversa possível'" value={dialogoWhisper} onChange={setDialogoWhisper} rows={1} />
         <div className="grid grid-cols-3 gap-3">
           <FreeBlock label="Título antes" hint="ex: 'Se quiseres'" value={dialogoTAntes} onChange={setDialogoTAntes} rows={1} />
@@ -1426,7 +1426,7 @@ function HomepageSection({ password, initial }: { password: string; initial: Hom
 
       {/* ── Nota pessoal ── */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Nota pessoal (bloco creme final)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Nota pessoal (bloco creme final)</p>
         <FreeBlock label="Frase principal (itálico grande)" hint="ex: 'Este sítio é o meu caderno aberto —'"
           value={notaL1} onChange={setNotaL1} rows={2} />
         <FreeBlock label="Frase secundária (display menor)" hint="ex: 'sem clientes, sem pressa, só atenção ao que insiste em ficar.'"
@@ -1511,7 +1511,7 @@ function FreeBlock({
     <div className="space-y-2">
       <div className="flex items-baseline gap-3">
         <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">{label}</p>
-        {hint && <p className="font-mono text-[9px] text-white/20 normal-case tracking-normal">{hint}</p>}
+        {hint && <p className="font-mono text-[10px] text-white/40 normal-case tracking-normal">{hint}</p>}
       </div>
       <textarea
         value={value} onChange={(e) => onChange(e.target.value)} rows={rows}
@@ -1531,7 +1531,7 @@ function SaveRow({ id, saving, saved, onSave, savedTime }: { id: string; saving:
       {saved === id && (
         <span className="font-mono text-[10px] text-emerald-400 flex items-center gap-2 flex-wrap">
           ✓ {savedTime ? `guardado às ${savedTime}` : "guardado"}
-          {ps === "pushing" && <span className="text-white/30 animate-pulse">· ↑ a publicar…</span>}
+          {ps === "pushing" && <span className="text-white/55 animate-pulse">· ↑ a publicar…</span>}
           {ps === "ok" && (
             <span className="flex items-center gap-1.5">
               · publicado no GitHub
@@ -1594,7 +1594,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
 
       {/* Imagens da página */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Imagens da página (5 imagens)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Imagens da página (5 imagens)</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <ImageField label="Imagem de abertura" hint="a fotografia larga no topo, após a introdução"
             value={aberturaImage} defaultPreview={portoRuaCalcada}
@@ -1633,7 +1633,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
 
       {/* Intro */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Texto de abertura</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Texto de abertura</p>
         <FreeBlock
           label="Parágrafos"
           hint="escreve livremente — separa com Enter ou linha em branco"
@@ -1659,7 +1659,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
 
       {/* §01 Guardar */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 01 — Guardar</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 01 — Guardar</p>
         <FreeBlock label="Título da secção" value={guardarTitulo}
           onChange={(v) => { setGuardarTitulo(v); setSaved(null); }} rows={2}
           placeholder="Guardar o que não espera." />
@@ -1679,7 +1679,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
 
       {/* §02 Verdadeiras */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 02 — Verdadeiras</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 02 — Verdadeiras</p>
         <FreeBlock
           label="Texto"
           hint="dois parágrafos — separa com linha em branco"
@@ -1701,7 +1701,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
 
       {/* §03 O detalhe */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 03 — O detalhe</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 03 — O detalhe</p>
         <FreeBlock
           label="Texto"
           hint="dois parágrafos — separa com linha em branco"
@@ -1724,27 +1724,27 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
       {/* §04 Percurso */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 04 — Percurso</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 04 — Percurso</p>
           <button onClick={() => setPercurso((p) => [...p, { ano: "", titulo: "", texto: "" }])}
-            className="font-mono text-[9px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
+            className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
             + Adicionar
           </button>
         </div>
         {percurso.map((item, i) => (
           <div key={i} className="border-t border-white/8 pt-4 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="font-mono text-[9px] text-white/25">Entrada {i + 1}</p>
+              <p className="font-mono text-[10px] text-white/25">Entrada {i + 1}</p>
               <button onClick={() => { if (!confirm("Remover?")) return; setPercurso((p) => p.filter((_, j) => j !== i)); setSaved(null); }}
-                className="text-white/20 hover:text-red-400 text-sm transition-colors">×</button>
+                className="text-white/40 hover:text-red-400 text-sm transition-colors">×</button>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Ano / Período</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Ano / Período</p>
                 <input value={item.ano} onChange={(e) => { const a = [...percurso]; a[i] = { ...a[i], ano: e.target.value }; setPercurso(a); setSaved(null); }}
                   className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm font-mono outline-none focus:border-white/30 transition-colors" />
               </div>
               <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Título</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Título</p>
                 <input value={item.titulo} onChange={(e) => { const a = [...percurso]; a[i] = { ...a[i], titulo: e.target.value }; setPercurso(a); setSaved(null); }}
                   className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors" />
               </div>
@@ -1760,21 +1760,21 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
       {/* §07 Pequenas constâncias */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 07 — Pequenas constâncias</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 07 — Pequenas constâncias</p>
           <button onClick={() => setConstancias((p) => [...p, { titulo: "", texto: "" }])}
-            className="font-mono text-[9px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
+            className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
             + Adicionar
           </button>
         </div>
         {constancias.map((item, i) => (
           <div key={i} className="border-t border-white/8 pt-4 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="font-mono text-[9px] text-white/25">Constância {i + 1}</p>
+              <p className="font-mono text-[10px] text-white/25">Constância {i + 1}</p>
               <button onClick={() => { if (!confirm("Remover?")) return; setConstancias((p) => p.filter((_, j) => j !== i)); setSaved(null); }}
-                className="text-white/20 hover:text-red-400 text-sm transition-colors">×</button>
+                className="text-white/40 hover:text-red-400 text-sm transition-colors">×</button>
             </div>
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Título</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Título</p>
               <input value={item.titulo} onChange={(e) => { const a = [...constancias]; a[i] = { ...a[i], titulo: e.target.value }; setConstancias(a); setSaved(null); }}
                 className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors" />
             </div>
@@ -1789,28 +1789,28 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
       {/* §08 Ritmos */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 08 — Ritmos</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 08 — Ritmos</p>
           <button onClick={() => setRitmos((p) => [...p, { quando: "", recurso: "" }])}
-            className="font-mono text-[9px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
+            className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
             + Adicionar
           </button>
         </div>
         {ritmos.map((item, i) => (
           <div key={i} className="border-t border-white/8 pt-3">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[9px] text-white/25">Ritmo {i + 1}</span>
+              <span className="font-mono text-[10px] text-white/25">Ritmo {i + 1}</span>
               <button onClick={() => { setRitmos((p) => p.filter((_, j) => j !== i)); setSaved(null); }}
-                className="text-white/20 hover:text-red-400 text-sm transition-colors">×</button>
+                className="text-white/40 hover:text-red-400 text-sm transition-colors">×</button>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Quando</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Quando</p>
                 <input value={item.quando} onChange={(e) => { const a = [...ritmos]; a[i] = { ...a[i], quando: e.target.value }; setRitmos(a); setSaved(null); }}
                   placeholder="Quando preciso de começar:"
                   className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/15" />
               </div>
               <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Recurso</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Recurso</p>
                 <input value={item.recurso} onChange={(e) => { const a = [...ritmos]; a[i] = { ...a[i], recurso: e.target.value }; setRitmos(a); setSaved(null); }}
                   placeholder="café."
                   className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/15" />
@@ -1824,26 +1824,26 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
 
       {/* §09 Cartografia */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">§ 09 — Cartografia pessoal</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 09 — Cartografia pessoal</p>
 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[9px] text-white/25 uppercase tracking-widest">Visitadas</p>
+            <p className="font-mono text-[10px] text-white/25 uppercase tracking-widest">Visitadas</p>
             <button onClick={() => setVisitadas((p) => [...p, { cidade: "", nota: "" }])}
-              className="font-mono text-[9px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
+              className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
               + Adicionar
             </button>
           </div>
           {visitadas.map((item, i) => (
             <div key={i} className="border-t border-white/8 pt-3 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] text-white/25">Cidade {i + 1}</span>
+                <span className="font-mono text-[10px] text-white/25">Cidade {i + 1}</span>
                 <button onClick={() => { setVisitadas((p) => p.filter((_, j) => j !== i)); setSaved(null); }}
-                  className="text-white/20 hover:text-red-400 text-sm transition-colors">×</button>
+                  className="text-white/40 hover:text-red-400 text-sm transition-colors">×</button>
               </div>
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Cidade</p>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Cidade</p>
                   <input value={item.cidade} onChange={(e) => { const a = [...visitadas]; a[i] = { ...a[i], cidade: e.target.value }; setVisitadas(a); setSaved(null); }}
                     className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors" />
                 </div>
@@ -1858,22 +1858,22 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
 
         <div className="space-y-3 border-t border-white/8 pt-4">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[9px] text-white/25 uppercase tracking-widest">Sonhadas</p>
+            <p className="font-mono text-[10px] text-white/25 uppercase tracking-widest">Sonhadas</p>
             <button onClick={() => setSonhadas((p) => [...p, { cidade: "", nota: "" }])}
-              className="font-mono text-[9px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
+              className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
               + Adicionar
             </button>
           </div>
           {sonhadas.map((item, i) => (
             <div key={i} className="border-t border-white/8 pt-3 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] text-white/25">Cidade {i + 1}</span>
+                <span className="font-mono text-[10px] text-white/25">Cidade {i + 1}</span>
                 <button onClick={() => { setSonhadas((p) => p.filter((_, j) => j !== i)); setSaved(null); }}
-                  className="text-white/20 hover:text-red-400 text-sm transition-colors">×</button>
+                  className="text-white/40 hover:text-red-400 text-sm transition-colors">×</button>
               </div>
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Cidade</p>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Cidade</p>
                   <input value={item.cidade} onChange={(e) => { const a = [...sonhadas]; a[i] = { ...a[i], cidade: e.target.value }; setSonhadas(a); setSaved(null); }}
                     className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors" />
                 </div>
@@ -1953,7 +1953,7 @@ function OrdemSection({ password, initialConfig }: { password: string; initialCo
           const hidden = list.filter((p) => p.category === c.slug && p.hidden).length;
           return (
             <div key={c.slug} className="bg-[#0e0e0d] px-5 py-4">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-white/30">{c.title}</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">{c.title}</p>
               <p className="text-white text-2xl font-light mt-1">{total - hidden}</p>
               {hidden > 0 && <p className="font-mono text-[10px] text-white/25 mt-0.5">{hidden} oculta{hidden > 1 ? "s" : ""}</p>}
             </div>
@@ -1978,12 +1978,12 @@ function OrdemSection({ password, initialConfig }: { password: string; initialCo
               <img src={photo.src} alt={photo.title} className="w-16 h-12 object-cover shrink-0 grayscale" />
               <div className="flex-1 min-w-0">
                 <p className="text-white text-sm font-light truncate">{photo.title}</p>
-                <span className={`font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 ${catColour[photo.category]} text-white/70`}>{catLabel[photo.category]}</span>
+                <span className={`font-mono text-[10px] uppercase tracking-widest px-1.5 py-0.5 ${catColour[photo.category]} text-white/70`}>{catLabel[photo.category]}</span>
               </div>
-              <span className="font-mono text-[10px] text-white/20 w-6 text-right shrink-0">{String(globalIdx + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-[10px] text-white/40 w-6 text-right shrink-0">{String(globalIdx + 1).padStart(2, "0")}</span>
               <div className="flex flex-col gap-0.5 shrink-0">
-                <button onClick={() => moveUp(photo.id)} disabled={globalIdx === 0} className="text-white/30 hover:text-white disabled:opacity-10 text-xs px-1">↑</button>
-                <button onClick={() => moveDown(photo.id)} disabled={globalIdx === list.length - 1} className="text-white/30 hover:text-white disabled:opacity-10 text-xs px-1">↓</button>
+                <button onClick={() => moveUp(photo.id)} disabled={globalIdx === 0} className="text-white/55 hover:text-white disabled:opacity-10 text-xs px-1">↑</button>
+                <button onClick={() => moveDown(photo.id)} disabled={globalIdx === list.length - 1} className="text-white/55 hover:text-white disabled:opacity-10 text-xs px-1">↓</button>
               </div>
               <button onClick={() => toggle(photo.id)}
                 className={`shrink-0 font-mono text-[10px] uppercase tracking-widest border px-3 py-1.5 transition-colors ${photo.hidden ? "border-white/20 text-white/40 hover:border-white/40 hover:text-white/70" : "border-white/40 text-white/70 hover:border-red-400/60 hover:text-red-400"}`}>
@@ -2024,7 +2024,7 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
       <SectionHeader label="Contacto" />
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Abertura da página</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Abertura da página</p>
         <FreeBlock label="Tagline" hint="ex: 'Diálogo · Coimbra'" value={tagline} onChange={(v) => { setTagline(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Texto de introdução" value={introText} onChange={(v) => { setIntroText(v); setSaved(null); }} rows={4} />
         <FreeBlock label="Nota de resposta" hint="a linha pequena abaixo" value={responseNote} onChange={(v) => { setResponseNote(v); setSaved(null); }} rows={1} />
@@ -2032,7 +2032,7 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Frases pessoais (rotativas)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Frases pessoais (rotativas)</p>
         <FreeBlock
           label="Uma frase por linha"
           hint="aparece aleatoriamente abaixo do texto de intro"
@@ -2046,14 +2046,14 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Contactos directos</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Contactos directos</p>
         <FreeBlock label="Email" value={email} onChange={(v) => { setEmail(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Instagram" hint="com ou sem @" value={instagram} onChange={(v) => { setInstagram(v); setSaved(null); }} rows={1} />
         <SaveRow id="contactos" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("contactos", { email, instagram })} />
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Coluna direita (imagem)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Coluna direita (imagem)</p>
         <ImageField label="Imagem atmosférica (coluna direita)" hint="a fotografia grande ao lado do formulário"
           value={sidebarImage} defaultPreview={sunsetBeach}
           onChange={(v) => { setSidebarImage(v); setSaved(null); }} password={password} />
@@ -2062,7 +2062,7 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Rodapé da página</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Rodapé da página</p>
         <FreeBlock label="Linha 1 (itálico)" value={footerLine1} onChange={(v) => { setFooterLine1(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Linha 2 (mono, pequeno)" value={footerLine2} onChange={(v) => { setFooterLine2(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Linha 3 (itálico)" value={footerLine3} onChange={(v) => { setFooterLine3(v); setSaved(null); }} rows={1} />
@@ -2070,7 +2070,7 @@ function ContactoSection({ password, initial }: { password: string; initial: Con
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Mensagem de confirmação (após envio)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Mensagem de confirmação (após envio)</p>
         <FreeBlock label="Título" hint="ex: 'Recebido.'" value={confirmTitle} onChange={(v) => { setConfirmTitle(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Texto de confirmação" value={confirmText} onChange={(v) => { setConfirmText(v); setSaved(null); }} rows={3} />
         <SaveRow id="confirm" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("confirm", { confirmTitle, confirmText })} />
@@ -2101,19 +2101,19 @@ function PortfolioPageSection({ password, initial }: { password: string; initial
     <PubProvider>
     <div className="max-w-3xl space-y-8">
       <SectionHeader label="Portfolio — textos da página" />
-      <p className="font-mono text-[9px] text-white/25 leading-relaxed -mt-4">
+      <p className="font-mono text-[10px] text-white/25 leading-relaxed -mt-4">
         Estes textos aparecem na página /portfolio. Os títulos e detalhes de cada série editam-se no separador "Séries".
       </p>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Cabeçalho</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Cabeçalho</p>
         <FreeBlock label="Tagline" hint="ex: 'arquivo · quatro séries abertas'" value={headerTagline} onChange={(v) => { setHeaderTagline(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Frase em destaque" hint="a citação em itálico abaixo do título" value={headerQuote} onChange={(v) => { setHeaderQuote(v); setSaved(null); }} rows={3} />
         <SaveRow id="header" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("header", { headerTagline, headerQuote })} />
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Fecho (fundo da página)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Fecho (fundo da página)</p>
         <FreeBlock label="Linha 1 (itálico)" value={closingLine1} onChange={(v) => { setClosingLine1(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Linha 2 (mono, pequeno)" value={closingLine2} onChange={(v) => { setClosingLine2(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Linha 3 (itálico)" value={closingLine3} onChange={(v) => { setClosingLine3(v); setSaved(null); }} rows={1} />
@@ -2121,8 +2121,8 @@ function PortfolioPageSection({ password, initial }: { password: string; initial
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Capas das séries (4 imagens)</p>
-        <p className="font-mono text-[9px] text-white/20 -mt-3">a fotografia de capa de cada série na página /portfolio</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Capas das séries (4 imagens)</p>
+        <p className="font-mono text-[10px] text-white/40 -mt-3">a fotografia de capa de cada série na página /portfolio</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <ImageField label="Capa — Urbanas" value={coverUrbanas} defaultPreview={portoStreet}
             onChange={(v) => { setCoverUrbanas(v); setSaved(null); }} password={password} />
@@ -2159,19 +2159,19 @@ function NotasPageSection({ password, initial }: { password: string; initial: No
     <PubProvider>
     <div className="max-w-3xl space-y-8">
       <SectionHeader label="Notas — textos da página" />
-      <p className="font-mono text-[9px] text-white/25 leading-relaxed -mt-4">
+      <p className="font-mono text-[10px] text-white/25 leading-relaxed -mt-4">
         Estes textos aparecem na página /notas. As notas individuais editam-se na aba "Notas".
       </p>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Cabeçalho da página</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Cabeçalho da página</p>
         <FreeBlock label="Label" hint="ex: 'campo' — aparece em itálico cobre acima do título" value={introLabel} onChange={(v) => { setIntroLabel(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Texto de intro" value={introText} onChange={(v) => { setIntroText(v); setSaved(null); }} rows={4} />
         <SaveRow id="intro" saving={saving} saved={saved} savedTime={savedTime} onSave={() => save("intro", { introLabel, introText })} />
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Fecho (fundo da página)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Fecho (fundo da página)</p>
         <FreeBlock label="Citação principal" hint="frase grande em display" value={closingQuote} onChange={(v) => { setClosingQuote(v); setSaved(null); }} rows={3} />
         <FreeBlock label="Linha 1 (itálico)" value={closingLine1} onChange={(v) => { setClosingLine1(v); setSaved(null); }} rows={1} />
         <FreeBlock label="Linha 2 (mono, pequeno)" value={closingLine2} onChange={(v) => { setClosingLine2(v); setSaved(null); }} rows={1} />
@@ -2207,7 +2207,7 @@ function DiarioIntroSection({ password, initial }: { password: string; initial: 
     <div className="max-w-3xl space-y-10">
       <SectionHeader label="Caderno — Abertura e Rasuras" />
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Frases de abertura (aleatórias) · página /diario</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Frases de abertura (aleatórias) · página /diario</p>
         <p className="text-white/40 text-[11px]">Uma por linha. Aparecem aleatoriamente no topo do Caderno.</p>
         <FreeBlock label="Pool de aberturas" value={aberturasText} rows={14}
           onChange={(v) => { setAberturasText(v); setSaved(null); }}
@@ -2216,11 +2216,11 @@ function DiarioIntroSection({ password, initial }: { password: string; initial: 
           onSave={() => save("aberturas", () => saveDiarioConfig({ data: { password, aberturasPool: aberturasText.split("\n").map((s) => s.trim()).filter(Boolean) } }))} />
       </div>
       <div className="space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Rasuras por entrada do caderno</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Rasuras por entrada do caderno</p>
         <p className="text-white/40 text-[11px]">Cada linha é uma opção de rasura. Aparecem riscadas por cima do título real de cada entrada.</p>
         {journalSlugs.map(({ slug, label }) => (
           <div key={slug} className="bg-white/4 border border-white/6 p-6 space-y-4">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-white/50">{label}</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">{label}</p>
             <FreeBlock label="Rasuras (uma por linha)" value={rasuras[slug] ?? ""} rows={3}
               onChange={(v) => { setRasuras((prev) => ({ ...prev, [slug]: v })); setSaved(null); }} />
             <SaveRow id={slug} saving={saving} saved={saved} savedTime={savedTime}
@@ -2256,7 +2256,7 @@ function RosemaryAdminSection({ password, initial }: { password: string; initial
         const id = `section-${idx}`;
         return (
           <div key={idx} className="bg-white/4 border border-white/6 p-6 space-y-5">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Secção {idx + 1}</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Secção {idx + 1}</p>
             <FreeBlock label="Título da secção" value={section.heading} rows={1}
               onChange={(v) => { setSections((prev) => prev.map((s, i) => i === idx ? { ...s, heading: v } : s)); setSaved(null); }} />
             <FreeBlock label="Texto (parágrafos separados por linha em branco)" value={section.bodyText} rows={8}
@@ -2290,12 +2290,12 @@ function ChromeSection({ password, initial }: { password: string; initial: Chrom
     <PubProvider>
     <div className="max-w-3xl space-y-8">
       <SectionHeader label="Menu & Rodapé — textos partilhados" />
-      <p className="font-mono text-[9px] text-white/25 leading-relaxed -mt-4">
+      <p className="font-mono text-[10px] text-white/25 leading-relaxed -mt-4">
         Estes textos aparecem em todas as páginas: o menu do topo e o rodapé. O e-mail e o Instagram são usados em vários sítios ao mesmo tempo — mudas aqui uma vez e muda em todo o lado.
       </p>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Menu (topo)</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Menu (topo)</p>
         <FreeBlock label="Início" value={c.navInicio} onChange={upd("navInicio")} rows={1} />
         <FreeBlock label="Autora" value={c.navAutora} onChange={upd("navAutora")} rows={1} />
         <FreeBlock label="Fragmentos" value={c.navFragmentos} onChange={upd("navFragmentos")} rows={1} />
@@ -2306,7 +2306,7 @@ function ChromeSection({ password, initial }: { password: string; initial: Chrom
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Contactos & redes</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Contactos & redes</p>
         <FreeBlock label="E-mail" hint="usado no menu e no rodapé" value={c.email} onChange={upd("email")} rows={1} />
         <FreeBlock label="Instagram (sem @)" hint="ex: luisarosmanih" value={c.instagramHandle} onChange={upd("instagramHandle")} rows={1} />
         <FreeBlock label="Localização (balão do Instagram)" value={c.locationLine} onChange={upd("locationLine")} rows={1} />
@@ -2314,7 +2314,7 @@ function ChromeSection({ password, initial }: { password: string; initial: Chrom
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Rodapé — bloco principal</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Rodapé — bloco principal</p>
         <FreeBlock label="Nome grande (cor cobre)" value={c.footerBrand} onChange={upd("footerBrand")} rows={1} />
         <FreeBlock label="Descrição" value={c.footerDescription} onChange={upd("footerDescription")} rows={3} />
         <FreeBlock label="Linha 'est.'" value={c.footerEst} onChange={upd("footerEst")} rows={1} />
@@ -2322,7 +2322,7 @@ function ChromeSection({ password, initial }: { password: string; initial: Chrom
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Rodapé — coluna de navegação</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Rodapé — coluna de navegação</p>
         <FreeBlock label="Título da coluna" value={c.footerNavHeading} onChange={upd("footerNavHeading")} rows={1} />
         <FreeBlock label="Ligação 1 (Início)" value={c.footerLinkInicio} onChange={upd("footerLinkInicio")} rows={1} />
         <FreeBlock label="Ligação 2 (Autora)" value={c.footerLinkAutora} onChange={upd("footerLinkAutora")} rows={1} />
@@ -2334,7 +2334,7 @@ function ChromeSection({ password, initial }: { password: string; initial: Chrom
       </div>
 
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Rodapé — contacto & fundo</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Rodapé — contacto & fundo</p>
         <FreeBlock label="Título 'Contacto'" value={c.footerContactHeading} onChange={upd("footerContactHeading")} rows={1} />
         <FreeBlock label="Direitos de autor (depois do ©)" value={c.footerCopyright} onChange={upd("footerCopyright")} rows={1} />
         <FreeBlock label="Frase pequena (à direita)" value={c.footerTagline} onChange={upd("footerTagline")} rows={1} />
@@ -2385,15 +2385,15 @@ function GitHubSection({ password }: { password: string }) {
       {/* Estado actual do repo */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Estado do repositório</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Estado do repositório</p>
           <button onClick={fetchInfo} disabled={loadingInfo}
-            className="font-mono text-[9px] text-white/25 hover:text-white/50 transition-colors disabled:opacity-30 select-none">
+            className="font-mono text-[10px] text-white/25 hover:text-white/50 transition-colors disabled:opacity-30 select-none">
             {loadingInfo ? "…" : "↻ atualizar"}
           </button>
         </div>
 
         {loadingInfo && !gitInfo && (
-          <p className="font-mono text-[10px] text-white/20 animate-pulse">A carregar estado…</p>
+          <p className="font-mono text-[10px] text-white/40 animate-pulse">A carregar estado…</p>
         )}
 
         {gitInfo && (
@@ -2401,15 +2401,15 @@ function GitHubSection({ password }: { password: string }) {
             {/* Branch / Remote / Dirty */}
             <div className="flex flex-wrap gap-x-8 gap-y-2">
               <div>
-                <p className="font-mono text-[8px] uppercase tracking-widest text-white/20 mb-0.5">Ramo</p>
+                <p className="font-mono text-[8px] uppercase tracking-widest text-white/40 mb-0.5">Ramo</p>
                 <p className="font-mono text-[11px] text-white/70">{gitInfo.branch}</p>
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-white/20 mb-0.5">Remoto</p>
+                <p className="font-mono text-[8px] uppercase tracking-widest text-white/40 mb-0.5">Remoto</p>
                 <p className="font-mono text-[10px] text-white/45 truncate max-w-xs">{gitInfo.remote}</p>
               </div>
               <div>
-                <p className="font-mono text-[8px] uppercase tracking-widest text-white/20 mb-0.5">Por commit</p>
+                <p className="font-mono text-[8px] uppercase tracking-widest text-white/40 mb-0.5">Por commit</p>
                 <p className={`font-mono text-[11px] ${gitInfo.dirty ? "text-amber-400/80" : "text-white/25"}`}>
                   {gitInfo.dirty ? `${gitInfo.dirtyCount} ficheiro${gitInfo.dirtyCount !== 1 ? "s" : ""}` : "limpo"}
                 </p>
@@ -2419,19 +2419,19 @@ function GitHubSection({ password }: { password: string }) {
             {/* Commits list */}
             {gitInfo.lastCommits.length > 0 && (
               <div className="border-t border-white/8 pt-4 space-y-1">
-                <p className="font-mono text-[8px] uppercase tracking-widest text-white/20 mb-2">Últimos commits</p>
+                <p className="font-mono text-[8px] uppercase tracking-widest text-white/40 mb-2">Últimos commits</p>
                 {gitInfo.lastCommits.map((c, i) => {
                   const isNew = c.hash === lastPushedHash;
                   return (
                     <div key={c.hash}
                       className={`flex items-baseline gap-3 px-2 py-1.5 rounded text-[11px] transition-colors ${isNew ? "bg-emerald-500/10 border border-emerald-500/15" : ""}`}>
-                      <code className={`font-mono text-[9px] shrink-0 tabular-nums ${isNew ? "text-emerald-400" : "text-white/20"}`}>
+                      <code className={`font-mono text-[10px] shrink-0 tabular-nums ${isNew ? "text-emerald-400" : "text-white/40"}`}>
                         {c.hash}{isNew && " ✓"}
                       </code>
-                      <span className={`font-mono truncate flex-1 min-w-0 ${i === 0 && !isNew ? "text-white/60" : isNew ? "text-emerald-200/80" : "text-white/30"}`}>
+                      <span className={`font-mono truncate flex-1 min-w-0 ${i === 0 && !isNew ? "text-white/60" : isNew ? "text-emerald-200/80" : "text-white/55"}`}>
                         {c.message}
                       </span>
-                      <span className="font-mono text-[9px] text-white/18 shrink-0">{c.date}</span>
+                      <span className="font-mono text-[10px] text-white/18 shrink-0">{c.date}</span>
                     </div>
                   );
                 })}
@@ -2443,7 +2443,7 @@ function GitHubSection({ password }: { password: string }) {
 
       {/* Commit & Push */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30">Mensagem de commit</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Mensagem de commit</p>
         <input
           className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors"
           placeholder={`Atualização de conteúdo — ${new Date().toLocaleDateString("pt-PT")}`}
@@ -2481,12 +2481,12 @@ function GitHubSection({ password }: { password: string }) {
       {/* Próximo passo: republicar em produção */}
       {pushStatus === "ok" && (
         <div className="bg-emerald-950/40 border border-emerald-500/20 p-6 space-y-3">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-emerald-400/60">Passo seguinte — Produção</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-emerald-400/60">Passo seguinte — Produção</p>
           <p className="text-emerald-200/80 text-sm leading-relaxed">
             O código foi publicado no GitHub com sucesso.
             Para atualizar o site em produção, clica em <strong>Publicar</strong> no painel do Replit.
           </p>
-          <p className="text-white/30 text-[10px] leading-relaxed">
+          <p className="text-white/55 text-[10px] leading-relaxed">
             O Replit irá fazer build do projeto com os ficheiros JSON mais recentes e arrancar o servidor de produção.
             Os dados do admin são automaticamente carregados para a base de dados de produção no arranque.
           </p>
@@ -2503,6 +2503,23 @@ function AdminPage() {
   const [password, setPassword] = useState("");
   const [authed, setAuthed] = useState(false);
   const [tab, setTab] = useState<TabId>("momento");
+  const [dirty, setDirty] = useState(false);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  function changeTab(next: TabId) {
+    if (next === tab) return;
+    if (dirty && !window.confirm(
+      "Tens alterações por guardar neste separador. Se mudares agora, perdes o que escreveste.\n\nMudar mesmo assim?"
+    )) return;
+    setDirty(false);
+    setTab(next);
+  }
 
   const newJournalSlugs = useMemo(() => new Set(newJournalEntries.map((e) => e.slug)), [newJournalEntries]);
 
@@ -2514,25 +2531,45 @@ function AdminPage() {
     <div className="min-h-screen bg-[#0e0e0d] text-white">
       <header className="sticky top-0 z-20 bg-[#0e0e0d]/95 backdrop-blur border-b border-white/8">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/30">Rosmaninho Fotografia — Admin</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Rosmaninho Fotografia — Admin</p>
           <a href="/" target="_blank" rel="noopener noreferrer"
-            className="font-mono text-[9px] uppercase tracking-widest text-white/20 hover:text-white/50 transition-colors">
+            className="font-mono text-[10px] uppercase tracking-widest text-white/40 hover:text-white/50 transition-colors">
             Ver site →
           </a>
         </div>
-        <div className="border-t border-white/8 overflow-x-auto">
-          <div className="max-w-6xl mx-auto px-6 flex gap-0">
-            {TABS.map((t) => (
-              <button key={t.id} onClick={() => setTab(t.id)}
-                className={`font-mono text-[10px] uppercase tracking-widest px-5 py-3 transition-colors whitespace-nowrap border-b-2 ${tab === t.id ? "text-white border-white" : "text-white/40 border-transparent hover:text-white/70"}`}>
-                {t.label}
-              </button>
-            ))}
+        <div className="relative border-t border-white/8">
+          <div className="overflow-x-auto">
+            <div className="max-w-6xl mx-auto px-6 flex gap-0" role="tablist" aria-label="Secções do admin">
+              {TABS.map((t) => (
+                <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => changeTab(t.id)}
+                  className={`font-mono text-[10px] uppercase tracking-widest px-5 py-3.5 transition-colors whitespace-nowrap border-b-2 ${tab === t.id ? "text-white border-white" : "text-white/55 border-transparent hover:text-white/80"}`}>
+                  {t.label}{tab === t.id && dirty ? " •" : ""}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#0e0e0d] to-transparent flex items-center justify-end pr-2">
+            <span className="text-white/50 text-xs">→</span>
           </div>
         </div>
+        {dirty && (
+          <p role="status" className="max-w-6xl mx-auto px-6 py-2 font-mono text-[10px] uppercase tracking-widest text-amber-300/90">
+            Alterações por guardar neste separador
+          </p>
+        )}
       </header>
 
-      <div className="max-w-6xl mx-auto px-6 py-10">
+      <div
+        className="max-w-6xl mx-auto px-6 py-10"
+        onInput={() => setDirty(true)}
+        onClick={(e) => {
+          const btn = (e.target as HTMLElement).closest("button");
+          const label = btn?.textContent?.trim() ?? "";
+          if (/^(Guardar|Publicar)/.test(label)) {
+            window.setTimeout(() => setDirty(false), 1800);
+          }
+        }}
+      >
         {tab === "homepage" && <HomepageSection password={password} initial={homepageTexts} />}
         {tab === "momento" && <MomentoSection password={password} initial={momento} />}
         {tab === "autora" && <AutoraSection password={password} initial={sobreTexts} />}

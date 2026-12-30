@@ -1,4 +1,4 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { BotanicalMark } from "@/components/BotanicalMark";
 import { getRosemary, ROSEMARY_DEFAULTS } from "@/lib/content-fns";
@@ -20,6 +20,11 @@ export const Route = createFileRoute("/rosemary")({
 function RosemaryPage() {
   const { rosemary } = Route.useLoaderData();
   const router = useRouter();
+  const navigate = useNavigate();
+  const fechar = () => {
+    if (window.history.length > 1) router.history.back();
+    else navigate({ to: "/" });
+  };
 
   return (
     <div
@@ -33,16 +38,16 @@ function RosemaryPage() {
       >
         <span
           className="font-mono-label text-[9px] uppercase tracking-[0.5em]"
-          style={{ color: "oklch(0.45 0.018 65)" }}
+          style={{ color: "oklch(0.62 0.018 65)" }}
         >
           § — interior
         </span>
         <button
-          onClick={() => router.history.back()}
+          onClick={fechar}
           className="font-mono-label text-[9px] uppercase tracking-[0.4em] transition-colors duration-200"
-          style={{ color: "oklch(0.40 0.016 65)" }}
+          style={{ color: "oklch(0.60 0.016 65)" }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "oklch(0.66 0.115 55)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "oklch(0.40 0.016 65)")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "oklch(0.60 0.016 65)")}
         >
           ← fechar
         </button>
@@ -58,7 +63,7 @@ function RosemaryPage() {
         >
           <p
             className="font-mono-label text-[8px] uppercase tracking-[0.6em] mb-8"
-            style={{ color: "oklch(0.35 0.015 45)" }}
+            style={{ color: "oklch(0.55 0.015 45)" }}
           >
             reservado · não indexado · encontrado
           </p>
@@ -80,7 +85,7 @@ function RosemaryPage() {
           </p>
           <p
             className="font-italic-serif text-xl leading-relaxed mt-1"
-            style={{ color: "oklch(0.45 0.018 60)" }}
+            style={{ color: "oklch(0.62 0.018 60)" }}
           >
             Este é um deles.
           </p>
@@ -97,7 +102,7 @@ function RosemaryPage() {
             >
               <h2
                 className="font-mono-label text-[9px] uppercase tracking-[0.5em] mb-6"
-                style={{ color: "oklch(0.50 0.022 55)" }}
+                style={{ color: "oklch(0.66 0.022 55)" }}
               >
                 {section.heading}
               </h2>
@@ -138,13 +143,13 @@ function RosemaryPage() {
           </p>
           <p
             className="font-mono-label text-[9px] uppercase tracking-[0.45em]"
-            style={{ color: "oklch(0.35 0.015 45)" }}
+            style={{ color: "oklch(0.55 0.015 45)" }}
           >
             Coimbra · 40°12′N · 8°25′O
           </p>
           <p
             className="font-italic-serif text-[11px] mt-8 italic"
-            style={{ color: "oklch(0.30 0.012 45)" }}
+            style={{ color: "oklch(0.52 0.012 45)" }}
           >
             rosmarinus officinalis — persistência, memória, retorno.
           </p>

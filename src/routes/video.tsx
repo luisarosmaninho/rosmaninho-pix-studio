@@ -13,7 +13,7 @@ export const Route = createFileRoute("/video")({
 
 function VideoPage() {
   return (
-    <div className="w-full h-screen overflow-hidden bg-[#0e0e0d]">
+    <div className="w-full h-[100dvh] overflow-hidden bg-[#0e0e0d]">
       <VideoTemplate />
     </div>
   );

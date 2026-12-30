@@ -4,7 +4,6 @@ import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { photosByCategory } from "@/lib/photos";
 import type { Category } from "@/lib/photos";
 import { getCategories, getPortfolioPageTexts, PORTFOLIO_PAGE_DEFAULTS } from "@/lib/content-fns";
-import { getVisitCounts } from "@/lib/visits-fns";
 import portoStreet from "@/assets/porto-street.jpg";
 import sunsetBeach from "@/assets/sunset-beach.jpg";
 import retratoSol from "@/assets/retrato-sol.jpg";
@@ -27,12 +26,11 @@ export const Route = createFileRoute("/portfolio/")({
     links: [{ rel: "canonical", href: "https://rosmaninhofotografia.pt/portfolio" }],
   }),
   loader: async () => {
-    const [categories, visitCounts, pageTexts] = await Promise.all([
+    const [categories, pageTexts] = await Promise.all([
       getCategories().catch(() => []),
-      getVisitCounts().catch(() => ({} as Record<string, number>)),
       getPortfolioPageTexts().catch(() => PORTFOLIO_PAGE_DEFAULTS),
     ]);
-    return { categories, visitCounts, pageTexts };
+    return { categories, pageTexts };
   },
   component: FragmentosPage,
 });
@@ -49,7 +47,7 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 1.2, ease: "easeOut" as const } },
 };
 
-function SeriesBlock({ cat, index, count, visits, cover }: { cat: Category; index: number; count: number; visits: number; cover: string }) {
+function SeriesBlock({ cat, index, count, cover }: { cat: Category; index: number; count: number; cover: string }) {
   const isEven = index % 2 === 0;
   const romanIdx = ["I", "II", "III", "IV"][index] ?? String(index + 1);
 
@@ -78,13 +76,6 @@ function SeriesBlock({ cat, index, count, visits, cover }: { cat: Category; inde
                 série {romanIdx} · {count} {count === 1 ? "fotografia" : "fotografias"}
               </span>
             </div>
-            {visits > 1 && (
-              <div className="absolute bottom-6 right-6">
-                <span className="font-mono-label text-cream/35 text-[8px] uppercase tracking-[0.4em]">
-                  {visits.toLocaleString("pt-PT")} visitas
-                </span>
-              </div>
-            )}
           </div>
         </Link>
 
@@ -94,7 +85,7 @@ function SeriesBlock({ cat, index, count, visits, cover }: { cat: Category; inde
           </h2>
           <p className="mt-8 text-foreground/60 leading-relaxed text-lg max-w-md font-italic-serif italic">{cat.excerpt}</p>
           {cat.quote && (
-            <p className="mt-8 font-italic-serif text-foreground/25 text-sm italic border-l border-copper/20 pl-5 max-w-xs leading-relaxed">
+            <p className="mt-8 font-italic-serif text-foreground/45 text-sm italic border-l border-copper/20 pl-5 max-w-xs leading-relaxed">
               "{cat.quote}"
             </p>
           )}
@@ -115,7 +106,7 @@ function SeriesBlock({ cat, index, count, visits, cover }: { cat: Category; inde
 }
 
 function FragmentosPage() {
-  const { categories, visitCounts, pageTexts } = Route.useLoaderData();
+  const { categories, pageTexts } = Route.useLoaderData();
   const coverOverrides: Record<string, string> = {
     urbanas: pageTexts.coverUrbanas,
     natureza: pageTexts.coverNatureza,
@@ -125,7 +116,6 @@ function FragmentosPage() {
   const seriesData = categories.map((cat) => ({
     cat,
     count: photosByCategory(cat.slug).length,
-    visits: visitCounts[cat.slug] ?? 0,
     cover: coverOverrides[cat.slug] || coverPhotos[cat.slug],
   }));
 
@@ -164,24 +154,33 @@ function FragmentosPage() {
       </header>
 
       <main>
-        {seriesData.map(({ cat, count, visits, cover }, i) => (
-          <SeriesBlock key={cat.slug} cat={cat} index={i} count={count} visits={visits} cover={cover} />
+        {seriesData.length === 0 ? (
+          <div className="px-6 md:px-16 pb-24 max-w-2xl">
+            <p className="font-italic-serif italic text-xl text-foreground/60 leading-relaxed">
+              O arquivo está a revelar-se e as séries ainda não apareceram. Volta daqui a pouco —
+              entretanto, o caderno está aberto.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-6">
+              <Link to="/diario" className="text-[11px] uppercase tracking-[0.32em] border-b border-foreground pb-1 hover:text-copper hover:border-copper transition-colors">
+                Ler o diário →
+              </Link>
+              <Link to="/contacto" className="text-[11px] uppercase tracking-[0.32em] border-b border-foreground pb-1 hover:text-copper hover:border-copper transition-colors">
+                Escrever-me →
+              </Link>
+            </div>
+          </div>
+        ) : seriesData.map(({ cat, count, cover }, i) => (
+          <SeriesBlock key={cat.slug} cat={cat} index={i} count={count} cover={cover} />
         ))}
       </main>
 
       <motion.div
         variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
-        className="px-6 md:px-16 py-16 text-center max-w-xl mx-auto"
-      >
-        <p className="font-italic-serif text-sm text-foreground/25 italic">
-          {pageTexts.closingLine3}
-        </p>
-      </motion.div>
-
-      <motion.div
-        variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
         className="px-6 md:px-16 py-24 md:py-36 text-center max-w-xl mx-auto"
       >
+        <p className="font-italic-serif text-sm text-foreground/40 italic mb-10">
+          {pageTexts.closingLine3}
+        </p>
         <p className="font-italic-serif text-foreground/20 text-3xl mb-10">—</p>
         <p className="font-mono-label text-foreground/18 text-[9px] uppercase tracking-[0.48em]">
           fim dos fragmentos · {seriesData.reduce((a, s) => a + s.count, 0)} imagens · {seriesData.length} séries

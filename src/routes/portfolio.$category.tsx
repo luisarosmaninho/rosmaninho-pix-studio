@@ -103,6 +103,11 @@ function Lightbox({ photos, index, onClose, onPrev, onNext }: {
     return () => window.removeEventListener("keydown", handler);
   }, [onClose, onPrev, onNext]);
 
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, []);
+
   const touchStartX = useRef<number | null>(null);
   const handleTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
   const handleTouchEnd = (e: React.TouchEvent) => {
@@ -127,22 +132,17 @@ function Lightbox({ photos, index, onClose, onPrev, onNext }: {
             transition={{ duration: 0.5, ease: "easeOut" }} className="max-h-full max-w-full object-contain cursor-default" />
         </AnimatePresence>
         {index > 0 && (
-          <button onClick={onPrev} className="absolute left-4 top-1/2 -translate-y-1/2 font-mono-label text-cream/40 hover:text-cream transition-colors text-[10px] uppercase tracking-[0.28em] px-3 py-2">← Anterior</button>
+          <button onClick={onPrev} className="absolute left-2 md:left-4 bottom-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 font-mono-label text-cream/70 hover:text-cream bg-black/45 md:bg-transparent rounded-full transition-colors text-[10px] uppercase tracking-[0.28em] px-3.5 py-2.5">← Anterior</button>
         )}
         {index < photos.length - 1 && (
-          <button onClick={onNext} className="absolute right-4 top-1/2 -translate-y-1/2 font-mono-label text-cream/40 hover:text-cream transition-colors text-[10px] uppercase tracking-[0.28em] px-3 py-2">Seguinte →</button>
+          <button onClick={onNext} className="absolute right-2 md:right-4 bottom-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2 font-mono-label text-cream/70 hover:text-cream bg-black/45 md:bg-transparent rounded-full transition-colors text-[10px] uppercase tracking-[0.28em] px-3.5 py-2.5">Seguinte →</button>
         )}
       </div>
       <div className="px-8 pb-8 shrink-0 text-center" onClick={(e) => e.stopPropagation()}>
         <p className="font-display text-2xl text-cream">{photo.title}</p>
-        <p className="font-italic-serif text-cream/40 mt-3 text-sm italic">"{photo.meta.description}"</p>
-        {(photo.meta.date || photo.meta.location) && (
-          <p className="font-mono-label text-cream/30 mt-2 text-[9px] uppercase tracking-[0.35em]">
-            {[photo.meta.date, photo.meta.location].filter(Boolean).join(" · ")}
-          </p>
-        )}
+        <p className="font-italic-serif text-cream/65 mt-3 text-sm italic max-w-2xl mx-auto leading-relaxed">"{photo.meta.description}"</p>
         {photo.meta.conditions && (
-          <p className="font-mono-label text-cream/22 mt-2 text-[9px] uppercase tracking-[0.35em]">{photo.meta.conditions}</p>
+          <p className="font-mono-label text-cream/40 mt-2 text-[9px] uppercase tracking-[0.35em]">{photo.meta.conditions}</p>
         )}
       </div>
     </motion.div>
@@ -167,16 +167,19 @@ function PrintCard({ photo, index, onOpen }: { photo: Photo; index: number; onOp
   const tilt   = TILTS[index % TILTS.length];
   const offset = OFFSETS[index % OFFSETS.length];
   return (
-    <motion.div initial={false} style={{ rotate: tilt, translateY: offset, zIndex: 1 }}
+    <motion.button type="button" initial={false} style={{ rotate: tilt, translateY: offset, zIndex: 1 }}
       whileHover={{ rotate: 0, translateY: offset - 18, scale: 1.07, zIndex: 20, transition: { duration: 0.25, ease: "easeOut" } }}
-      onClick={() => onOpen(index)} className="relative cursor-zoom-in">
-      <div className="bg-white pt-3 px-3 pb-8 shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.28)] transition-shadow duration-300">
+      whileFocus={{ rotate: 0, translateY: offset - 10, scale: 1.04, zIndex: 20, transition: { duration: 0.25, ease: "easeOut" } }}
+      onClick={() => onOpen(index)} aria-label={`Abrir fotografia: ${photo.title}`}
+      className="relative cursor-zoom-in block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4 focus-visible:ring-offset-[#f0ebe2]">
+      <div className="bg-white pt-3 px-3 pb-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.28)] transition-shadow duration-300">
         <img src={photo.src} alt={photo.title} loading="lazy" className="w-full aspect-[4/3] object-cover block" />
-        <div className="absolute bottom-2.5 left-4">
-          <span className="font-mono text-[8px] text-neutral-400 tracking-[0.28em]">{String(index + 1).padStart(2, "0")}</span>
+        <div className="mt-2.5 flex items-start justify-between gap-3">
+          <span className="font-italic-serif italic text-[13px] leading-snug text-neutral-600">{photo.title}</span>
+          <span className="font-mono text-[8px] text-neutral-400 tracking-[0.28em] pt-1 shrink-0">{String(index + 1).padStart(2, "0")}</span>
         </div>
       </div>
-    </motion.div>
+    </motion.button>
   );
 }
 
@@ -226,6 +229,9 @@ function CategoryPage() {
             <div className="space-y-8 max-w-2xl">
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.4 }}
                 className="text-cream/80 leading-relaxed text-xl font-display">{cat.intro}</motion.p>
+              <a href="#fotografias" className="md:hidden inline-block font-mono-label text-copper text-[10px] uppercase tracking-[0.32em] border-b border-copper/50 pb-1">
+                Ver as fotografias ↓
+              </a>
               {cat.introBody.map((para, i) => (
                 <motion.p key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.55 + i * 0.12 }}
                   className="text-cream/50 leading-relaxed text-base">{para}</motion.p>
@@ -252,15 +258,16 @@ function CategoryPage() {
         </div>
       </section>
 
-      <div className="bg-[#f0ebe2]">
+      <div className="bg-[#f0ebe2]" id="fotografias">
         {conditions.length > 0 && (
           <div className="max-w-7xl mx-auto px-10 md:px-20 pt-12 pb-0">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
               className="flex flex-wrap gap-2 items-center">
               <span className="font-mono-label text-[8px] uppercase tracking-[0.4em] text-[#1c1612]/30 mr-2">filtrar</span>
               <button
+                aria-pressed={activeCondition === null}
                 onClick={() => setActiveCondition(null)}
-                className={`font-mono-label text-[9px] uppercase tracking-[0.32em] border px-3 py-1.5 transition-colors duration-200 ${
+                className={`font-mono-label text-[9px] uppercase tracking-[0.32em] border px-3.5 py-2.5 transition-colors duration-200 ${
                   activeCondition === null
                     ? "bg-[#1c1612] text-[#f0ebe2] border-[#1c1612]"
                     : "border-[#1c1612]/20 text-[#1c1612]/45 hover:border-[#1c1612]/50 hover:text-[#1c1612]/70"
@@ -275,8 +282,9 @@ function CategoryPage() {
                 return (
                   <button
                     key={cond}
+                    aria-pressed={activeCondition === cond}
                     onClick={() => setActiveCondition(activeCondition === cond ? null : cond)}
-                    className={`font-mono-label text-[9px] uppercase tracking-[0.32em] border px-3 py-1.5 transition-colors duration-200 ${
+                    className={`font-mono-label text-[9px] uppercase tracking-[0.32em] border px-3.5 py-2.5 transition-colors duration-200 ${
                       activeCondition === cond
                         ? "bg-[#1c1612] text-[#f0ebe2] border-[#1c1612]"
                         : "border-[#1c1612]/20 text-[#1c1612]/45 hover:border-[#1c1612]/50 hover:text-[#1c1612]/70"
@@ -290,6 +298,17 @@ function CategoryPage() {
           </div>
         )}
 
+        {filteredPics.length === 0 && (
+          <div className="max-w-2xl mx-auto px-6 pt-24 pb-4 text-center">
+            <p className="font-italic-serif italic text-xl text-[#1c1612]/60 leading-relaxed">
+              Nesta luz, nenhuma fotografia ficou. Tenta outra condição — ou vê a série inteira, sem filtro.
+            </p>
+            <button onClick={() => setActiveCondition(null)}
+              className="mt-6 font-mono-label text-[10px] uppercase tracking-[0.32em] border border-[#1c1612]/30 px-4 py-2 text-[#1c1612]/70 hover:border-copper hover:text-copper transition-colors">
+              Ver todas
+            </button>
+          </div>
+        )}
         <div className="max-w-7xl mx-auto px-10 md:px-20 pt-24 pb-10">
           <AnimatePresence mode="wait">
             <motion.div key={activeCondition ?? "all-top"}

@@ -1,12 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type SceneDurations = Record<string, number>;
 
 export function useVideoPlayer({ durations }: { durations: SceneDurations }) {
   const keys = Object.keys(durations);
   const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const isFirstPass = useRef(true);
   const hasStarted = useRef(false);
+
+  // Movimento reduzido: começa em pausa, quem vê decide quando avançar.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPaused(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (!hasStarted.current) {
@@ -15,6 +23,7 @@ export function useVideoPlayer({ durations }: { durations: SceneDurations }) {
         (window as any).startRecording();
       }
     }
+    if (paused) return;
 
     const key = keys[currentSceneIndex];
     const duration = durations[key];
@@ -35,7 +44,14 @@ export function useVideoPlayer({ durations }: { durations: SceneDurations }) {
     }, duration);
 
     return () => clearTimeout(timer);
-  }, [currentSceneIndex]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentSceneIndex, paused]);
 
-  return { currentScene: currentSceneIndex };
+  const togglePaused = useCallback(() => setPaused((p) => !p), []);
+  const restart = useCallback(() => {
+    setCurrentSceneIndex(0);
+    setPaused(false);
+  }, []);
+
+  return { currentScene: currentSceneIndex, paused, togglePaused, restart };
 }
