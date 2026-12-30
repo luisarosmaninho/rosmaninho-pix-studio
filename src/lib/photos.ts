@@ -1,71 +1,72 @@
-import portoStreet from "@/assets/porto-street.jpg";
-import river from "@/assets/river.jpg";
-import coimbra from "@/assets/coimbra.jpg";
-import villageAlley from "@/assets/village-alley.jpg";
-import stoneVillage from "@/assets/stone-village.jpg";
-import portoBridge from "@/assets/porto-bridge.jpg";
-import sunsetBeach from "@/assets/sunset-beach.jpg";
-import waterSplash from "@/assets/water-splash.jpg";
-import coimbraSkyline from "@/assets/coimbra-skyline.jpg";
-import quedaAgua from "@/assets/queda-agua.jpg";
-import ribeiroMusgo from "@/assets/ribeiro-musgo.jpg";
-import portoDouro from "@/assets/porto-douro.jpg";
-import geladoBolacha from "@/assets/gelado-bolacha.jpg";
-import fioAgua from "@/assets/fio-agua.jpg";
-import risottoCourgette from "@/assets/risotto-courgette.jpg";
-import sandesRibs from "@/assets/sandes-ribs.jpg";
-import waffleOvo from "@/assets/waffle-ovo.jpg";
-import ovosMexidos from "@/assets/ovos-mexidos.jpg";
-import arcoCoimbra from "@/assets/arco-coimbra.jpg";
-import retratoCidade from "@/assets/retrato-cidade.jpg";
-import retratoEsplanada from "@/assets/retrato-esplanada.jpg";
-import retratoSol from "@/assets/retrato-sol.jpg";
-import farolPeniche from "@/assets/farol-peniche.jpg";
-import arvoreCalcada from "@/assets/arvore-calcada.jpg";
-import portoCupula from "@/assets/porto-cupula.jpg";
-import portoAzulejos from "@/assets/porto-azulejos.jpg";
-import portoRuaCalcada from "@/assets/porto-rua-calcada.jpg";
-import cafeMatcha from "@/assets/cafe-matcha.jpg";
-import barcoDouro from "@/assets/barco-douro.jpg";
-import portoRibeira from "@/assets/porto-ribeira.jpg";
-import portoLuisi from "@/assets/porto-luisi.jpg";
-import marTetrapodos from "@/assets/mar-tetrapodos.jpg";
-import ruaDescida from "@/assets/rua-descida.jpg";
-import monteOutono from "@/assets/monte-outono.jpg";
-import janelaAntiga from "@/assets/janela-antiga.jpg";
-import candeeiroRua from "@/assets/candeeiro-rua.jpg";
-import areiaOnda from "@/assets/areia-onda.jpg";
-import cidadeNevoa from "@/assets/cidade-nevoa.png";
-import telhadosNevoa from "@/assets/telhados-nevoa.jpg";
-import cidadeCores from "@/assets/cidade-cores.jpg";
-import pracaFonte from "@/assets/praca-fonte.jpg";
-import exposicaoRua from "@/assets/exposicao-rua.jpg";
-import fachadaTrepadeira from "@/assets/fachada-trepadeira.jpg";
-import coimbraCima from "@/assets/coimbra-cima.jpg";
-import mondegoFigura from "@/assets/mondego-figura.jpg";
-import edificioClassico from "@/assets/edificio-classico.jpg";
-import portoRibeiraPanorama from "@/assets/porto-ribeira-panorama.jpg";
-import metroPorto from "@/assets/metro-porto.jpg";
-import portoDouroBarca from "@/assets/porto-douro-barco.png";
-import ruaFigura from "@/assets/rua-figura.png";
-import fachadaOrnamentos from "@/assets/fachada-ornamentos.png";
-import domLuisDouro from "@/assets/dom-luis-douro.jpg";
-import muralReflexo from "@/assets/mural-reflexo.jpg";
-import edificioModerno from "@/assets/edificio-moderno.png";
-import bancoEntardecer from "@/assets/banco-entardecer.jpg";
-import marPanorama from "@/assets/mar-panorama.jpg";
-import marNuvens from "@/assets/mar-nuvens.jpg";
-import marVasto from "@/assets/mar-vasto.jpg";
-import marCalmo from "@/assets/mar-calmo.jpg";
-import marEdificio from "@/assets/mar-edificio.jpg";
-import fabricaCabo from "@/assets/fabrica-cabo.jpg";
-import praiaLonga from "@/assets/praia-longa.jpg";
-import farolEntrada from "@/assets/farol-entrada.jpg";
-import costaVila from "@/assets/costa-vila.jpg";
-import costaFloresta from "@/assets/costa-floresta.jpg";
-import farolFrente from "@/assets/farol-frente.jpg";
-import hamburquerTabua from "@/assets/hamburguer-tabua.jpg";
-import cocktailFrasco from "@/assets/cocktail-frasco.jpg";
+import { imgSrc } from "./img";
+const portoStreet = imgSrc("porto-street");
+const river = imgSrc("river");
+const coimbra = imgSrc("coimbra");
+const villageAlley = imgSrc("village-alley");
+const stoneVillage = imgSrc("stone-village");
+const portoBridge = imgSrc("porto-bridge");
+const sunsetBeach = imgSrc("sunset-beach");
+const waterSplash = imgSrc("water-splash");
+const coimbraSkyline = imgSrc("coimbra-skyline");
+const quedaAgua = imgSrc("queda-agua");
+const ribeiroMusgo = imgSrc("ribeiro-musgo");
+const portoDouro = imgSrc("porto-douro");
+const geladoBolacha = imgSrc("gelado-bolacha");
+const fioAgua = imgSrc("fio-agua");
+const risottoCourgette = imgSrc("risotto-courgette");
+const sandesRibs = imgSrc("sandes-ribs");
+const waffleOvo = imgSrc("waffle-ovo");
+const ovosMexidos = imgSrc("ovos-mexidos");
+const arcoCoimbra = imgSrc("arco-coimbra");
+const retratoCidade = imgSrc("retrato-cidade");
+const retratoEsplanada = imgSrc("retrato-esplanada");
+const retratoSol = imgSrc("retrato-sol");
+const farolPeniche = imgSrc("farol-peniche");
+const arvoreCalcada = imgSrc("arvore-calcada");
+const portoCupula = imgSrc("porto-cupula");
+const portoAzulejos = imgSrc("porto-azulejos");
+const portoRuaCalcada = imgSrc("porto-rua-calcada");
+const cafeMatcha = imgSrc("cafe-matcha");
+const barcoDouro = imgSrc("barco-douro");
+const portoRibeira = imgSrc("porto-ribeira");
+const portoLuisi = imgSrc("porto-luisi");
+const marTetrapodos = imgSrc("mar-tetrapodos");
+const ruaDescida = imgSrc("rua-descida");
+const monteOutono = imgSrc("monte-outono");
+const janelaAntiga = imgSrc("janela-antiga");
+const candeeiroRua = imgSrc("candeeiro-rua");
+const areiaOnda = imgSrc("areia-onda");
+const cidadeNevoa = imgSrc("cidade-nevoa");
+const telhadosNevoa = imgSrc("telhados-nevoa");
+const cidadeCores = imgSrc("cidade-cores");
+const pracaFonte = imgSrc("praca-fonte");
+const exposicaoRua = imgSrc("exposicao-rua");
+const fachadaTrepadeira = imgSrc("fachada-trepadeira");
+const coimbraCima = imgSrc("coimbra-cima");
+const mondegoFigura = imgSrc("mondego-figura");
+const edificioClassico = imgSrc("edificio-classico");
+const portoRibeiraPanorama = imgSrc("porto-ribeira-panorama");
+const metroPorto = imgSrc("metro-porto");
+const portoDouroBarca = imgSrc("porto-douro-barco");
+const ruaFigura = imgSrc("rua-figura");
+const fachadaOrnamentos = imgSrc("fachada-ornamentos");
+const domLuisDouro = imgSrc("dom-luis-douro");
+const muralReflexo = imgSrc("mural-reflexo");
+const edificioModerno = imgSrc("edificio-moderno");
+const bancoEntardecer = imgSrc("banco-entardecer");
+const marPanorama = imgSrc("mar-panorama");
+const marNuvens = imgSrc("mar-nuvens");
+const marVasto = imgSrc("mar-vasto");
+const marCalmo = imgSrc("mar-calmo");
+const marEdificio = imgSrc("mar-edificio");
+const fabricaCabo = imgSrc("fabrica-cabo");
+const praiaLonga = imgSrc("praia-longa");
+const farolEntrada = imgSrc("farol-entrada");
+const costaVila = imgSrc("costa-vila");
+const costaFloresta = imgSrc("costa-floresta");
+const farolFrente = imgSrc("farol-frente");
+const hamburquerTabua = imgSrc("hamburguer-tabua");
+const cocktailFrasco = imgSrc("cocktail-frasco");
 
 export type CategorySlug = "urbanas" | "natureza" | "retratos" | "iguarias";
 
@@ -190,7 +191,7 @@ export const photos: Photo[] = [
   {
     id: "porto-bridge",
     src: portoBridge,
-    title: "Metro em cima, rio em baixo",
+    title: "Atravessar duas vezes",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Uma ponte pode ter dois tempos: primeiro a passagem alta, depois a de baixo, como se o rio pedisse calma. Desde o século XIX, atravessar aqui é também mudar de margem interior.", location: "Ponte Luiz I, Porto–Gaia" },
@@ -214,7 +215,7 @@ export const photos: Photo[] = [
   {
     id: "arco-coimbra",
     src: arcoCoimbra,
-    title: "Um pombo atravessa a muralha",
+    title: "Passar sem pedir licença",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Toda a cidade antiga teve uma porta onde se decidia quem entrava e quem ficava de fora. Hoje passa-se sem pedir licença, mas a pedra continua a lembrar o tempo das muralhas.", location: "Arco de Almedina, Coimbra", conditions: "manhã · pedra molhada · inverno" },
@@ -222,7 +223,7 @@ export const photos: Photo[] = [
   {
     id: "village-alley",
     src: villageAlley,
-    title: "O carro ficou à sombra",
+    title: "A sombra como abrigo",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Foi terra de fronteira, entregue a cavaleiros e guardada por um castelo, mas quem ficou foram as famílias e o granito. Nas ruas estreitas, a sombra ainda parece uma forma de abrigo.", location: "Monsanto, Idanha-a-Nova" },
@@ -230,7 +231,7 @@ export const photos: Photo[] = [
   {
     id: "stone-village",
     src: stoneVillage,
-    title: "A placa amarela na pedra",
+    title: "A pedra guarda melhor",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Recebeu foral ainda na Idade Média e aprendeu a durar longe de tudo, entre feiras, rebanhos e invernos compridos. Quem aqui vive sabe que a pedra guarda melhor do que a pressa.", location: "Monsanto, Idanha-a-Nova" },
@@ -238,7 +239,7 @@ export const photos: Photo[] = [
   {
     id: "farol-peniche",
     src: farolPeniche,
-    title: "O vermelho sobre a pedra",
+    title: "Vigiar sem sair do sítio",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Primeiro foi defesa contra piratas, séculos depois ganhou uma luz para avisar quem vinha do mar. Há lugares que passam a vida a vigiar os outros sem nunca sair do sítio.", location: "Forte de São Miguel Arcanjo, Nazaré", conditions: "vento forte · mar agitado" },
@@ -246,7 +247,7 @@ export const photos: Photo[] = [
   {
     id: "arvore-calcada",
     src: arvoreCalcada,
-    title: "Vermelho por cima dos carros",
+    title: "Domingo comprido",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "No século XIX, ir a banhos era cerimónia: chapéus, barracas alinhadas e o passeio junto ao mar como sala de visitas. A avenida ainda guarda esse ar de domingo comprido.", location: "Avenida do Brasil, Figueira da Foz" },
@@ -278,7 +279,7 @@ export const photos: Photo[] = [
   {
     id: "porto-ribeira",
     src: portoRibeira,
-    title: "Roupa branca na varanda vermelha",
+    title: "Viver com o rio à porta",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Casas estreitas e altas nasceram para caber junto ao cais, onde mercadorias, peixe e notícias chegavam pela água. Morar aqui sempre foi viver com o rio à porta.", location: "Cais da Ribeira, Porto", conditions: "névoa leve · manhã cedo" },
@@ -286,7 +287,7 @@ export const photos: Photo[] = [
   {
     id: "porto-luisi",
     src: portoLuisi,
-    title: "Guarda-sóis debaixo da ponte",
+    title: "Travessias com os olhos",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Na outra margem, um convento antigo vigia a cidade há séculos, entre orações e o ruído dos barcos. Há travessias que se fazem também com os olhos, sem sair do cais.", location: "Ribeira, Porto" },
@@ -296,7 +297,7 @@ export const photos: Photo[] = [
   {
     id: "river",
     src: river,
-    title: "Seixos debaixo da corrente",
+    title: "Só a corrente a falar",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Aproximei-me o suficiente para o mundo ficar em silêncio e só a corrente continuar a falar. Há lugares que não pedem para ser vistos de longe; pedem apenas que fiquemos mais um pouco." },
@@ -312,7 +313,7 @@ export const photos: Photo[] = [
   {
     id: "queda-agua",
     src: quedaAgua,
-    title: "Duas águas na mesma pedra",
+    title: "Nem toda a água tem a mesma pressa",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Nem toda a água tem a mesma pressa, mesmo quando passa pelo mesmo sítio. Fiquei entre o ruído e a calma, a perceber que também nós mudamos de ritmo sem mudar de lugar." },
@@ -344,7 +345,7 @@ export const photos: Photo[] = [
   {
     id: "barco-douro",
     src: barcoDouro,
-    title: "A gaivota ficou no cais",
+    title: "A forma da viagem",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Há barcos que já não carregam o que os fez nascer, mas continuam a guardar a forma da viagem. Durante séculos, barris de vinho desceram o rio guiados por um remo comprido.", location: "Rio Douro, cais do Porto/Gaia" },
@@ -355,14 +356,14 @@ export const photos: Photo[] = [
     title: "Quatro pés contra a vaga",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Inventados em meados do século passado, estes blocos não tentam parar o mar de frente: deixam a água passar entre eles e gastam-lhe a força antes da pedra.", location: "Molhe sul, Figueira da Foz" },
+    meta: { description: "Há costas onde defender a terra foi aprender a não enfrentar o mar de frente: deixar a água passar e gastar-lhe a força antes da pedra. Nem toda a resistência precisa de ser uma parede.", location: "Molhe sul, Figueira da Foz" },
   },
 
   // Retratos
   {
     id: "retrato-cidade",
     src: retratoCidade,
-    title: "Virou-se a meio da rua",
+    title: "Antes da pose",
     category: "retratos",
     orientation: "landscape",
     meta: { description: "Virou-se como quem ainda não decidiu se fica na fotografia ou se continua caminho. É esse meio segundo, antes da pose e depois do acaso, que eu mais gosto de guardar nas pessoas." },
@@ -370,7 +371,7 @@ export const photos: Photo[] = [
   {
     id: "retrato-esplanada",
     src: retratoEsplanada,
-    title: "Cadeiras vermelhas, rio quieto",
+    title: "Sem ter de estar em lado nenhum",
     category: "retratos",
     orientation: "landscape",
     meta: { description: "Certas conversas não precisam de pressa nem de destino, só de tempo a passar ao lado. Este sorriso ficou-me desse momento: o de quem, por uma vez, não tinha de estar em lado nenhum." },
@@ -378,7 +379,7 @@ export const photos: Photo[] = [
   {
     id: "retrato-sol",
     src: retratoSol,
-    title: "Sol preso nos óculos",
+    title: "A meio de uma frase",
     category: "retratos",
     orientation: "landscape",
     meta: { description: "Estava a meio de uma frase quando a luz chegou e interrompeu tudo, sem pedir licença. Guardei esse instante porque algumas pessoas só se revelam assim: distraídas, antes de voltarem a compor-se." },
@@ -396,7 +397,7 @@ export const photos: Photo[] = [
   {
     id: "risotto-courgette",
     src: risottoCourgette,
-    title: "Courgette em meias-luas",
+    title: "Parar, respirar, continuar",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Há pausas que sabem a conforto e a tempo finalmente sem pressa, mesmo quando o dia continua lá fora. Esta ficou guardada pelo calor simples de parar, respirar e só depois continuar." },
@@ -404,7 +405,7 @@ export const photos: Photo[] = [
   {
     id: "sandes-ribs",
     src: sandesRibs,
-    title: "Pão de sementes, molho a escorrer",
+    title: "Sem cerimónia nenhuma",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Certas refeições não pedem cerimónia nenhuma: pedem apetite, mãos livres e zero vergonha. Guardei esta pelo prazer desarrumado de comer sem pensar em mais nada durante alguns minutos bons." },
@@ -412,7 +413,7 @@ export const photos: Photo[] = [
   {
     id: "waffle-ovo",
     src: waffleOvo,
-    title: "Gema inteira sobre panquecas",
+    title: "Tudo ainda inteiro",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "O melhor momento é sempre o de antes: quando ainda está tudo inteiro e a fome negocia com a paciência. Depois, é só deixar a refeição começar, devagar e sem pressa nenhuma." },
@@ -420,7 +421,7 @@ export const photos: Photo[] = [
   {
     id: "ovos-mexidos",
     src: ovosMexidos,
-    title: "Dois tomates ainda na rama",
+    title: "Começos sem grandes planos",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Alguns começos não precisam de grandes planos para ficarem na memória. Basta uma mesa sem pressa, luz boa e aquela sensação rara de que o dia ainda pode ser qualquer coisa." },
@@ -428,7 +429,7 @@ export const photos: Photo[] = [
   {
     id: "cafe-matcha",
     src: cafeMatcha,
-    title: "Mesa para dois, ninguém na foto",
+    title: "Antes de alguém tocar",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Antes de alguém tocar em seja o que for, há um instante perfeito de expectativa. É aí que as mesas guardam as conversas que ainda vão acontecer e o tempo abranda sem avisar." },
@@ -438,15 +439,15 @@ export const photos: Photo[] = [
   {
     id: "rua-descida",
     src: ruaDescida,
-    title: "A descida promete mar",
+    title: "Só descer",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Há ruas que só descem; esta parecia conduzir a alguma coisa maior, mesmo sem se ver o fim. Guardei-a pelo instante antes de saber se a promessa era verdade." },
+    meta: { description: "Há ruas que só descem, entre casas que cresceram onde antes havia campos e caminhos de terra. Guardei-a pelo instante antes de saber onde a descida acabava.", location: "Novo Horizonte, Eiras/Santa Apolónia, Coimbra" },
   },
   {
     id: "janela-antiga",
     src: janelaAntiga,
-    title: "Três janelas sobre a passagem",
+    title: "A espera de quem já partiu",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Algumas casas continuam a olhar para a rua muito depois de quem lá viveu ter partido. Foi essa espera silenciosa, entre o que ficou e o que já não volta, que me fez parar." },
@@ -478,7 +479,7 @@ export const photos: Photo[] = [
   {
     id: "cidade-cores",
     src: cidadeCores,
-    title: "Cada janela, uma cor",
+    title: "Cada janela, uma chegada",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Há cidades habituadas a receber quem vem de fora para estudar e ficar uns anos, deixando casas, saudades e cores misturadas. Cada janela parece guardar uma chegada diferente.", location: "Coimbra" },
@@ -486,7 +487,7 @@ export const photos: Photo[] = [
   {
     id: "praca-fonte",
     src: pracaFonte,
-    title: "A água faz a praça",
+    title: "Onde o comércio vira memória",
     category: "urbanas",
     orientation: "square",
     meta: { description: "Aberta na Idade Média para acolher mercadorias, a praça aprendeu depois o café, a conversa e a espera sem destino. Os lugares de comércio são, muitas vezes, os primeiros a virar memória.", location: "Praça da República (Arcada), Braga" },
@@ -510,15 +511,15 @@ export const photos: Photo[] = [
   {
     id: "coimbra-cima",
     src: coimbraCima,
-    title: "Telhados que descem devagar",
+    title: "Telhados que descem",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Vista de cima, uma cidade de estudantes revela o seu desenho secreto: ruas que descem, telhados que se encostam, vidas que se cruzam. Há alturas de onde tudo parece, finalmente, caber.", location: "Coimbra" },
+    meta: { description: "Uma cidade de estudantes guarda um desenho secreto: ruas que descem, telhados que se encostam, vidas que se cruzam sem se conhecerem. Há alturas de onde tudo parece, finalmente, caber.", location: "Coimbra" },
   },
   {
     id: "edificio-classico",
     src: edificioClassico,
-    title: "Os fios atravessam o palácio",
+    title: "O ruído escondido de um ofício",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Nasceu como casa e fábrica de fio de ouro e prata, quando a indústria ainda morava atrás de grades e jardins. Alguns palácios guardam, escondido, o ruído de um ofício.", location: "Palácio dos Carrancas, Porto" },
@@ -526,10 +527,10 @@ export const photos: Photo[] = [
   {
     id: "porto-ribeira-panorama",
     src: portoRibeiraPanorama,
-    title: "Casas em fila para o rio",
+    title: "À espera de embarcar",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "A frente de casas junto ao cais cresceu apertada, disputando luz, vista e lugar para descarregar mercadorias. Vista da outra margem, a cidade parece uma fila à espera de embarcar.", location: "Ribeira, Porto" },
+    meta: { description: "A frente de casas junto ao cais cresceu apertada, disputando luz, vista e lugar para descarregar mercadorias. Séculos depois, continua a parecer uma fila à espera de embarcar.", location: "Ribeira, Porto" },
   },
   {
     id: "metro-porto",
@@ -544,7 +545,7 @@ export const photos: Photo[] = [
   {
     id: "monte-outono",
     src: monteOutono,
-    title: "Telhas antes da sombra",
+    title: "O que a luz ainda escolhe",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "O fim do dia tem esta injustiça bonita: ilumina uma parte e deixa a outra já entregue à noite. Fiquei até a luz decidir, sem mim, o que ainda merecia ser visto." },
@@ -563,22 +564,22 @@ export const photos: Photo[] = [
     title: "Uma pedra para ficar",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Há sítios onde não fazemos nada de especial e, mesmo assim, custa ir embora. Alguém ficou e eu fiquei a olhar: pertencer, às vezes, é só demorar um pouco mais.", location: "Rio Mondego, Coimbra" },
+    meta: { description: "Desde tempos antigos, quem passava parava onde a água nascia quente da terra, à beira do rio. Há sítios assim: não fazemos nada de especial e, mesmo assim, custa ir embora.", location: "Ourense, Galiza" },
   },
 
   // Novas urbanas (lote 2)
   {
     id: "porto-douro-barca",
     src: portoDouroBarca,
-    title: "A cidade vista da água",
+    title: "Feita para quem chega",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Já na Idade Média se descarregava peixe neste cais, entre gritos, redes e o cheiro salgado da manhã. Vista da água, a cidade continua a parecer feita para quem chega.", location: "Ribeira, Porto" },
+    meta: { description: "Já na Idade Média se descarregava peixe neste cais, entre gritos, redes e o cheiro salgado da manhã. A cidade continua a parecer feita para quem chega.", location: "Ribeira, Porto" },
   },
   {
     id: "rua-figura",
     src: ruaFigura,
-    title: "Alguém no fim da rua",
+    title: "Espera, parte ou apenas passa",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Às vezes, uma presença distante muda uma rua inteira sem dizer uma palavra. Fotografei esse segundo em que ainda não sabemos se alguém espera, se parte, ou se apenas passa devagar." },
@@ -594,7 +595,7 @@ export const photos: Photo[] = [
   {
     id: "dom-luis-douro",
     src: domLuisDouro,
-    title: "Dois andares de travessia",
+    title: "Duas velocidades, um só arco",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Dois tabuleiros, duas velocidades, um só arco de ferro a segurar a travessia desde o século XIX. Há engenharia que, com o tempo, se torna simplesmente paisagem do coração.", location: "Ponte D. Luís I, Porto–Gaia" },
@@ -602,7 +603,7 @@ export const photos: Photo[] = [
   {
     id: "mural-reflexo",
     src: muralReflexo,
-    title: "O mural, outra vez, ao contrário",
+    title: "Olhar duas vezes",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Depois da chuva, a cidade ganha uma segunda versão de si mesma, mais frágil e mais breve. Durou só o tempo de olhar duas vezes: uma para cima, outra para baixo." },
@@ -644,7 +645,7 @@ export const photos: Photo[] = [
   {
     id: "mar-vasto",
     src: marVasto,
-    title: "Vagas em fila para terra",
+    title: "Vagas sempre novas",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "As vagas chegam sempre novas a uma costa feita de vidas antigas. Nas rochas jurássicas dormem conchas enroladas de animais que nadaram aqui há mais de cem milhões de anos.", location: "Cabo Mondego, Figueira da Foz" },
@@ -652,7 +653,7 @@ export const photos: Photo[] = [
   {
     id: "mar-calmo",
     src: marCalmo,
-    title: "Nuvens só sobre a cidade",
+    title: "Quando a serra era despida",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Nem sempre esta encosta teve tanta sombra. Há cerca de um século, plantar árvores na serra foi um projeto para lhe dar sombra e caminhos, quando ela era muito mais despida.", location: "Cabo Mondego, Figueira da Foz" },
@@ -660,7 +661,7 @@ export const photos: Photo[] = [
   {
     id: "mar-edificio",
     src: marEdificio,
-    title: "Letreiro virado para o Atlântico",
+    title: "Quando a indústria se cala",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "O silêncio de agora esconde um passado de trabalho junto às ondas. Durante gerações, tirou-se carvão da encosta e fez-se cal da pedra, até a indústria se calar.", location: "Cabo Mondego, Figueira da Foz" },
@@ -676,7 +677,7 @@ export const photos: Photo[] = [
   {
     id: "costa-vila",
     src: costaVila,
-    title: "Uma estrada direita para norte",
+    title: "Entre a terra e o mar",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Antes das casas de férias, já havia quem vivesse entre a terra e o mar. Pescava-se a partir da praia e cultivava-se o vale, com o pinhal a segurar as areias.", location: "Praia de Quiaios, Figueira da Foz" },
@@ -684,7 +685,7 @@ export const photos: Photo[] = [
   {
     id: "costa-floresta",
     src: costaFloresta,
-    title: "Pinheiros a fazer moldura",
+    title: "Água doce escondida",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Entre o mar e os campos, as dunas guardam água doce escondida. Nas depressões da areia nasceram lagoas, e o pinhal plantado à volta ajudou a fixar este chão instável.", location: "Praia de Quiaios, Figueira da Foz" },
@@ -694,7 +695,7 @@ export const photos: Photo[] = [
   {
     id: "fabrica-cabo",
     src: fabricaCabo,
-    title: "A fábrica de costas para o mar",
+    title: "O único ruído constante",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Houve carvão debaixo desta terra e, mais tarde, uma fábrica a aproveitar o que o cabo escondia. Quando a indústria cala, o mar volta a ser o único ruído constante.", location: "Cabo Mondego, Figueira da Foz" },
@@ -702,7 +703,7 @@ export const photos: Photo[] = [
   {
     id: "farol-entrada",
     src: farolEntrada,
-    title: "O portão fechado do farol",
+    title: "A companhia da própria luz",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Construído já no século XX e automático há décadas, este farol dispensou quem o guardava todas as noites. Há casas cuja única companhia, agora, é a própria luz.", location: "Farol do Cabo Mondego, Figueira da Foz" },
@@ -720,7 +721,7 @@ export const photos: Photo[] = [
   {
     id: "hamburguer-tabua",
     src: hamburquerTabua,
-    title: "Espeto a segurar a torre",
+    title: "Exagero feliz",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Certas fomes não querem delicadeza, querem presença e um momento só nosso. Esta ficou pelo exagero feliz de quem sabe que, às vezes, o prazer também se mede em altura." },
@@ -728,7 +729,7 @@ export const photos: Photo[] = [
   {
     id: "cocktail-frasco",
     src: cocktailFrasco,
-    title: "Gelo picado ao entardecer",
+    title: "Conversas sem relógio",
     category: "iguarias",
     orientation: "portrait",
     meta: { description: "O fim do dia pede bebidas lentas e conversas que não olham para o relógio. Guardei este instante pelo frio nas mãos, pela luz a baixar e pela vontade de ficar mais um pouco." },

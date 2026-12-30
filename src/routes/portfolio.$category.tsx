@@ -6,6 +6,7 @@ import { getCategory, photosByCategory, categories as staticCategories, type Cat
 import { getPhotoConfig } from "@/lib/photo-config-fns";
 import { getCategories, getPhotosWithMeta } from "@/lib/content-fns";
 import { incrementVisit } from "@/lib/visits-fns";
+import { imgProps } from "@/lib/img";
 
 const BASE_URL = "https://rosmaninhofotografia.pt";
 
@@ -41,12 +42,12 @@ export const Route = createFileRoute("/portfolio/$category")({
   head: ({ params }) => {
     const cat = getCategory(params.category as CategorySlug);
     const ogImages: Record<string, string> = {
-      natureza: "https://rosmaninhofotografia.pt/og/natureza.jpg",
-      urbanas: "https://rosmaninhofotografia.pt/og/urbanas.jpg",
-      retratos: "https://rosmaninhofotografia.pt/og/retratos.jpg",
-      iguarias: "https://rosmaninhofotografia.pt/og/iguarias.jpg",
+      natureza: "https://rosmaninhofotografia.pt/img/og-natureza.jpg",
+      urbanas: "https://rosmaninhofotografia.pt/img/og-urbanas.jpg",
+      retratos: "https://rosmaninhofotografia.pt/img/og-retratos.jpg",
+      iguarias: "https://rosmaninhofotografia.pt/img/og-iguarias.jpg",
     };
-    const ogImage = ogImages[params.category] ?? "https://rosmaninhofotografia.pt/og/portfolio.jpg";
+    const ogImage = ogImages[params.category] ?? "https://rosmaninhofotografia.pt/img/og-portfolio.jpg";
     return {
       meta: [
         { title: `${cat?.title ?? "Colecção"} — Rosmaninho Fotografia` },
@@ -127,7 +128,7 @@ function Lightbox({ photos, index, onClose, onPrev, onNext }: {
       </div>
       <div className="flex-1 flex items-center justify-center px-6 pb-4 min-h-0 relative" onClick={(e) => e.stopPropagation()}>
         <AnimatePresence mode="wait">
-          <motion.img key={photo.src} src={photo.src} alt={photo.title}
+          <motion.img key={photo.src} {...imgProps(photo.src, "100vw", 1600)} alt={photo.title} decoding="async"
             initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }}
             transition={{ duration: 0.5, ease: "easeOut" }} className="max-h-full max-w-full object-contain cursor-default" />
         </AnimatePresence>
@@ -173,7 +174,7 @@ function PrintCard({ photo, index, onOpen }: { photo: Photo; index: number; onOp
       onClick={() => onOpen(index)} aria-label={`Abrir fotografia: ${photo.title}`}
       className="relative cursor-zoom-in block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4 focus-visible:ring-offset-[#f0ebe2]">
       <div className="bg-white pt-3 px-3 pb-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.28)] transition-shadow duration-300">
-        <img src={photo.src} alt={photo.title} loading="lazy" className="w-full aspect-[4/3] object-cover block" />
+        <img {...imgProps(photo.src, "(min-width: 1280px) 360px, (min-width: 768px) 33vw, 50vw", 400)} alt={photo.title} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover block" />
         <div className="mt-2.5 flex items-start justify-between gap-3">
           <span className="font-italic-serif italic text-[13px] leading-snug text-neutral-600">{photo.title}</span>
           <span className="font-mono text-[8px] text-neutral-400 tracking-[0.28em] pt-1 shrink-0">{String(index + 1).padStart(2, "0")}</span>
@@ -356,7 +357,7 @@ function CategoryPage() {
               <Link key={c.slug} to="/portfolio/$category" params={{ category: c.slug }}
                 className="group block relative aspect-[4/3] overflow-hidden bg-background">
                 {cover && (
-                  <img src={cover.src} alt={c.title} loading="lazy"
+                  <img {...imgProps(cover.src, "(min-width: 768px) 33vw, 100vw", 400)} alt={c.title} loading="lazy" decoding="async"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]" />
                 )}
                 <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-700" />

@@ -27,23 +27,24 @@ import type { Nota } from "@/lib/notas";
 import type { JournalEntry } from "@/lib/journal";
 import type { Category } from "@/lib/photos";
 import { fileToUploadPayload } from "@/lib/image-upload-client";
-import portoStreet from "@/assets/porto-street.jpg";
-import sunsetBeach from "@/assets/sunset-beach.jpg";
-import retratoSol from "@/assets/retrato-sol.jpg";
-import cafeMatcha from "@/assets/cafe-matcha.jpg";
-import villageAlley from "@/assets/village-alley.jpg";
-import coimbraSkyline from "@/assets/coimbra-skyline.jpg";
-import arcoCoimbra from "@/assets/arco-coimbra.jpg";
-import ribeiroMusgo from "@/assets/ribeiro-musgo.jpg";
-import risottoCourgette from "@/assets/risotto-courgette.jpg";
-import portoRibeira from "@/assets/porto-ribeira.jpg";
-import farolPeniche from "@/assets/farol-peniche.jpg";
-import retratoEsplanada from "@/assets/retrato-esplanada.jpg";
-import mondegoFigura from "@/assets/mondego-figura.jpg";
-import portoRuaCalcada from "@/assets/porto-rua-calcada.jpg";
-import barcoDouro from "@/assets/barco-douro.jpg";
-import portoAzulejos from "@/assets/porto-azulejos.jpg";
-import marTetrapodos from "@/assets/mar-tetrapodos.jpg";
+import { imgSrc, imgProps } from "@/lib/img";
+const portoStreet = imgSrc("porto-street");
+const sunsetBeach = imgSrc("sunset-beach");
+const retratoSol = imgSrc("retrato-sol");
+const cafeMatcha = imgSrc("cafe-matcha");
+const villageAlley = imgSrc("village-alley");
+const coimbraSkyline = imgSrc("coimbra-skyline");
+const arcoCoimbra = imgSrc("arco-coimbra");
+const ribeiroMusgo = imgSrc("ribeiro-musgo");
+const risottoCourgette = imgSrc("risotto-courgette");
+const portoRibeira = imgSrc("porto-ribeira");
+const farolPeniche = imgSrc("farol-peniche");
+const retratoEsplanada = imgSrc("retrato-esplanada");
+const mondegoFigura = imgSrc("mondego-figura");
+const portoRuaCalcada = imgSrc("porto-rua-calcada");
+const barcoDouro = imgSrc("barco-douro");
+const portoAzulejos = imgSrc("porto-azulejos");
+const marTetrapodos = imgSrc("mar-tetrapodos");
 
 // Default preview assets for the homepage collages (order matches index.tsx)
 const DARKROOM_DEFAULTS = [mondegoFigura, portoRibeira, farolPeniche, arcoCoimbra, retratoSol, ribeiroMusgo, retratoEsplanada, coimbraSkyline];
@@ -502,7 +503,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
             {newForm.src && (
               <div className="space-y-1">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Pré-visualização</p>
-                <img src={newForm.src} alt="" className="h-32 object-cover grayscale" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                <img {...imgProps(newForm.src, "400px", 400)} alt="" loading="lazy" decoding="async" className="h-32 object-cover grayscale" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
               </div>
             )}
             {addErr && <p className="text-red-400 text-xs">{addErr}</p>}
@@ -542,7 +543,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
             <div key={photo.id} className={`bg-white/4 border ${isNew ? "border-white/15" : "border-white/6"}`}>
               <button type="button" onClick={() => setExpanded(isOpen ? null : photo.id)}
                 className="w-full flex items-center gap-4 px-4 py-3 text-left hover:bg-white/6 transition-colors">
-                <img src={photo.src} alt="" className="w-14 h-10 object-cover shrink-0 grayscale" onError={(ev) => { (ev.target as HTMLImageElement).style.opacity = "0.2"; }} />
+                <img {...imgProps(photo.src, "56px", 400)} alt="" loading="lazy" decoding="async" className="w-14 h-10 object-cover shrink-0 grayscale" onError={(ev) => { (ev.target as HTMLImageElement).style.opacity = "0.2"; }} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="text-white text-sm font-light truncate">{e.title}</p>
@@ -1602,7 +1603,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
           <ImageField label="Imagem — § 01 O começo" hint="a fotografia vertical ao lado do texto"
             value={comecoImage} defaultPreview={farolPeniche}
             onChange={(v) => { setComecoImage(v); setSaved(null); }} password={password} />
-          <ImageField label="Imagem — § 03 O detalhe" hint="a fotografia na secção escura"
+          <ImageField label="Imagem — § 02 O detalhe" hint="a fotografia na secção escura"
             value={detalheImage} defaultPreview={barcoDouro}
             onChange={(v) => { setDetalheImage(v); setSaved(null); }} password={password} />
           <ImageField label="Imagem intermédia (esquerda)"
@@ -1677,9 +1678,9 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
         />
       </div>
 
-      {/* §02 Verdadeiras */}
+      {/* §01 Guardar — continuação (antigas Verdadeiras, fundidas) */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 02 — Verdadeiras</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 01 — Guardar, continuação</p>
         <FreeBlock
           label="Texto"
           hint="dois parágrafos — separa com linha em branco"
@@ -1699,9 +1700,9 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
         />
       </div>
 
-      {/* §03 O detalhe */}
+      {/* §02 O detalhe */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 03 — O detalhe</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 02 — O detalhe</p>
         <FreeBlock
           label="Texto"
           hint="dois parágrafos — separa com linha em branco"
@@ -1721,10 +1722,10 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
         />
       </div>
 
-      {/* §04 Percurso */}
+      {/* §03 Percurso */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 04 — Percurso</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 03 — Percurso (sem datas)</p>
           <button onClick={() => setPercurso((p) => [...p, { ano: "", titulo: "", texto: "" }])}
             className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
             + Adicionar
@@ -1737,12 +1738,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
               <button onClick={() => { if (!confirm("Remover?")) return; setPercurso((p) => p.filter((_, j) => j !== i)); setSaved(null); }}
                 className="text-white/40 hover:text-red-400 text-sm transition-colors">×</button>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Ano / Período</p>
-                <input value={item.ano} onChange={(e) => { const a = [...percurso]; a[i] = { ...a[i], ano: e.target.value }; setPercurso(a); setSaved(null); }}
-                  className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm font-mono outline-none focus:border-white/30 transition-colors" />
-              </div>
+            <div className="grid grid-cols-1 gap-3">
               <div className="space-y-1">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Título</p>
                 <input value={item.titulo} onChange={(e) => { const a = [...percurso]; a[i] = { ...a[i], titulo: e.target.value }; setPercurso(a); setSaved(null); }}
@@ -1757,10 +1753,10 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
           onSave={() => save("percurso", { percurso })} />
       </div>
 
-      {/* §07 Pequenas constâncias */}
+      {/* §05 Pequenas constâncias */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 07 — Pequenas constâncias</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 05 — Pequenas constâncias</p>
           <button onClick={() => setConstancias((p) => [...p, { titulo: "", texto: "" }])}
             className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
             + Adicionar
@@ -1786,10 +1782,10 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
           onSave={() => save("constancias", { pequenasConstancias: constancias })} />
       </div>
 
-      {/* §08 Ritmos */}
+      {/* §06 Ritmos */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 08 — Ritmos</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 06 — Ritmos</p>
           <button onClick={() => setRitmos((p) => [...p, { quando: "", recurso: "" }])}
             className="font-mono text-[10px] uppercase tracking-widest border border-dashed border-white/20 text-white/40 hover:text-white hover:border-white/40 px-3 py-1 transition-colors">
             + Adicionar
@@ -1822,9 +1818,9 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
           onSave={() => save("ritmos", { ritmos })} />
       </div>
 
-      {/* §09 Cartografia */}
+      {/* §07 Cartografia */}
       <div className="bg-white/4 border border-white/6 p-6 space-y-5">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 09 — Cartografia pessoal</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">§ 07 — Cartografia pessoal</p>
 
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -1975,7 +1971,7 @@ function OrdemSection({ password, initialConfig }: { password: string; initialCo
           const globalIdx = list.findIndex((p) => p.id === photo.id);
           return (
             <div key={photo.id} className={`flex items-center gap-4 bg-white/4 hover:bg-white/6 transition-colors px-4 py-3 ${photo.hidden ? "opacity-40" : ""}`}>
-              <img src={photo.src} alt={photo.title} className="w-16 h-12 object-cover shrink-0 grayscale" />
+              <img {...imgProps(photo.src, "64px", 400)} alt={photo.title} loading="lazy" decoding="async" className="w-16 h-12 object-cover shrink-0 grayscale" />
               <div className="flex-1 min-w-0">
                 <p className="text-white text-sm font-light truncate">{photo.title}</p>
                 <span className={`font-mono text-[10px] uppercase tracking-widest px-1.5 py-0.5 ${catColour[photo.category]} text-white/70`}>{catLabel[photo.category]}</span>
@@ -2194,7 +2190,7 @@ function DiarioIntroSection({ password, initial }: { password: string; initial: 
 
   const journalSlugs = [
     { slug: "o-cafe-antes-de-tudo", label: "Café antes de tudo" },
-    { slug: "figura-no-mondego", label: "Figura no Mondego" },
+    { slug: "figura-no-rio", label: "Figura no rio" },
     { slug: "telhados-com-nevoa", label: "Telhados com névoa" },
     { slug: "matcha-da-manha", label: "Matcha da manhã" },
     { slug: "retrato-na-esplanada", label: "Retrato na esplanada" },

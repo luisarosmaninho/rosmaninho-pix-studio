@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { imgSrc, imgProps } from "@/lib/img";
 
 export function Scene2() {
   const [phase, setPhase] = useState(0);
@@ -23,7 +24,7 @@ export function Scene2() {
     >
       {/* Background Image */}
       <motion.img
-        src={`${import.meta.env.BASE_URL}images/darkroom-bg.png`}
+        {...imgProps(imgSrc("darkroom-bg"), "100vw", 1600)}
         className="absolute inset-0 w-full h-full object-cover opacity-20"
         initial={{ scale: 1 }}
         animate={{ scale: 1.05 }}

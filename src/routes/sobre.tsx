@@ -5,11 +5,12 @@ import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { Whisper, WhisperLight } from "@/components/Whisper";
 import { getNesteMomento, MOMENTO_DEFAULT } from "@/lib/momento-fns";
 import { getSobre as getSobreTexts, getCategories, SOBRE_DEFAULTS } from "@/lib/content-fns";
-import portoRuaCalcada from "@/assets/porto-rua-calcada.jpg";
-import farolPeniche from "@/assets/farol-peniche.jpg";
-import barcoDouro from "@/assets/barco-douro.jpg";
-import portoAzulejos from "@/assets/porto-azulejos.jpg";
-import marTetrapodos from "@/assets/mar-tetrapodos.jpg";
+import { imgSrc, imgProps } from "@/lib/img";
+const portoRuaCalcada = imgSrc("porto-rua-calcada");
+const farolPeniche = imgSrc("farol-peniche");
+const barcoDouro = imgSrc("barco-douro");
+const portoAzulejos = imgSrc("porto-azulejos");
+const marTetrapodos = imgSrc("mar-tetrapodos");
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -20,10 +21,10 @@ export const Route = createFileRoute("/sobre")({
       { property: "og:description", content: "Sou a Luísa, ando muito a pé. Vivo em Coimbra, tenho sempre uma câmara comigo." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rosmaninhofotografia.pt/sobre" },
-      { property: "og:image", content: "https://rosmaninhofotografia.pt/og/sobre.jpg" },
+      { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-sobre.jpg" },
       { property: "og:image:alt", content: "Luísa Rosmaninho — fotógrafa, Coimbra" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/og/sobre.jpg" },
+      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/img/og-sobre.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://rosmaninhofotografia.pt/sobre" }],
   }),
@@ -79,13 +80,10 @@ function SobrePage() {
           <div className="md:col-span-5 md:col-start-8 flex flex-col gap-4">
             <div className="h-px bg-foreground/15 w-full" />
             <div className="flex justify-between font-mono-label text-foreground/32">
-              <span>Fotografia de autor</span><span>desde 2020</span>
+              <span>Fotografia de autor</span>
             </div>
             <div className="flex justify-between font-mono-label text-foreground/32">
               <span>Coimbra, Portugal</span><span>40°12'N · 8°25'O</span>
-            </div>
-            <div className="flex justify-between font-mono-label text-foreground/32">
-              <span>Quatro séries abertas</span><span>arquivo em aberto</span>
             </div>
             <div className="flex justify-between font-mono-label text-foreground/20">
               <span>nem tudo o que sou</span><span>cabe no menu</span>
@@ -101,7 +99,7 @@ function SobrePage() {
       {/* ── Imagem de abertura ── */}
       <Fade className="px-6 md:px-12 max-w-6xl mx-auto">
         <div className="hover-zoom relative aspect-[16/9] overflow-hidden">
-          <img src={sobreTexts.aberturaImage || portoRuaCalcada} alt="Rua de calçada ao entardecer" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img {...imgProps(sobreTexts.aberturaImage || portoRuaCalcada, "(min-width: 1152px) 1152px, 100vw", 1600)} alt="Rua de calçada ao entardecer" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           {sobreTexts.aberturaCaption && (
             <div className="absolute bottom-6 right-8 font-mono-label text-cream/50 text-[10px] uppercase tracking-[0.3em]">{sobreTexts.aberturaCaption}</div>
           )}
@@ -113,7 +111,7 @@ function SobrePage() {
         <p className="font-display italic text-4xl md:text-5xl leading-[1.15] text-foreground/80">
           "{sobreTexts.introQuote}"
         </p>
-        <Whisper text="Coimbra · 2020 —" delay={2} className="mt-8" />
+        <Whisper text="Coimbra —" delay={2} className="mt-8" />
       </Fade>
 
       <div className="hairline mx-6 md:mx-12" />
@@ -122,7 +120,7 @@ function SobrePage() {
       <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-start">
         <Fade className="md:col-span-5 md:sticky md:top-36">
           <div className="hover-zoom relative aspect-[3/4] overflow-hidden">
-            <img src={sobreTexts.comecoImage || farolPeniche} alt="Farolim vermelho sobre muralha de pedra junto ao mar" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img {...imgProps(sobreTexts.comecoImage || farolPeniche, "(min-width: 768px) 42vw, 100vw")} alt="Farolim vermelho sobre muralha de pedra junto ao mar" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           <p className="font-mono-label text-foreground/30 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.comecoCaption}</p>
         </Fade>
@@ -143,7 +141,6 @@ function SobrePage() {
           </Fade>
 
           <Fade delay={0.15}>
-            <p className="font-mono-label text-copper mb-4">§ 02 — Verdadeiras</p>
             <p className="text-foreground/68 leading-relaxed mb-5">{sobreTexts.secaoVerdadeirasTexto1}</p>
             <p className="text-foreground/68 leading-relaxed">{sobreTexts.secaoVerdadeirasTexto2}</p>
             <Whisper text="a câmara ensinou-me a olhar antes de disparar" delay={1.5} style="italic" className="mt-8" />
@@ -155,7 +152,7 @@ function SobrePage() {
       <section className="bg-foreground text-cream px-6 md:px-12 py-28 md:py-36">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
           <Fade className="md:col-span-6 space-y-8">
-            <p className="font-mono-label text-copper mb-2">§ 03 — O detalhe</p>
+            <p className="font-mono-label text-copper mb-2">§ 02 — O detalhe</p>
             <p className="font-display text-4xl md:text-5xl text-cream leading-[1.1]">
               Provavelmente<br />ninguém repara.<br /><span className="font-italic-serif text-copper">Eu reparo.</span>
             </p>
@@ -165,7 +162,7 @@ function SobrePage() {
           </Fade>
           <Fade delay={0.2} className="md:col-span-6">
             <div className="hover-zoom relative aspect-[4/5] overflow-hidden">
-              <img src={sobreTexts.detalheImage || barcoDouro} alt="Barco de madeira atracado no cais" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <img {...imgProps(sobreTexts.detalheImage || barcoDouro, "(min-width: 768px) 50vw, 100vw")} alt="Barco de madeira atracado no cais" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
             </div>
             <p className="font-mono-label text-cream/25 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.detalheCaption}</p>
           </Fade>
@@ -175,15 +172,14 @@ function SobrePage() {
       {/* ── Percurso ── */}
       <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <Fade>
-          <p className="font-mono-label text-copper mb-10">§ 04 — Percurso</p>
+          <p className="font-mono-label text-copper mb-10">§ 03 — Percurso</p>
           <p className="font-display text-4xl md:text-5xl leading-[1.05] mb-16 max-w-2xl">
             Não aconteceu de repente.<br /><span className="font-italic-serif text-copper">Foi acumulando.</span>
           </p>
         </Fade>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-foreground/10">
           {sobreTexts.percurso.map((item) => (
-            <div key={item.ano} className="bg-background px-8 py-10">
-              <p className="font-mono-label text-copper mb-4">{item.ano}</p>
+            <div key={item.titulo} className="bg-background px-8 py-10">
               <p className="font-display text-2xl mb-4">{item.titulo}</p>
               <p className="text-foreground/60 leading-relaxed text-sm">{item.texto}</p>
             </div>
@@ -195,7 +191,7 @@ function SobrePage() {
       <div className="px-6 md:px-12 max-w-6xl mx-auto grid grid-cols-2 gap-px bg-foreground/10 mb-0">
         <Fade>
           <div className="hover-zoom relative aspect-[4/3] overflow-hidden">
-            <img src={sobreTexts.intermediaImage1 || portoAzulejos} alt="Esquina de prédio revestido a azulejos verdes" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img {...imgProps(sobreTexts.intermediaImage1 || portoAzulejos, "50vw", 400)} alt="Esquina de prédio revestido a azulejos verdes" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           {sobreTexts.intermediaCaption1 && (
             <p className="font-mono-label text-foreground/30 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.intermediaCaption1}</p>
@@ -203,7 +199,7 @@ function SobrePage() {
         </Fade>
         <Fade delay={0.1}>
           <div className="hover-zoom relative aspect-[4/3] overflow-hidden">
-            <img src={sobreTexts.intermediaImage2 || marTetrapodos} alt="Blocos de betão junto ao mar, com a costa ao fundo" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img {...imgProps(sobreTexts.intermediaImage2 || marTetrapodos, "50vw", 400)} alt="Blocos de betão junto ao mar, com a costa ao fundo" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
           </div>
           {sobreTexts.intermediaCaption2 && (
             <p className="font-mono-label text-foreground/30 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.intermediaCaption2}</p>
@@ -213,7 +209,7 @@ function SobrePage() {
 
       {/* ── As quatro séries ── */}
       <Fade className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
-        <p className="font-mono-label text-copper mb-10">§ 05 — As séries</p>
+        <p className="font-mono-label text-copper mb-10">§ 04 — As séries</p>
         <p className="font-display text-4xl md:text-6xl leading-[1.05] mb-16 max-w-3xl">
           {categories.length === 4 ? "Quatro séries paralelas." : "Séries paralelas."}<br /><span className="font-italic-serif text-copper">Nenhuma fechada.</span>
         </p>
@@ -238,33 +234,20 @@ function SobrePage() {
             Ver o arquivo →
           </Link>
         </div>
-      </Fade>
-
-      {/* ── Propósito ── */}
-      <Fade className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
-        <p className="font-mono-label text-copper mb-8">§ 06 — O porquê</p>
-        <p className="font-display text-4xl md:text-6xl leading-[1.05] mb-12 max-w-4xl">
-          Nasceu de uma vontade simples: criar algo que se <span className="font-italic-serif text-copper">sinta</span> mais do que se veja.
+        <p className="text-foreground/68 leading-relaxed max-w-3xl mt-16">
+          Nasceu de uma vontade simples: criar algo que se <span className="font-italic-serif text-copper">sinta</span> mais do que se veja. A fotografia aqui não serve para mostrar como um momento parecia. Serve para guardar como ele se <em>sentia</em>. Não é um portefólio comercial — é onde as séries vivem enquanto crescem.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl">
-          <p className="text-foreground/68 leading-relaxed">
-            A fotografia aqui não serve para mostrar como um momento parecia. Serve para guardar como ele se <em>sentia</em>. Este sítio não é um portefólio comercial — é o lugar onde as séries vivem enquanto crescem.
-          </p>
-          <p className="text-foreground/68 leading-relaxed">
-            O que procuro é simples. Momentos que continuam vivos muito depois do clique. O arquivo cresce devagar — que é a única velocidade que faz sentido.
-          </p>
-        </div>
       </Fade>
 
       {/* ── Pequenas Constâncias ── */}
       <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <Fade>
-          <p className="font-mono-label text-copper mb-10">§ 07 — Pequenas constâncias</p>
+          <p className="font-mono-label text-copper mb-10">§ 05 — Pequenas constâncias</p>
           <p className="font-display text-4xl md:text-5xl leading-[1.05] mb-4 max-w-2xl">
             Coisas que ficam<br /><span className="font-italic-serif text-copper">sempre iguais.</span>
           </p>
           <p className="text-foreground/40 max-w-md mb-16 body-text leading-relaxed">
-            Fragmentos de um caderno pessoal. Não são hobbies. São constâncias.
+            Não são hobbies. São constâncias.
           </p>
         </Fade>
         <div className="grid grid-cols-1 md:grid-cols-2 border-t border-foreground/10">
@@ -284,7 +267,7 @@ function SobrePage() {
       <section className="bg-foreground text-cream px-6 md:px-12 py-28 md:py-36">
         <div className="max-w-6xl mx-auto">
           <Fade>
-            <p className="font-mono-label text-copper mb-10">§ 08 — Ritmos</p>
+            <p className="font-mono-label text-copper mb-10">§ 06 — Ritmos</p>
             <p className="font-display text-4xl md:text-5xl text-cream leading-[1.05] mb-16 max-w-xl">
               O que uso<br /><span className="font-italic-serif text-copper">consoante o dia</span>.
             </p>
@@ -303,12 +286,12 @@ function SobrePage() {
       {/* ── Cartografia Pessoal ── */}
       <section className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
         <Fade>
-          <p className="font-mono-label text-copper mb-10">§ 09 — Cartografia pessoal</p>
+          <p className="font-mono-label text-copper mb-10">§ 07 — Cartografia pessoal</p>
           <p className="font-display text-4xl md:text-5xl leading-[1.05] mb-4 max-w-2xl">
             Lugares que habitam<br /><span className="font-italic-serif text-copper">o pensamento.</span>
           </p>
           <p className="text-foreground/40 leading-relaxed max-w-md mb-16 body-text">
-            Não destinos. Não listas de viagem. Lugares que ficaram — alguns visitados, outros apenas sonhados.
+            Não destinos. Não listas de viagem. Lugares que ficaram — visitados ou apenas sonhados.
           </p>
         </Fade>
         <div className="max-w-3xl space-y-12">
@@ -341,7 +324,7 @@ function SobrePage() {
 
       {/* ── Neste momento ── */}
       <Fade className="px-6 md:px-12 py-20 md:py-28 max-w-6xl mx-auto">
-        <p className="font-mono-label text-copper mb-10">§ 10 — Neste momento</p>
+        <p className="font-mono-label text-copper mb-10">§ 08 — Neste momento</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-foreground/10 max-w-2xl">
           {[
             { label: "a ler", nota: momento.aLer, url: momento.aLerUrl, linkLabel: "ver no Bertrand" },

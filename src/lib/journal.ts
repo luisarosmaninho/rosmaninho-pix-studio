@@ -1,4 +1,5 @@
 import type { CategorySlug } from "./photos";
+import { imgSrc } from "./img";
 
 export type JournalEntry = {
   slug: string;
@@ -12,13 +13,13 @@ export type JournalEntry = {
   relatedCategory: CategorySlug;
 };
 
-import mondegoFigura from "@/assets/mondego-figura.jpg";
-import telhadosNevoa from "@/assets/telhados-nevoa.jpg";
-import cafeMatcha from "@/assets/cafe-matcha.jpg";
-import retratoEsplanada from "@/assets/retrato-esplanada.jpg";
-import ribeiroMusgo from "@/assets/ribeiro-musgo.jpg";
-import barcoDouro from "@/assets/barco-douro.jpg";
-import ovosMexidos from "@/assets/ovos-mexidos.jpg";
+const mondegoFigura = imgSrc("mondego-figura");
+const telhadosNevoa = imgSrc("telhados-nevoa");
+const cafeMatcha = imgSrc("cafe-matcha");
+const retratoEsplanada = imgSrc("retrato-esplanada");
+const ribeiroMusgo = imgSrc("ribeiro-musgo");
+const barcoDouro = imgSrc("barco-douro");
+const ovosMexidos = imgSrc("ovos-mexidos");
 
 export const journal: JournalEntry[] = [
   {
@@ -38,9 +39,9 @@ export const journal: JournalEntry[] = [
     relatedCategory: "iguarias",
   },
   {
-    slug: "figura-no-mondego",
+    slug: "figura-no-rio",
     date: "2026-04-12",
-    title: "Uma vez, havia uma figura no rio, em Outense",
+    title: "Uma vez, havia uma figura no rio",
     excerpt: "Não estava a fazer nada que eu conseguisse perceber. Só estava. Água pelos joelhos, costas para mim, e uma imobilidade que não parecia humana — parecia escolhida.",
     body: [
       "Cheguei à margem com o sol ainda baixo, colado ao horizonte como se também ele precisasse de tempo para acordar. A água tinha a cor de chumbo de manhã cedo — não escura, mas densa, como se guardasse a noite dentro. Não esperava encontrar ninguém. Essa é sempre a condição implícita dos lugares a esta hora: pertencem a quem não tem razão para estar em mais lado nenhum.",
@@ -49,7 +50,7 @@ export const journal: JournalEntry[] = [
       "Não sei se ela me viu. Nunca olhou para trás. Saí sem fazer barulho — não por educação, mas porque sair sem ser notada parecia a única resposta possível àquele encontro. Algumas imagens pedem que saias tão quietamente quanto entraste.",
     ],
     photoSrc: mondegoFigura,
-    photoTitle: "Figura em Outense",
+    photoTitle: "Figura no rio",
     relatedCategory: "urbanas",
   },
   {

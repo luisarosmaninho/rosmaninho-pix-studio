@@ -50,3 +50,6 @@ attached_assets/
 
 # Lovable editor metadata
 .lovable/
+
+# Variantes de imagem geradas no build (scripts/generate-images.mjs)
+public/img/

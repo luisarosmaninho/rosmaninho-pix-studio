@@ -4,10 +4,11 @@ import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { photosByCategory } from "@/lib/photos";
 import type { Category } from "@/lib/photos";
 import { getCategories, getPortfolioPageTexts, PORTFOLIO_PAGE_DEFAULTS } from "@/lib/content-fns";
-import portoStreet from "@/assets/porto-street.jpg";
-import sunsetBeach from "@/assets/sunset-beach.jpg";
-import retratoSol from "@/assets/retrato-sol.jpg";
-import cafeMatcha from "@/assets/cafe-matcha.jpg";
+import { imgSrc, imgProps } from "@/lib/img";
+const portoStreet = imgSrc("porto-street");
+const sunsetBeach = imgSrc("sunset-beach");
+const retratoSol = imgSrc("retrato-sol");
+const cafeMatcha = imgSrc("cafe-matcha");
 
 export const Route = createFileRoute("/portfolio/")({
   head: () => ({
@@ -18,10 +19,10 @@ export const Route = createFileRoute("/portfolio/")({
       { property: "og:description", content: "Quatro séries paralelas. Quatro formas de ver o mundo. Urbanas, natureza, retratos e iguarias." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rosmaninhofotografia.pt/portfolio" },
-      { property: "og:image", content: "https://rosmaninhofotografia.pt/og/portfolio.jpg" },
+      { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-portfolio.jpg" },
       { property: "og:image:alt", content: "Fragmentos — arquivo fotográfico de Luísa Rosmaninho" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/og/portfolio.jpg" },
+      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/img/og-portfolio.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://rosmaninhofotografia.pt/portfolio" }],
   }),
@@ -67,7 +68,7 @@ function SeriesBlock({ cat, index, count, cover }: { cat: Category; index: numbe
         >
           <div className="aspect-[4/3] lg:aspect-auto lg:h-full relative min-h-[400px]">
             <img
-              src={cover} alt={cat.title} loading="lazy"
+              {...imgProps(cover, "(min-width: 1024px) 50vw, 100vw")} alt={cat.title} loading="lazy" decoding="async"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.04]"
             />
             <div className="absolute inset-0 bg-black/25 group-hover:bg-black/12 transition-colors duration-700" />

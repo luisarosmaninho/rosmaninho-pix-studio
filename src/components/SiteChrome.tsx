@@ -4,9 +4,10 @@ import { BotanicalMark } from "@/components/BotanicalMark";
 import { motion, AnimatePresence } from "framer-motion";
 import { isNightInPortugal, getSunTimes } from "@/lib/sun";
 import Lenis from "lenis";
-import logoHeaderLight from "@/assets/logo-header-light.png";
-import logoHeaderDark from "@/assets/logo-header-dark.png";
+const logoHeaderLight = imgSrc("logo-header-light");
+const logoHeaderDark = imgSrc("logo-header-dark");
 import { type ChromeConfig, CHROME_DEFAULTS } from "@/lib/chrome-config";
+import { imgSrc, imgProps } from "@/lib/img";
 
 /* ── Config global (menu + rodapé) via contexto ───────────────────────────────
    Alimentado pelo loader da rota raiz (__root). Fallback nos defaults para que
@@ -374,7 +375,7 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
               {/* Logótipo — versão clara sobre fundos escuros; versão escura sobre o tema claro (dia) */}
               {isOverlay ? (
                 <img
-                  src={logoHeaderLight}
+                  {...imgProps(logoHeaderLight, "200px", 400)}
                   alt=""
                   aria-hidden="true"
                   draggable={false}
@@ -383,14 +384,14 @@ export function SiteNav({ variant = "solid" }: { variant?: "overlay" | "solid" }
               ) : (
                 <>
                   <img
-                    src={logoHeaderDark}
+                    {...imgProps(logoHeaderDark, "200px", 400)}
                     alt=""
                     aria-hidden="true"
                     draggable={false}
                     className="block dark:hidden h-11 md:h-14 w-auto select-none"
                   />
                   <img
-                    src={logoHeaderLight}
+                    {...imgProps(logoHeaderLight, "200px", 400)}
                     alt=""
                     aria-hidden="true"
                     draggable={false}
@@ -626,6 +627,16 @@ function ClientYear() {
 export function SiteFooter() {
   const chrome = useChrome();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // As duas pistas do rodapé alternam consoante a página: quem relê
+  // o rodapé noutra página encontra uma frase nova, sem ficar óbvio.
+  const secretHint =
+    pathname.startsWith("/sobre") ||
+    pathname.startsWith("/diario") ||
+    pathname.startsWith("/notas") ||
+    pathname.startsWith("/contacto")
+      ? chrome.footerSecret2
+      : chrome.footerSecret1;
   const pressTimer = useRef<number | null>(null);
   const startPress = () => {
     pressTimer.current = window.setTimeout(() => navigate({ to: "/rosemary" }), 900);
@@ -681,7 +692,7 @@ export function SiteFooter() {
           >
             <BotanicalMark size={12} className="text-copper/80" />
           </span>
-          {chrome.footerSecret1}
+          {secretHint}
           <BotanicalMark size={12} className="text-copper/80" />
         </p>
       </div>

@@ -4,6 +4,7 @@ import type { Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { getJournal, getDiarioConfig } from "@/lib/content-fns";
+import { imgProps } from "@/lib/img";
 
 function rasuraParaEntrada(slug: string, seed: number, rasurasPorSlug: Record<string, string[]>): string {
   const pool = rasurasPorSlug[slug] ?? ["uma tentativa que não ficou"];
@@ -50,10 +51,10 @@ export const Route = createFileRoute("/diario/")({
       { property: "og:description", content: "Notas sobre fotografias e o que estava a sentir quando as fiz. Por Luísa Rosmaninho." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rosmaninhofotografia.pt/diario" },
-      { property: "og:image", content: "https://rosmaninhofotografia.pt/og/diario.jpg" },
+      { property: "og:image", content: "https://rosmaninhofotografia.pt/img/og-diario.jpg" },
       { property: "og:image:alt", content: "Caderno de Matcha — notas de fotografia por Luísa Rosmaninho" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/og/diario.jpg" },
+      { name: "twitter:image", content: "https://rosmaninhofotografia.pt/img/og-diario.jpg" },
     ],
     links: [
       { rel: "canonical", href: "https://rosmaninhofotografia.pt/diario" },
@@ -191,13 +192,13 @@ function JournalIndex() {
 
                   {/* Miniatura fixa no telemóvel */}
                   <div className="md:hidden shrink-0 w-16 h-20 overflow-hidden">
-                    <img src={entry.photoSrc} alt="" loading="lazy" className="w-full h-full object-cover" />
+                    <img {...imgProps(entry.photoSrc, "64px", 400)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </div>
 
                   {/* Imagem ao hover */}
                   <div className="hidden md:flex items-center shrink-0">
                     <div className="w-24 h-32 overflow-hidden opacity-0 group-hover:opacity-100 transition-all duration-700 translate-x-3 group-hover:translate-x-0">
-                      <img src={entry.photoSrc} alt="" loading="lazy" className="w-full h-full object-cover" />
+                      <img {...imgProps(entry.photoSrc, "96px", 400)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </div>
                   </div>
                 </div>

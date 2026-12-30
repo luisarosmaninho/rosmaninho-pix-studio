@@ -5,7 +5,8 @@ import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { z } from "zod";
 import { sendContactEmail } from "@/lib/contact-fn";
 import { getContactoTexts, CONTACTO_DEFAULTS } from "@/lib/content-fns";
-import sunsetBeach from "@/assets/sunset-beach.jpg";
+import { imgSrc, imgProps } from "@/lib/img";
+const sunsetBeach = imgSrc("sunset-beach");
 
 const assuntoOpcoes = [
   { value: "uma imagem",          label: "Uma imagem"          },
@@ -264,10 +265,11 @@ function ContactoPage() {
         {/* ── Coluna direita: imagem atmosférica ── */}
         <div className="relative hidden lg:block">
           <img
-            src={texts.sidebarImage || sunsetBeach}
+            {...imgProps(texts.sidebarImage || sunsetBeach, "50vw", 1600)}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
             loading="lazy"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-black/55 to-black/82" />
 
