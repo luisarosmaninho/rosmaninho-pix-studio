@@ -75,14 +75,14 @@ function Section({ children, className = "" }: { children: React.ReactNode; clas
    Sala de revelação — torch effect
    ───────────────────────────────────────────── */
 const darkroomPool: { src: string; caption: string; location: string }[] = [
-  { src: mondegoFigura,    caption: "Uma pedra para ficar",                      location: "Rio Mondego · Coimbra"   },
-  { src: portoRibeira,     caption: "Roupa branca na varanda vermelha",          location: "Cais da Ribeira · Porto" },
-  { src: farolPeniche,     caption: "O vermelho sobre a pedra",                  location: "Forte de São Miguel Arcanjo · Nazaré" },
-  { src: arcoCoimbra,      caption: "Um pombo atravessa a muralha",              location: "Arco de Almedina · Coimbra" },
+  { src: mondegoFigura,    caption: "Uma pedra para ficar",                      location: "Natureza"   },
+  { src: portoRibeira,     caption: "Roupa branca na varanda vermelha",          location: "Urbanas" },
+  { src: farolPeniche,     caption: "O vermelho sobre a pedra",                  location: "Urbanas" },
+  { src: arcoCoimbra,      caption: "Um pombo atravessa a muralha",              location: "Urbanas" },
   { src: retratoSol,       caption: "Sol preso nos óculos",                      location: "Retrato · exterior"   },
   { src: ribeiroMusgo,     caption: "O que existe só para quem se agacha",       location: "Ribeiro · interior"   },
   { src: retratoEsplanada, caption: "Cadeiras vermelhas, rio quieto",            location: "Esplanada · verão"    },
-  { src: coimbraSkyline,   caption: "Mais céu do que cidade",                    location: "Coimbra · panorama"   },
+  { src: coimbraSkyline,   caption: "Mais céu do que cidade",                    location: "Urbanas"   },
 ];
 
 function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: string; images?: string[] }) {
@@ -409,7 +409,7 @@ function HomePage() {
       <section className="relative min-h-screen w-full overflow-hidden bg-foreground">
         <motion.img
           src={homepageTexts.heroImage || portoStreet}
-          alt="Rua das Flores, no Porto, ao amanhecer: cadeiras de esplanada ainda encostadas, candeeiros acesos e a rua vazia a perder-se na primeira luz"
+          alt="Rua antiga ao amanhecer: cadeiras de esplanada ainda encostadas, candeeiros acesos e a rua vazia a perder-se na primeira luz"
           className="absolute inset-0 h-full w-full object-cover opacity-80"
           initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
