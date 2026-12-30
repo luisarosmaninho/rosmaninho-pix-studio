@@ -627,6 +627,16 @@ function ClientYear() {
 export function SiteFooter() {
   const chrome = useChrome();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // As duas pistas do rodapé alternam consoante a página: quem relê
+  // o rodapé noutra página encontra uma frase nova, sem ficar óbvio.
+  const secretHint =
+    pathname.startsWith("/sobre") ||
+    pathname.startsWith("/diario") ||
+    pathname.startsWith("/notas") ||
+    pathname.startsWith("/contacto")
+      ? chrome.footerSecret2
+      : chrome.footerSecret1;
   const pressTimer = useRef<number | null>(null);
   const startPress = () => {
     pressTimer.current = window.setTimeout(() => navigate({ to: "/rosemary" }), 900);
@@ -682,7 +692,7 @@ export function SiteFooter() {
           >
             <BotanicalMark size={12} className="text-copper/80" />
           </span>
-          {chrome.footerSecret1}
+          {secretHint}
           <BotanicalMark size={12} className="text-copper/80" />
         </p>
       </div>

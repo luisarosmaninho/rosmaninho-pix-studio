@@ -8,8 +8,9 @@
  * - Nomes com hash do conteúdo do original (<nome>-<hash>-<largura>.webp)
  *   para poderem ter cache imutável de longa duração: se a fotografia for
  *   substituída, o hash muda e o URL também.
- * - Favicon/ícones (32/180/192/512) e imagens OG (1200x630, JPEG q80)
- *   gerados a partir dos originais em public/.
+ * - Favicon/ícones (32/180/192/512) só com o «R» isolado do logótipo
+ *   original, creme sobre castanho escuro; imagens OG (1200x630,
+ *   JPEG q80) dos originais em public/.
  * - Escreve src/lib/image-manifest.json (texto, versionado) com dimensões
  *   reais e larguras disponíveis de cada imagem; src/lib/img.ts usa-o
  *   para montar srcset/sizes e width/height.
@@ -80,9 +81,87 @@ async function variantsFor({ name, file }) {
   return { name, entry: { w: meta.width, h: meta.height, hash, widths } };
 }
 
-async function faviconAndIcons() {
-  const src = path.join(root, "public", "favicon.png");
-  if (!fs.existsSync(src)) return;
+/**
+ * Isola o «R» do logótipo original (src/assets/logo-header-dark.png):
+ * é a componente ligada de píxeis opacos que contém a haste do R.
+ * As letras seguintes («osmaninho») são componentes separadas e ficam
+ * de fora. Devolve o recorte RGBA justo ao R, nas cores originais
+ * (castanho quase preto) ou repintado a creme para fundos escuros.
+ */
+async function extractR(recolor) {
+  const src = path.join(root, "src", "assets", "logo-header-dark.png");
+  const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  const alphaAt = (x, y) => data[(y * W + x) * 4 + 3];
+  // Semente na haste do R (proporções do logótipo 808x375).
+  let seed = null;
+  outer: for (let r = 0; r < 60; r++) {
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        const x = Math.round(W * 0.043) + dx;
+        const y = Math.round(H * 0.4) + dy;
+        if (x >= 0 && y >= 0 && x < W && y < H && alphaAt(x, y) > 10) {
+          seed = [x, y];
+          break outer;
+        }
+      }
+    }
+  }
+  if (!seed) throw new Error("Não encontrei o R no logótipo original");
+  const seen = new Uint8Array(W * H);
+  const stack = [seed];
+  seen[seed[1] * W + seed[0]] = 1;
+  let minX = W, maxX = 0, minY = H, maxY = 0;
+  while (stack.length) {
+    const [x, y] = stack.pop();
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        const i = ny * W + nx;
+        if (seen[i] || alphaAt(nx, ny) <= 10) continue;
+        seen[i] = 1;
+        stack.push([nx, ny]);
+      }
+    }
+  }
+  const w = maxX - minX + 1;
+  const h = maxY - minY + 1;
+  const out = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const si = ((y + minY) * W + (x + minX)) * 4;
+      const di = (y * w + x) * 4;
+      if (!seen[(y + minY) * W + (x + minX)]) continue;
+      if (recolor) {
+        out[di] = recolor[0];
+        out[di + 1] = recolor[1];
+        out[di + 2] = recolor[2];
+      } else {
+        out[di] = data[si];
+        out[di + 1] = data[si + 1];
+        out[di + 2] = data[si + 2];
+      }
+      out[di + 3] = data[si + 3];
+    }
+  }
+  return { data: out, width: w, height: h, src };
+}
+
+const CREAM = [243, 234, 220]; // creme do tema escuro
+const DARK_BG = { r: 23, g: 16, b: 12, alpha: 1 }; // castanho quase preto do site
+
+/** Favicon/ícones só com o «R» (a faixa de cima mantém o logótipo completo). */
+async function rMarkAndIcons() {
+  const cream = await extractR(CREAM);
+  const rawOpts = (r) => ({ raw: { width: r.width, height: r.height, channels: 4 } });
+
+  // Favicon/ícones: R creme sobre o castanho escuro do site — lê-se
+  // tanto na tab clara como na escura do Chrome.
   const jobs = [
     ["favicon-32.png", 32],
     ["favicon-180.png", 180], // apple-touch-icon
@@ -91,9 +170,23 @@ async function faviconAndIcons() {
   ];
   for (const [outName, size] of jobs) {
     const out = path.join(OUT_DIR, outName);
-    if (isFresh(out, src)) continue;
-    await sharp(src)
-      .resize({ width: size, height: size, fit: "cover" })
+    if (isFresh(out, cream.src)) continue;
+    const rH = Math.round(size * (size <= 32 ? 0.8 : 0.72));
+    const rBuf = await sharp(cream.data, rawOpts(cream))
+      .resize({ height: rH, kernel: "lanczos3" })
+      .png()
+      .toBuffer();
+    const rMeta = await sharp(rBuf).metadata();
+    await sharp({
+      create: { width: size, height: size, channels: 4, background: DARK_BG },
+    })
+      .composite([
+        {
+          input: rBuf,
+          left: Math.round((size - rMeta.width) / 2),
+          top: Math.round((size - rH) / 2),
+        },
+      ])
       .png({ compressionLevel: 9 })
       .toFile(out);
   }
@@ -132,7 +225,7 @@ async function pool(items, size, fn) {
 const started = Date.now();
 const sources = collectSources();
 const results = await pool(sources, 4, variantsFor);
-await faviconAndIcons();
+await rMarkAndIcons();
 await ogImages();
 
 const manifest = {};

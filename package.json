@@ -14,7 +14,8 @@
     "start": "node server.prod.mjs",
     "images": "node scripts/generate-images.mjs",
     "prebuild": "node scripts/generate-images.mjs",
-    "predev": "node scripts/generate-images.mjs"
+    "predev": "node scripts/generate-images.mjs",
+    "postbuild": "node scripts/prune-dist.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

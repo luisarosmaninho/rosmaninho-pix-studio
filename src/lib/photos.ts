@@ -439,10 +439,10 @@ export const photos: Photo[] = [
   {
     id: "rua-descida",
     src: ruaDescida,
-    title: "A descida promete mar",
+    title: "Só descer",
     category: "urbanas",
     orientation: "landscape",
-    meta: { description: "Há ruas que só descem; esta parecia conduzir a alguma coisa maior, mesmo sem se ver o fim. Guardei-a pelo instante antes de saber se a promessa era verdade." },
+    meta: { description: "Há ruas que só descem, entre casas que cresceram onde antes havia campos e caminhos de terra. Guardei-a pelo instante antes de saber onde a descida acabava.", location: "Novo Horizonte, Eiras/Santa Apolónia, Coimbra" },
   },
   {
     id: "janela-antiga",
@@ -564,7 +564,7 @@ export const photos: Photo[] = [
     title: "Uma pedra para ficar",
     category: "natureza",
     orientation: "landscape",
-    meta: { description: "Há sítios onde não fazemos nada de especial e, mesmo assim, custa ir embora. Alguém ficou e eu fiquei a olhar: pertencer, às vezes, é só demorar um pouco mais.", location: "Rio Mondego, Coimbra" },
+    meta: { description: "Desde tempos antigos, quem passava parava onde a água nascia quente da terra, à beira do rio. Há sítios assim: não fazemos nada de especial e, mesmo assim, custa ir embora.", location: "Ourense, Galiza" },
   },
 
   // Novas urbanas (lote 2)
