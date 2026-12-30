@@ -81,12 +81,12 @@ function Section({ children, className = "" }: { children: React.ReactNode; clas
    ───────────────────────────────────────────── */
 const darkroomPool: { src: string; caption: string; location: string }[] = [
   { src: mondegoFigura,    caption: "Uma pedra para ficar",                      location: "Natureza"   },
-  { src: portoRibeira,     caption: "Roupa branca na varanda vermelha",          location: "Urbanas" },
-  { src: farolPeniche,     caption: "O vermelho sobre a pedra",                  location: "Urbanas" },
-  { src: arcoCoimbra,      caption: "Um pombo atravessa a muralha",              location: "Urbanas" },
-  { src: retratoSol,       caption: "Sol preso nos óculos",                      location: "Retrato · exterior"   },
+  { src: portoRibeira,     caption: "Viver com o rio à porta",          location: "Urbanas" },
+  { src: farolPeniche,     caption: "Vigiar sem sair do sítio",                  location: "Urbanas" },
+  { src: arcoCoimbra,      caption: "Passar sem pedir licença",              location: "Urbanas" },
+  { src: retratoSol,       caption: "A meio de uma frase",                      location: "Retrato · exterior"   },
   { src: ribeiroMusgo,     caption: "O que existe só para quem se agacha",       location: "Ribeiro · interior"   },
-  { src: retratoEsplanada, caption: "Cadeiras vermelhas, rio quieto",            location: "Esplanada · verão"    },
+  { src: retratoEsplanada, caption: "Sem ter de estar em lado nenhum",            location: "Esplanada · verão"    },
   { src: coimbraSkyline,   caption: "Mais céu do que cidade",                    location: "Urbanas"   },
 ];
 
@@ -235,14 +235,14 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
 
 
 const filmFrames = [
-  { src: arcoCoimbra,       n: "01A", title: "Um pombo atravessa a muralha",              cat: "Urbanas"   },
-  { src: retratoSol,        n: "02A", title: "Sol preso nos óculos",           cat: "Retratos"  },
+  { src: arcoCoimbra,       n: "01A", title: "Passar sem pedir licença",              cat: "Urbanas"   },
+  { src: retratoSol,        n: "02A", title: "A meio de uma frase",           cat: "Retratos"  },
   { src: ribeiroMusgo,      n: "03A", title: "O que existe só para quem se agacha",  cat: "Natureza"  },
-  { src: risottoCourgette,  n: "04A", title: "Courgette em meias-luas",                cat: "Iguarias"  },
-  { src: portoRibeira,      n: "05A", title: "Roupa branca na varanda vermelha",                       cat: "Urbanas"   },
-  { src: farolPeniche,      n: "06A", title: "O vermelho sobre a pedra",                            cat: "Urbanas"   },
-  { src: retratoEsplanada,  n: "07A", title: "Cadeiras vermelhas, rio quieto",       cat: "Retratos"  },
-  { src: cafeMatcha,        n: "08A", title: "Mesa para dois, ninguém na foto",             cat: "Iguarias"  },
+  { src: risottoCourgette,  n: "04A", title: "Parar, respirar, continuar",                cat: "Iguarias"  },
+  { src: portoRibeira,      n: "05A", title: "Viver com o rio à porta",                       cat: "Urbanas"   },
+  { src: farolPeniche,      n: "06A", title: "Vigiar sem sair do sítio",                            cat: "Urbanas"   },
+  { src: retratoEsplanada,  n: "07A", title: "Sem ter de estar em lado nenhum",       cat: "Retratos"  },
+  { src: cafeMatcha,        n: "08A", title: "Antes de alguém tocar",             cat: "Iguarias"  },
 ];
 
 function SprocketColumn() {
