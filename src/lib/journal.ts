@@ -18,7 +18,7 @@ const telhadosNevoa = imgSrc("telhados-nevoa");
 const cafeMatcha = imgSrc("cafe-matcha");
 const retratoEsplanada = imgSrc("retrato-esplanada");
 const ribeiroMusgo = imgSrc("ribeiro-musgo");
-const barcoDouro = imgSrc("barco-douro");
+const portoDouroBarca = imgSrc("porto-douro-barca");
 const ovosMexidos = imgSrc("ovos-mexidos");
 
 export const journal: JournalEntry[] = [
@@ -124,8 +124,8 @@ export const journal: JournalEntry[] = [
       "A água refletia o céu branco com a perfeição matemática dos dias sem vento. Não havia nenhuma perturbação na superfície. Era como fotografar um espelho com outro espelho dentro.",
       "Não há ninguém nesta fotografia. É exatamente isso que me interessa nela. O barco existe. O cais existe. O rio existe. Mas o tempo parou — ou pelo menos parou o suficiente para eu ter a fotografia antes de voltar a andar. Há imagens que são sobre a ausência. Sobre o que está mas não interfere. Sobre o silêncio das coisas antes de alguém chegar para lhes pedir que sirvam para alguma coisa.",
     ],
-    photoSrc: barcoDouro,
-    photoTitle: "Barco ancorado",
+    photoSrc: portoDouroBarca,
+    photoTitle: "Chego de coração aberto",
     relatedCategory: "urbanas",
   },
 ];

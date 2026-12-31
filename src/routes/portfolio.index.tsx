@@ -4,6 +4,7 @@ import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { photosByCategory, coverPhoto } from "@/lib/photos";
 import type { Category } from "@/lib/photos";
 import { getCategories, getPortfolioPageTexts, PORTFOLIO_PAGE_DEFAULTS } from "@/lib/content-fns";
+import { getPhotoConfig } from "@/lib/photo-config-fns";
 import { imgProps } from "@/lib/img";
 
 export const Route = createFileRoute("/portfolio/")({
@@ -23,11 +24,12 @@ export const Route = createFileRoute("/portfolio/")({
     links: [{ rel: "canonical", href: "https://rosmaninhofotografia.pt/portfolio" }],
   }),
   loader: async () => {
-    const [categories, pageTexts] = await Promise.all([
+    const [categories, pageTexts, photoConfig] = await Promise.all([
       getCategories().catch(() => []),
       getPortfolioPageTexts().catch(() => PORTFOLIO_PAGE_DEFAULTS),
+      getPhotoConfig().catch(() => ({ hidden: [] as string[], order: [] as string[] })),
     ]);
-    return { categories, pageTexts };
+    return { categories, pageTexts, hiddenPhotoIds: photoConfig.hidden };
   },
   component: FragmentosPage,
 });
@@ -103,7 +105,7 @@ function SeriesBlock({ cat, index, count, cover }: { cat: Category; index: numbe
 }
 
 function FragmentosPage() {
-  const { categories, pageTexts } = Route.useLoaderData();
+  const { categories, pageTexts, hiddenPhotoIds } = Route.useLoaderData();
   const coverOverrides: Record<string, string> = {
     urbanas: pageTexts.coverUrbanas,
     natureza: pageTexts.coverNatureza,
@@ -112,7 +114,7 @@ function FragmentosPage() {
   };
   const seriesData = categories.map((cat) => ({
     cat,
-    count: photosByCategory(cat.slug).length,
+    count: photosByCategory(cat.slug).filter((p) => !hiddenPhotoIds.includes(p.id)).length,
     cover: coverOverrides[cat.slug] || coverPhotos[cat.slug],
   }));
 

@@ -5,14 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { Whisper, WhisperLight } from "@/components/Whisper";
 import { BotanicalMark } from "@/components/BotanicalMark";
-import { photos, categories, photosByCategory, coverPhoto } from "@/lib/photos";
+import { photos, categories, coverPhoto } from "@/lib/photos";
 import { journal } from "@/lib/journal";
 import { imgSrc, imgProps, imgSrcSet } from "@/lib/img";
 const portoStreet = imgSrc("porto-street");
 const sunsetBeach = imgSrc("sunset-beach");
 const river = imgSrc("river");
 const villageAlley = imgSrc("village-alley");
-const coimbraSkyline = imgSrc("coimbra-skyline");
+const coimbraCima = imgSrc("coimbra-cima");
 const waterSplash = imgSrc("water-splash");
 const arcoCoimbra = imgSrc("arco-coimbra");
 const retratoSol = imgSrc("retrato-sol");
@@ -48,7 +48,9 @@ export const Route = createFileRoute("/")({
     const { getHomepageTexts, HOMEPAGE_DEFAULTS } = await import("@/lib/content-fns");
     // .catch() ensures SSR never hangs if the DB is slow/unavailable on cold start
     const homepageTexts = await getHomepageTexts().catch(() => HOMEPAGE_DEFAULTS);
-    return { homepageTexts };
+    const { getPhotoConfig } = await import("@/lib/photo-config-fns");
+    const photoConfig = await getPhotoConfig().catch(() => ({ hidden: [] as string[], order: [] as string[] }));
+    return { homepageTexts, hiddenPhotoIds: photoConfig.hidden };
   },
   component: HomePage,
 });
@@ -83,7 +85,7 @@ const darkroomPool: { src: string; caption: string; location: string }[] = [
   { src: retratoSol,       caption: "",                      location: "Retrato · exterior"   },
   { src: ribeiroMusgo,     caption: "",       location: "Ribeiro · interior"   },
   { src: retratoEsplanada, caption: "",            location: "Esplanada · verão"    },
-  { src: coimbraSkyline,   caption: "",                    location: "Urbanas"   },
+  { src: coimbraCima,      caption: "",                    location: "Urbanas"   },
 ];
 
 function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: string; images?: string[] }) {
@@ -392,7 +394,8 @@ function FilmLightbox({ index, frames, onClose, onPrev, onNext }: {
 }
 
 function HomePage() {
-  const { homepageTexts } = Route.useLoaderData();
+  const { homepageTexts, hiddenPhotoIds } = Route.useLoaderData();
+  const visiblePhotos = photos.filter((p) => !hiddenPhotoIds.includes(p.id));
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const frames = filmFrames.map((f, i) => ({ ...f, src: homepageTexts.filmFramesImages?.[i] || f.src }));
@@ -517,7 +520,7 @@ function HomePage() {
             <div className="mt-12 grid grid-cols-2 gap-6 border-t border-foreground/15 pt-8 max-w-md">
               {[
                 { n: "04", l: "Séries" },
-                { n: photos.length.toString().padStart(2, "0"), l: "Imagens" },
+                { n: visiblePhotos.length.toString().padStart(2, "0"), l: "Imagens" },
               ].map((s) => (
                 <div key={s.l}>
                   <p className="font-display text-5xl md:text-6xl text-copper">{s.n}</p>
@@ -594,7 +597,7 @@ function HomePage() {
                     <div className="absolute inset-0 bg-black/25 group-hover:bg-black/12 transition-colors duration-700" />
                     <div className="absolute top-5 left-5">
                       <span className="font-mono-label text-cream/50 text-[9px] uppercase tracking-[0.42em]">
-                        0{i + 1} · {photosByCategory(c.slug).length} fotografias
+                        0{i + 1} · {visiblePhotos.filter((p) => p.category === c.slug).length} fotografias
                       </span>
                     </div>
                   </div>
