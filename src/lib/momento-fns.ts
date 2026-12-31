@@ -46,6 +46,11 @@ export const saveNesteMomento = createServerFn({ method: "POST" })
   .validator((data: unknown) => data as { password: string } & NesteMomento)
   .handler(async ({ data }) => {
     checkAdminPassword(data.password);
+    for (const url of [data.aLerUrl, data.aEscutarUrl]) {
+      const v = (url ?? "").trim();
+      if (v && !/^https:\/\//.test(v))
+        throw new Error("Um dos links não começa por https://. Confirma-o e guarda outra vez — o texto continua aí.");
+    }
     const momento: NesteMomento = {
       aLer: data.aLer,
       aLerUrl: data.aLerUrl ?? "",
