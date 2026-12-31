@@ -8,7 +8,7 @@ import { getSobre as getSobreTexts, getCategories, SOBRE_DEFAULTS } from "@/lib/
 import { imgSrc, imgProps } from "@/lib/img";
 const portoRuaCalcada = imgSrc("porto-rua-calcada");
 const farolPeniche = imgSrc("farol-peniche");
-const barcoDouro = imgSrc("barco-douro");
+const portoDouroBarca = imgSrc("porto-douro-barca");
 const portoAzulejos = imgSrc("porto-azulejos");
 const marTetrapodos = imgSrc("mar-tetrapodos");
 
@@ -160,7 +160,7 @@ function SobrePage() {
           </Fade>
           <Fade delay={0.2} className="md:col-span-6">
             <div className="hover-zoom relative aspect-[4/5] overflow-hidden">
-              <img {...imgProps(sobreTexts.detalheImage || barcoDouro, "(min-width: 768px) 50vw, 100vw")} alt="Barco de madeira atracado no cais" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+              <img {...imgProps(sobreTexts.detalheImage || portoDouroBarca, "(min-width: 768px) 50vw, 100vw")} alt="Cidade e rio vistos da outra margem" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
             </div>
             <p className="font-mono-label text-cream/25 text-[10px] mt-3 uppercase tracking-[0.25em]">{sobreTexts.detalheCaption}</p>
           </Fade>

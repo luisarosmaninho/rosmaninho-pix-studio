@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
-import { getCategory, photosByCategory, categories as staticCategories, type CategorySlug, type Photo } from "@/lib/photos";
+import { getCategory, coverPhoto, categories as staticCategories, type CategorySlug, type Photo } from "@/lib/photos";
 import { getPhotoConfig } from "@/lib/photo-config-fns";
 import { getCategories, getPhotosWithMeta } from "@/lib/content-fns";
 import { incrementVisit } from "@/lib/visits-fns";
@@ -167,6 +167,10 @@ const OFFSETS = [0, -14, 8, -6, 16, -10, 4, -16, 10, -4, 14, -8, 6, -12, 2, 10];
 function PrintCard({ photo, index, onOpen }: { photo: Photo; index: number; onOpen: (i: number) => void }) {
   const tilt   = TILTS[index % TILTS.length];
   const offset = OFFSETS[index % OFFSETS.length];
+  const props = imgProps(photo.src, "(min-width: 1280px) 360px, (min-width: 768px) 33vw, 50vw", 400);
+  // A prova respeita a composição: proporção real da fotografia, contida
+  // entre 3:4 e 16:9 para a parede manter ritmo sem cortar a obra ao centro.
+  const ratio = props.width && props.height ? Math.min(16 / 9, Math.max(3 / 4, props.width / props.height)) : 4 / 3;
   return (
     <motion.button type="button" initial={false} style={{ rotate: tilt, translateY: offset, zIndex: 1 }}
       whileHover={{ rotate: 0, translateY: offset - 18, scale: 1.07, zIndex: 20, transition: { duration: 0.25, ease: "easeOut" } }}
@@ -174,10 +178,10 @@ function PrintCard({ photo, index, onOpen }: { photo: Photo; index: number; onOp
       onClick={() => onOpen(index)} aria-label={`Abrir fotografia: ${photo.title}`}
       className="relative cursor-zoom-in block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4 focus-visible:ring-offset-[#f0ebe2]">
       <div className="bg-white pt-3 px-3 pb-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.28)] transition-shadow duration-300">
-        <img {...imgProps(photo.src, "(min-width: 1280px) 360px, (min-width: 768px) 33vw, 50vw", 400)} alt={photo.title} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover block" />
+        <img {...props} alt={photo.title} loading="lazy" decoding="async" style={{ aspectRatio: String(ratio) }} className="w-full object-cover block" />
         <div className="mt-2.5 flex items-start justify-between gap-3">
           <span className="font-italic-serif italic text-[13px] leading-snug text-neutral-600">{photo.title}</span>
-          <span className="font-mono text-[8px] text-neutral-400 tracking-[0.28em] pt-1 shrink-0">{String(index + 1).padStart(2, "0")}</span>
+          <span className="font-mono text-[9px] text-neutral-500 tracking-[0.28em] pt-1 shrink-0">{String(index + 1).padStart(2, "0")}</span>
         </div>
       </div>
     </motion.button>
@@ -341,7 +345,7 @@ function CategoryPage() {
 
       <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.4 }}
         className="text-center py-20 border-t border-border mt-16">
-        <p className="font-mono-label text-foreground/25 uppercase tracking-[0.4em]">
+        <p className="font-mono-label text-foreground/55 uppercase tracking-[0.4em]">
           {activeCondition
             ? `${filteredPics.length} fotografias · ${activeCondition}`
             : `fim da série · ${cat.title.toLowerCase()} · ${pics.length} fotografias`}
@@ -349,10 +353,10 @@ function CategoryPage() {
       </motion.div>
 
       <section className="px-6 md:px-12 pb-24 max-w-7xl mx-auto">
-        <p className="font-mono-label text-foreground/40 mb-10 uppercase tracking-[0.32em]">Continuar a ver</p>
+        <p className="font-mono-label text-foreground/60 mb-10 uppercase tracking-[0.32em]">Continuar a ver</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
           {otherCats.map((c) => {
-            const cover = photosByCategory(c.slug)[0];
+            const cover = coverPhoto(c.slug);
             return (
               <Link key={c.slug} to="/portfolio/$category" params={{ category: c.slug }}
                 className="group block relative aspect-[4/3] overflow-hidden bg-background">
@@ -362,7 +366,7 @@ function CategoryPage() {
                 )}
                 <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-700" />
                 <div className="relative h-full flex flex-col justify-end p-8 text-cream">
-                  <p className="font-mono-label text-cream/40 text-[10px] uppercase tracking-[0.32em] mb-2">Coleção</p>
+                  <p className="font-mono-label text-cream/70 text-[10px] uppercase tracking-[0.32em] mb-2">Coleção</p>
                   <h3 className="font-display text-4xl">{c.title}</h3>
                 </div>
               </Link>

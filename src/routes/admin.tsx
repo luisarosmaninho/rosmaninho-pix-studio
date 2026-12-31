@@ -33,22 +33,22 @@ const sunsetBeach = imgSrc("sunset-beach");
 const retratoSol = imgSrc("retrato-sol");
 const cafeMatcha = imgSrc("cafe-matcha");
 const villageAlley = imgSrc("village-alley");
-const coimbraSkyline = imgSrc("coimbra-skyline");
+const coimbraCima = imgSrc("coimbra-cima");
 const arcoCoimbra = imgSrc("arco-coimbra");
 const ribeiroMusgo = imgSrc("ribeiro-musgo");
-const risottoCourgette = imgSrc("risotto-courgette");
+const waffleOvo = imgSrc("waffle-ovo");
 const portoRibeira = imgSrc("porto-ribeira");
 const farolPeniche = imgSrc("farol-peniche");
 const retratoEsplanada = imgSrc("retrato-esplanada");
 const mondegoFigura = imgSrc("mondego-figura");
 const portoRuaCalcada = imgSrc("porto-rua-calcada");
-const barcoDouro = imgSrc("barco-douro");
+const portoDouroBarca = imgSrc("porto-douro-barca");
 const portoAzulejos = imgSrc("porto-azulejos");
 const marTetrapodos = imgSrc("mar-tetrapodos");
 
 // Default preview assets for the homepage collages (order matches index.tsx)
-const DARKROOM_DEFAULTS = [mondegoFigura, portoRibeira, farolPeniche, arcoCoimbra, retratoSol, ribeiroMusgo, retratoEsplanada, coimbraSkyline];
-const FILMFRAME_DEFAULTS = [arcoCoimbra, retratoSol, ribeiroMusgo, risottoCourgette, portoRibeira, farolPeniche, retratoEsplanada, cafeMatcha];
+const DARKROOM_DEFAULTS = [mondegoFigura, portoRibeira, farolPeniche, arcoCoimbra, retratoSol, ribeiroMusgo, retratoEsplanada, coimbraCima];
+const FILMFRAME_DEFAULTS = [arcoCoimbra, retratoSol, ribeiroMusgo, waffleOvo, portoRibeira, farolPeniche, retratoEsplanada, cafeMatcha];
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -1606,7 +1606,7 @@ function AutoraSection({ password, initial }: { password: string; initial: Sobre
             value={comecoImage} defaultPreview={farolPeniche}
             onChange={(v) => { setComecoImage(v); setSaved(null); }} password={password} />
           <ImageField label="Imagem — § 02 O detalhe" hint="a fotografia na secção escura"
-            value={detalheImage} defaultPreview={barcoDouro}
+            value={detalheImage} defaultPreview={portoDouroBarca}
             onChange={(v) => { setDetalheImage(v); setSaved(null); }} password={password} />
           <ImageField label="Imagem intermédia (esquerda)"
             value={intermediaImage1} defaultPreview={portoAzulejos}

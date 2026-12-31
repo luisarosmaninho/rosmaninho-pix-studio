@@ -5,19 +5,19 @@ import { useEffect, useRef, useState } from "react";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { Whisper, WhisperLight } from "@/components/Whisper";
 import { BotanicalMark } from "@/components/BotanicalMark";
-import { photos, categories, photosByCategory } from "@/lib/photos";
+import { photos, categories, coverPhoto } from "@/lib/photos";
 import { journal } from "@/lib/journal";
 import { imgSrc, imgProps, imgSrcSet } from "@/lib/img";
 const portoStreet = imgSrc("porto-street");
 const sunsetBeach = imgSrc("sunset-beach");
 const river = imgSrc("river");
 const villageAlley = imgSrc("village-alley");
-const coimbraSkyline = imgSrc("coimbra-skyline");
+const coimbraCima = imgSrc("coimbra-cima");
 const waterSplash = imgSrc("water-splash");
 const arcoCoimbra = imgSrc("arco-coimbra");
 const retratoSol = imgSrc("retrato-sol");
 const ribeiroMusgo = imgSrc("ribeiro-musgo");
-const risottoCourgette = imgSrc("risotto-courgette");
+const waffleOvo = imgSrc("waffle-ovo");
 const portoRibeira = imgSrc("porto-ribeira");
 const farolPeniche = imgSrc("farol-peniche");
 const retratoEsplanada = imgSrc("retrato-esplanada");
@@ -48,7 +48,9 @@ export const Route = createFileRoute("/")({
     const { getHomepageTexts, HOMEPAGE_DEFAULTS } = await import("@/lib/content-fns");
     // .catch() ensures SSR never hangs if the DB is slow/unavailable on cold start
     const homepageTexts = await getHomepageTexts().catch(() => HOMEPAGE_DEFAULTS);
-    return { homepageTexts };
+    const { getPhotoConfig } = await import("@/lib/photo-config-fns");
+    const photoConfig = await getPhotoConfig().catch(() => ({ hidden: [] as string[], order: [] as string[] }));
+    return { homepageTexts, hiddenPhotoIds: photoConfig.hidden };
   },
   component: HomePage,
 });
@@ -83,7 +85,7 @@ const darkroomPool: { src: string; caption: string; location: string }[] = [
   { src: retratoSol,       caption: "",                      location: "Retrato · exterior"   },
   { src: ribeiroMusgo,     caption: "",       location: "Ribeiro · interior"   },
   { src: retratoEsplanada, caption: "",            location: "Esplanada · verão"    },
-  { src: coimbraSkyline,   caption: "",                    location: "Urbanas"   },
+  { src: coimbraCima,      caption: "",                    location: "Urbanas"   },
 ];
 
 function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: string; images?: string[] }) {
@@ -232,13 +234,13 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
 
 const filmFrames = [
   { src: arcoCoimbra,       n: "01A", title: "Passar a pertencer",              cat: "Urbanas"   },
-  { src: retratoSol,        n: "02A", title: "A meio de uma frase",           cat: "Retratos"  },
-  { src: ribeiroMusgo,      n: "03A", title: "O que existe só para quem se agacha",  cat: "Natureza"  },
-  { src: risottoCourgette,  n: "04A", title: "Ficar mais cinco minutos",                cat: "Iguarias"  },
-  { src: portoRibeira,      n: "05A", title: "Quem mora, navega",                       cat: "Urbanas"   },
+  { src: retratoSol,        n: "02A", title: "Antes de se compor",      cat: "Retratos"  },
+  { src: ribeiroMusgo,      n: "03A", title: "Criança outra vez",  cat: "Natureza"  },
+  { src: waffleOvo,         n: "04A", title: "A fome negociava comigo",                     cat: "Iguarias"  },
+  { src: portoRibeira,      n: "05A", title: "Coração meio acordado",                       cat: "Urbanas"   },
   { src: farolPeniche,      n: "06A", title: "Acordado para os outros",                            cat: "Urbanas"   },
-  { src: retratoEsplanada,  n: "07A", title: "Sem ter de estar em lado nenhum",       cat: "Retratos"  },
-  { src: cafeMatcha,        n: "08A", title: "Antes de alguém tocar",             cat: "Iguarias"  },
+  { src: retratoEsplanada,  n: "07A", title: "O sorriso que me ficou",                cat: "Retratos"  },
+  { src: cafeMatcha,        n: "08A", title: "Chegar antes da conversa",                cat: "Iguarias"  },
 ];
 
 function SprocketColumn() {
@@ -392,7 +394,8 @@ function FilmLightbox({ index, frames, onClose, onPrev, onNext }: {
 }
 
 function HomePage() {
-  const { homepageTexts } = Route.useLoaderData();
+  const { homepageTexts, hiddenPhotoIds } = Route.useLoaderData();
+  const visiblePhotos = photos.filter((p) => !hiddenPhotoIds.includes(p.id));
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const frames = filmFrames.map((f, i) => ({ ...f, src: homepageTexts.filmFramesImages?.[i] || f.src }));
@@ -517,7 +520,7 @@ function HomePage() {
             <div className="mt-12 grid grid-cols-2 gap-6 border-t border-foreground/15 pt-8 max-w-md">
               {[
                 { n: "04", l: "Séries" },
-                { n: photos.length.toString().padStart(2, "0"), l: "Imagens" },
+                { n: visiblePhotos.length.toString().padStart(2, "0"), l: "Imagens" },
               ].map((s) => (
                 <div key={s.l}>
                   <p className="font-display text-5xl md:text-6xl text-copper">{s.n}</p>
@@ -534,7 +537,7 @@ function HomePage() {
 
           <div className="md:col-span-7 order-1 md:order-2 relative">
             <div className="hover-zoom warm-tone aspect-[4/5] relative">
-              <img {...imgProps(homepageTexts.autoraImage || villageAlley, "(min-width: 768px) 58vw, 100vw")} alt="Luísa Rosmaninho" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+              <img {...imgProps(homepageTexts.autoraImage || villageAlley, "(min-width: 768px) 58vw, 100vw")} alt={homepageTexts.autoraImage ? "Luísa Rosmaninho" : "Rua estreita de pedra, em sombra"} className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
@@ -565,7 +568,7 @@ function HomePage() {
       <section className="pb-0">
         {categories.map((c, i) => {
           const isEven = i % 2 === 0;
-          const coverPhoto = photosByCategory(c.slug)[0];
+          const cover = coverPhoto(c.slug);
           return (
             <motion.div
               key={c.slug}
@@ -582,9 +585,9 @@ function HomePage() {
                   className={`block relative overflow-hidden group ${isEven ? "lg:order-1" : "lg:order-2"}`}
                 >
                   <div className="aspect-[4/3] lg:aspect-auto lg:h-full relative min-h-[340px]">
-                    {coverPhoto && (
+                    {cover && (
                       <img
-                        {...imgProps(coverPhoto.src, "(min-width: 1024px) 50vw, 100vw")}
+                        {...imgProps(cover.src, "(min-width: 1024px) 50vw, 100vw")}
                         alt={c.title}
                         loading="lazy"
                         decoding="async"
@@ -594,7 +597,7 @@ function HomePage() {
                     <div className="absolute inset-0 bg-black/25 group-hover:bg-black/12 transition-colors duration-700" />
                     <div className="absolute top-5 left-5">
                       <span className="font-mono-label text-cream/50 text-[9px] uppercase tracking-[0.42em]">
-                        0{i + 1} · {photosByCategory(c.slug).length} fotografias
+                        0{i + 1} · {visiblePhotos.filter((p) => p.category === c.slug).length} fotografias
                       </span>
                     </div>
                   </div>
