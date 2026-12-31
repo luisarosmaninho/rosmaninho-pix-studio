@@ -16,7 +16,7 @@ import {
   getDiarioConfig, saveDiarioConfig,
   getRosemary, saveRosemary,
   getChrome, saveChrome,
-  uploadSiteImage,
+  uploadSiteImage, exportContentBackup, restoreContentBackup,
   gitCommitAndPush, getGitInfo,
   type SobreConfig, type NewPhotoEntry, type HomepageConfig, HOMEPAGE_DEFAULTS,
   type ContactoConfig, type PortfolioPageConfig, type NotasPageConfig,
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-type TabId = "homepage" | "momento" | "autora" | "contacto" | "portfolio" | "series" | "caderno" | "notas" | "fotos" | "ordem" | "caderno-intro" | "rosemary" | "global" | "github";
+type TabId = "copia" | "homepage" | "momento" | "autora" | "contacto" | "portfolio" | "series" | "caderno" | "notas" | "fotos" | "ordem" | "caderno-intro" | "rosemary" | "global" | "github";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "homepage", label: "Homepage" },
@@ -83,6 +83,7 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "ordem", label: "Ordem" },
   { id: "rosemary", label: "§ Interior" },
   { id: "global", label: "Menu & Rodapé" },
+  { id: "copia", label: "Cópia de segurança" },
   // The GitHub / publish step is only useful in the workspace. On the live site
   // saves are instant, so we hide it there to avoid confusion.
   ...(import.meta.env.PROD ? [] : [{ id: "github" as TabId, label: "↑ GitHub" }]),
@@ -148,17 +149,22 @@ function SaveBtn({ saving, ok, label = "Guardar" }: { saving: boolean; ok?: bool
   );
 }
 
-function Field({ label, value, onChange, rows = 1, mono = false, hint }: {
+function Field({ label, value, onChange, rows = 1, mono = false, hint, required = false, error }: {
   label: string; value: string; onChange: (v: string) => void; rows?: number; mono?: boolean; hint?: string;
+  required?: boolean; error?: string;
 }) {
-  const cls = `w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/40 ${mono ? "font-mono" : ""} resize-none`;
+  const cls = `w-full bg-white/5 border ${error ? "border-red-400/70" : "border-white/10"} text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/40 ${mono ? "font-mono" : ""} resize-none`;
   return (
     <div className="space-y-1">
-      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">
+        {label}{required && <span className="text-amber-300" aria-hidden="true"> *</span>}
+        {required && <span className="sr-only"> (obrigatório)</span>}
+      </p>
       {rows > 1
-        ? <textarea className={cls} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} />
-        : <input className={cls} value={value} onChange={(e) => onChange(e.target.value)} />
+        ? <textarea className={cls} rows={rows} value={value} aria-invalid={!!error} onChange={(e) => onChange(e.target.value)} />
+        : <input className={cls} value={value} aria-invalid={!!error} onChange={(e) => onChange(e.target.value)} />
       }
+      {error && <p role="alert" className="text-red-400 text-xs">{error}</p>}
       {hint && <p className="font-mono text-[10px] text-white/40">{hint}</p>}
     </div>
   );
@@ -179,8 +185,8 @@ function SelectField({ label, value, onChange, options }: {
   );
 }
 
-function ImageField({ label, hint, value, defaultPreview, onChange, password }: {
-  label: string;
+function ImageField({ label, hint, value, defaultPreview, onChange, password, required = false }: {
+  label: string; required?: boolean;
   hint?: string;
   value: string;
   defaultPreview?: string;
@@ -209,7 +215,7 @@ function ImageField({ label, hint, value, defaultPreview, onChange, password }: 
 
   return (
     <div className="space-y-2">
-      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">{label}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">{label}{required && <span className="text-amber-300"> *</span>}</p>
       {hint && <p className="font-mono text-[10px] text-white/40">{hint}</p>}
       <div className="flex items-start gap-4">
         <div className="w-28 h-28 shrink-0 bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center">
@@ -232,7 +238,7 @@ function ImageField({ label, hint, value, defaultPreview, onChange, password }: 
               disabled={busy}
               className="px-3 py-2 text-xs bg-white/10 border border-white/15 text-white hover:bg-white/15 transition-colors disabled:opacity-50"
             >
-              {busy ? "A carregar…" : "Carregar imagem"}
+              {busy ? "A carregar…" : "Carregar fotografia"}
             </button>
             {value && (
               <button
@@ -246,7 +252,7 @@ function ImageField({ label, hint, value, defaultPreview, onChange, password }: 
             )}
           </div>
           <p className="font-mono text-[8px] text-white/40">
-            {value ? "A usar imagem carregada." : "A usar a imagem original do site."}
+            {value ? "Fotografia carregada. Fica leve no site, sem perder o original." : defaultPreview ? "A usar a fotografia original do site." : "Ainda sem fotografia."}
           </p>
           {err && <p className="text-red-400 text-xs">{err}</p>}
         </div>
@@ -403,9 +409,9 @@ function FotosSection({ password, initial, initialNewPhotos }: {
   const [showNewForm, setShowNewForm] = useState(false);
   const [newForm, setNewForm] = useState<NewPhotoForm>(emptyPhotoForm());
   const [newPhotoIds, setNewPhotoIds] = useState<Set<string>>(() => new Set(initialNewPhotos.map((p) => p.id)));
-  const [edits, setEdits] = useState<Record<string, { title: string; description: string; conditions: string; date: string; location: string }>>(() => {
-    const d: Record<string, { title: string; description: string; conditions: string; date: string; location: string }> = {};
-    initial.forEach((p) => { d[p.id] = { title: p.title, description: p.meta.description, conditions: p.meta.conditions ?? "", date: p.meta.date ?? "", location: p.meta.location ?? "" }; });
+  const [edits, setEdits] = useState<Record<string, { title: string; description: string; conditions: string; date: string; location: string; src: string }>>(() => {
+    const d: Record<string, { title: string; description: string; conditions: string; date: string; location: string; src: string }> = {};
+    initial.forEach((p) => { d[p.id] = { title: p.title, description: p.meta.description, conditions: p.meta.conditions ?? "", date: p.meta.date ?? "", location: p.meta.location ?? "", src: p.originalSrc ? p.src : "" }; });
     return d;
   });
   const [saving, setSaving] = useState<string | null>(null);
@@ -423,25 +429,27 @@ function FotosSection({ password, initial, initialNewPhotos }: {
     setSaved(null);
   }
 
+  const [saveErr, setSaveErr] = useState<Record<string, string>>({});
   async function save(photoId: string) {
     const e = edits[photoId];
-    setSaving(photoId); setSaved(null);
+    if (!e.title.trim()) { setSaveErr((p) => ({ ...p, [photoId]: "Falta o título. Dá-lhe um nome e guarda outra vez." })); return; }
+    setSaving(photoId); setSaved(null); setSaveErr((p) => ({ ...p, [photoId]: "" }));
     try {
       await savePhotoMeta({ data: { password, photoId, ...e } });
       setSaved(photoId); setSavedTimes((prev) => ({ ...prev, [photoId]: now() })); notifySaved(); router.invalidate();
-    } catch { alert(SAVE_ERROR); }
+    } catch (err) { setSaveErr((p) => ({ ...p, [photoId]: err instanceof Error ? err.message : SAVE_ERROR })); }
     finally { setSaving(null); }
   }
 
   async function handleAddPhoto(e: React.FormEvent) {
     e.preventDefault();
-    if (!newForm.title.trim()) { setAddErr("O título é obrigatório."); return; }
-    if (!newForm.src.trim()) { setAddErr("O URL da imagem é obrigatório."); return; }
+    if (!newForm.title.trim()) { setAddErr("Falta o título. Dá-lhe um nome — o resto continua aí."); return; }
+    if (!newForm.src.trim()) { setAddErr("Falta a fotografia. Carrega-a pelo botão e guarda outra vez."); return; }
     setAddSaving(true); setAddErr("");
     const id = `foto-${Date.now()}`;
     try {
       await addNewPhoto({ data: { password, photo: { id, ...newForm } } });
-      setEdits((prev) => ({ ...prev, [id]: { title: newForm.title, description: newForm.description, conditions: newForm.conditions, date: newForm.date, location: newForm.location } }));
+      setEdits((prev) => ({ ...prev, [id]: { title: newForm.title, description: newForm.description, conditions: newForm.conditions, date: newForm.date, location: newForm.location, src: newForm.src } }));
       setNewPhotoIds((prev) => new Set([...prev, id]));
       setNewForm(emptyPhotoForm());
       setShowNewForm(false);
@@ -485,26 +493,21 @@ function FotosSection({ password, initial, initialNewPhotos }: {
           </div>
           <form onSubmit={handleAddPhoto} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Field label="Título *" value={newForm.title} onChange={(v) => setNewForm((p) => ({ ...p, title: v }))} />
+              <Field label="Título" required value={newForm.title} onChange={(v) => setNewForm((p) => ({ ...p, title: v }))} />
               <SelectField label="Categoria *" value={newForm.category} onChange={(v) => setNewForm((p) => ({ ...p, category: v as CategorySlug }))}
                 options={CAT_OPTIONS} />
               <SelectField label="Orientação" value={newForm.orientation} onChange={(v) => setNewForm((p) => ({ ...p, orientation: v as NewPhotoForm["orientation"] }))}
                 options={[{ value: "landscape", label: "Horizontal" }, { value: "portrait", label: "Vertical" }, { value: "square", label: "Quadrada" }]} />
             </div>
-            <Field label="URL da imagem * (endereço web da foto)" value={newForm.src} onChange={(v) => setNewForm((p) => ({ ...p, src: v }))}
-              hint="Ex: https://... ou um caminho relativo" />
-            <Field label="Descrição (texto revelado no hover)" value={newForm.description} onChange={(v) => setNewForm((p) => ({ ...p, description: v }))} rows={2} />
+            <ImageField label="Fotografia" required password={password} value={newForm.src}
+              hint="Escolhe a fotografia do computador ou do telemóvel. Eu trato de a deixar leve no site."
+              onChange={(v) => setNewForm((p) => ({ ...p, src: v }))} />
+            <Field label="Descrição (com sentimento, sem dizer onde é)" value={newForm.description} onChange={(v) => setNewForm((p) => ({ ...p, description: v }))} rows={2} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Data (ex.: Março 2024 · Inverno 2023)" value={newForm.date} onChange={(v) => setNewForm((p) => ({ ...p, date: v }))} />
-              <Field label="Local (ex.: Porto · Serra da Estrela)" value={newForm.location} onChange={(v) => setNewForm((p) => ({ ...p, location: v }))} />
+              <Field label="Data (só para mim, nunca aparece)" value={newForm.date} onChange={(v) => setNewForm((p) => ({ ...p, date: v }))} />
+              <Field label="Local (só para mim, nunca aparece)" value={newForm.location} onChange={(v) => setNewForm((p) => ({ ...p, location: v }))} />
             </div>
             <Field label="Condições (ex.: entardecer · luz rasante · inverno)" value={newForm.conditions} onChange={(v) => setNewForm((p) => ({ ...p, conditions: v }))} />
-            {newForm.src && (
-              <div className="space-y-1">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-white/55">Pré-visualização</p>
-                <img {...imgProps(newForm.src, "400px", 400)} alt="" loading="lazy" decoding="async" className="h-32 object-cover grayscale" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
-              </div>
-            )}
             {addErr && <p className="text-red-400 text-xs">{addErr}</p>}
             <div className="flex items-center justify-end gap-4 pt-2 border-t border-white/8">
               <button type="button" onClick={() => { setShowNewForm(false); setAddErr(""); setNewForm(emptyPhotoForm()); }}
@@ -555,7 +558,8 @@ function FotosSection({ password, initial, initialNewPhotos }: {
               {isOpen && (
                 <div className="px-4 pb-4 space-y-3 border-t border-white/8">
                   <div className="pt-3 space-y-3">
-                    <Field label="Título" value={e.title} onChange={(v) => updEdit(photo.id, "title", v)} />
+                    <Field label="Título" required value={e.title} onChange={(v) => updEdit(photo.id, "title", v)} />
+                    <ImageField label="Substituir fotografia" password={password} value={e.src} defaultPreview={photo.originalSrc ?? photo.src} hint="Só se quiseres trocar a imagem. A atual fica até guardares." onChange={(v) => updEdit(photo.id, "src", v)} />
                     <Field label="Descrição (texto revelado no hover)" value={e.description} onChange={(v) => updEdit(photo.id, "description", v)} rows={2} />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <Field label="Data (ex.: Março 2024 · Inverno 2023)" value={e.date} onChange={(v) => updEdit(photo.id, "date", v)} />
@@ -573,6 +577,7 @@ function FotosSection({ password, initial, initialNewPhotos }: {
                       )}
                     </div>
                     <div className="flex items-center gap-3">
+                      {saveErr[photo.id] && <span role="alert" className="text-red-400 text-xs">{saveErr[photo.id]}</span>}
                       {isSaved && <span className="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">✓ {savedTimes[photo.id] ? `guardado às ${savedTimes[photo.id]}` : "Guardado"}</span>}
                       <button onClick={() => save(photo.id)} disabled={isSaving}
                         className="bg-white text-black text-[11px] uppercase tracking-widest px-4 py-1.5 hover:bg-white/90 transition-colors disabled:opacity-50">
@@ -635,8 +640,8 @@ function autoExcerpt(body: string): string {
   return first.length > 180 ? first.slice(0, 177) + "…" : first;
 }
 
-function NewEntryForm({ password, onSaved, onCancel }: {
-  password: string; onSaved: () => void; onCancel: () => void;
+function NewEntryForm({ password, existingSlugs, onSaved, onCancel }: {
+  password: string; existingSlugs: Set<string>; onSaved: () => void; onCancel: () => void;
 }) {
   const [d, setD] = useState<EntryDraft>(emptyDraft());
   const [customSlug, setCustomSlug] = useState(false);
@@ -657,10 +662,12 @@ function NewEntryForm({ password, onSaved, onCancel }: {
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
-    if (!d.title.trim()) { setErr("O título é obrigatório."); return; }
-    if (!d.body.trim()) { setErr("O texto é obrigatório."); return; }
-    if (!slug.trim()) { setErr("O slug é obrigatório."); return; }
-    if (!d.date.trim()) { setErr("A data é obrigatória."); return; }
+    if (!d.title.trim()) { setErr("Falta o título. Dá um nome à entrada — o texto continua aí."); return; }
+    if (!d.body.trim()) { setErr("Falta o texto. Escreve um pouco e guarda outra vez."); return; }
+    if (!slug.trim()) { setErr("Falta o endereço da entrada. Ele nasce do título."); return; }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug.trim())) { setErr("O endereço só pode ter letras minúsculas, números e hífenes."); return; }
+    if (existingSlugs.has(slug.trim())) { setErr("Já tenho uma entrada com esse endereço. Muda uma palavra do título — o texto continua aí."); return; }
+    if (!d.date.trim()) { setErr("Falta a data da entrada."); return; }
     setSaving(true); setErr("");
     try {
       const paragraphs = splitIntoParagraphs(d.body);
@@ -744,7 +751,7 @@ function NewEntryForm({ password, onSaved, onCancel }: {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="space-y-1">
               <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">Data *</p>
-              <input
+              <input type="date"
                 value={d.date} onChange={(e) => upd("date", e.target.value)}
                 className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm font-mono outline-none focus:border-white/30 transition-colors"
               />
@@ -773,17 +780,12 @@ function NewEntryForm({ password, onSaved, onCancel }: {
               />
             </div>
           </div>
-          <div className="space-y-1">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">URL da foto</p>
-            <input
-              value={d.photoSrc} onChange={(e) => upd("photoSrc", e.target.value)}
-              placeholder="https://… ou caminho relativo"
-              className="w-full bg-white/5 border border-white/10 text-white px-3 py-2 text-sm outline-none focus:border-white/30 transition-colors placeholder:text-white/15"
-            />
-          </div>
+          <ImageField label="Fotografia da entrada" password={password} value={d.photoSrc}
+            hint="Opcional. Escolhe do computador ou do telemóvel; eu deixo-a leve no site."
+            onChange={(v) => upd("photoSrc", v)} />
           <div className="space-y-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">
-              URL da entrada <span className="text-white/15 normal-case tracking-normal">(gerado do título)</span>
+              Endereço da entrada <span className="text-white/15 normal-case tracking-normal">(gerado do título)</span>
             </p>
             <div className="flex gap-2">
               <input
@@ -844,13 +846,16 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
 
   const sorted = [...initial].sort((a, b) => b.date.localeCompare(a.date));
 
+  const [saveErr, setSaveErr] = useState<Record<string, string>>({});
   async function save(slug: string) {
     const e = edits[slug];
-    setSaving(slug); setSaved(null);
+    if (!e.title.trim()) { setSaveErr((p) => ({ ...p, [slug]: "Falta o título. Dá um nome à entrada — o texto continua aí." })); return; }
+    if (!e.body.trim()) { setSaveErr((p) => ({ ...p, [slug]: "Falta o texto. Escreve um pouco e guarda outra vez." })); return; }
+    setSaving(slug); setSaved(null); setSaveErr((p) => ({ ...p, [slug]: "" }));
     try {
       await saveJournalEntry({ data: { password, slug, data: { ...e, body: e.body.split("\n\n").map((s) => s.trim()).filter(Boolean) } } });
       setSaved(slug); setSavedTimes((prev) => ({ ...prev, [slug]: now() })); notifySaved(); router.invalidate();
-    } catch { alert(SAVE_ERROR); }
+    } catch (err) { setSaveErr((p) => ({ ...p, [slug]: err instanceof Error ? err.message : SAVE_ERROR })); }
     finally { setSaving(null); }
   }
 
@@ -887,6 +892,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
       {showNewForm && (
         <NewEntryForm
           password={password}
+          existingSlugs={new Set(initial.map((e) => e.slug))}
           onSaved={handleNewSaved}
           onCancel={() => setShowNewForm(false)}
         />
@@ -927,7 +933,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
                   <Field label="Corpo (parágrafos separados por linha em branco)" value={e.body} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], body: v } }))} rows={12} />
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <SelectField label="Série relacionada" value={e.relatedCategory} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], relatedCategory: v } }))} options={CAT_OPTIONS} />
-                    {isNew && <Field label="URL da foto" value={e.photoSrc} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], photoSrc: v } }))} />}
+                    <ImageField label="Fotografia da entrada" password={password} value={e.photoSrc} defaultPreview={entry.photoSrc} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], photoSrc: v } }))} />
                     <Field label="Legenda da foto" value={e.photoTitle} onChange={(v) => setEdits((p) => ({ ...p, [entry.slug]: { ...p[entry.slug], photoTitle: v } }))} />
                   </div>
                   <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/8 mt-2">
@@ -940,6 +946,7 @@ function CadernoSection({ password, initial, initialNewSlugs }: {
                       )}
                     </div>
                     <div className="flex items-center gap-3">
+                      {saveErr[entry.slug] && <span role="alert" className="text-red-400 text-xs">{saveErr[entry.slug]}</span>}
                       {isSaved && <span className="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">✓ {savedTimes[entry.slug] ? `guardado às ${savedTimes[entry.slug]}` : "Guardado"}</span>}
                       <button onClick={() => save(entry.slug)} disabled={isSaving}
                         className="bg-white text-black text-[11px] uppercase tracking-widest px-4 py-1.5 hover:bg-white/90 transition-colors disabled:opacity-50">
@@ -2494,6 +2501,118 @@ function GitHubSection({ password }: { password: string }) {
   );
 }
 
+
+// ── Cópia de segurança ────────────────────────────────────────────────────────
+
+function CopiaSection({ password }: { password: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState<"" | "descarregar" | "repor">("");
+  const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
+  const [pendente, setPendente] = useState<{ nome: string; data: string; secoes: number; fotos: number; json: string } | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  async function descarregar() {
+    setBusy("descarregar"); setErr(""); setMsg("");
+    try {
+      const copia = await exportContentBackup({ data: { password } });
+      const blob = new Blob([copia.json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `rosmaninho-fotografia-copia-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setMsg(`Cópia descarregada: ${copia.secoes} secções e ${copia.fotografias} fotografias carregadas referenciadas. Guarda-a onde guardas o que importa.`);
+    } catch (e) { setErr(e instanceof Error ? e.message : "Não consegui fazer a cópia. Tenta outra vez daqui a pouco."); }
+    finally { setBusy(""); }
+  }
+
+  async function escolherFicheiro(file: File) {
+    setErr(""); setMsg(""); setPendente(null);
+    try {
+      const json = await file.text();
+      const copia = JSON.parse(json) as { formato?: string; exportadoEm?: string; secoes?: Record<string, unknown>; fotografiasCarregadas?: string[] };
+      if (copia.formato !== "rosmaninho-fotografia-copia" || !copia.secoes)
+        throw new Error("Este ficheiro não é uma cópia de segurança do meu arquivo. Nada foi alterado.");
+      setPendente({
+        nome: file.name,
+        data: copia.exportadoEm ? new Date(copia.exportadoEm).toLocaleString("pt-PT") : "data desconhecida",
+        secoes: Object.keys(copia.secoes).length,
+        fotos: copia.fotografiasCarregadas?.length ?? 0,
+        json,
+      });
+    } catch (e) { setErr(e instanceof Error ? e.message : "Não consegui ler esse ficheiro. Nada foi alterado."); }
+    finally { if (inputRef.current) inputRef.current.value = ""; }
+  }
+
+  async function repor() {
+    if (!pendente) return;
+    if (!window.confirm(`Vou repor a cópia de ${pendente.data}.\n\nAs secções dessa cópia substituem as atuais. O que não estiver na cópia fica como está — nada é apagado.\n\nRepor mesmo?`)) return;
+    setBusy("repor"); setErr(""); setMsg("");
+    try {
+      const res = await restoreContentBackup({ data: { password, json: pendente.json } });
+      setPendente(null);
+      setMsg(`Cópia reposta: ${res.repostas.join(", ")}. Atualiza a página para veres tudo como ficou.`);
+      notifySaved(); router.invalidate();
+    } catch (e) { setErr(e instanceof Error ? e.message : SAVE_ERROR); }
+    finally { setBusy(""); }
+  }
+
+  return (
+    <div className="max-w-2xl space-y-8">
+      <SectionHeader label="Cópia de segurança" />
+      <div className="bg-white/4 border border-white/10 p-6 space-y-4">
+        <p className="text-white/80 text-sm leading-relaxed">
+          Aqui guardo uma cópia de tudo o que escrevi no arquivo: textos, séries, Caderno,
+          notas, fotografias novas e a ordem delas. Se um dia alguma coisa correr mal,
+          reponho a cópia e volto a ter a casa como estava.
+        </p>
+        <button onClick={descarregar} disabled={!!busy}
+          className="bg-white text-black text-[11px] uppercase tracking-widest px-5 py-2.5 hover:bg-white/90 transition-colors disabled:opacity-50">
+          {busy === "descarregar" ? "A preparar a cópia…" : "Descarregar cópia completa"}
+        </button>
+        <p className="font-mono text-[10px] text-white/40 leading-relaxed">
+          As fotografias que carreguei ficam referenciadas na cópia e também vão para o
+          GitHub quando publico pelo admin — a cópia e o repositório guardam-me as costas.
+        </p>
+      </div>
+      <div className="bg-white/4 border border-white/10 p-6 space-y-4">
+        <p className="text-white/80 text-sm leading-relaxed">
+          Para repor, escolho o ficheiro da cópia. Vejo primeiro o que ele traz e só
+          depois confirmo — nada muda sem o meu sim, e nada é apagado.
+        </p>
+        <input ref={inputRef} type="file" accept="application/json,.json" className="hidden"
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) escolherFicheiro(f); }} />
+        <button onClick={() => inputRef.current?.click()} disabled={!!busy}
+          className="px-5 py-2.5 text-[11px] uppercase tracking-widest bg-white/10 border border-white/15 text-white hover:bg-white/15 transition-colors disabled:opacity-50">
+          Escolher cópia para repor
+        </button>
+        {pendente && (
+          <div className="border border-amber-300/30 bg-amber-300/5 p-4 space-y-3">
+            <p className="text-sm text-white/85">
+              «{pendente.nome}» — cópia de {pendente.data}, com {pendente.secoes} secções
+              e {pendente.fotos} fotografias carregadas referenciadas.
+            </p>
+            <div className="flex gap-3 flex-wrap">
+              <button onClick={repor} disabled={!!busy}
+                className="bg-white text-black text-[11px] uppercase tracking-widest px-5 py-2 hover:bg-white/90 transition-colors disabled:opacity-50">
+                {busy === "repor" ? "A repor…" : "Repor esta cópia"}
+              </button>
+              <button onClick={() => setPendente(null)} disabled={!!busy}
+                className="font-mono text-[10px] text-white/40 hover:text-white uppercase tracking-widest transition-colors">
+                Não, deixar como está
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+      {msg && <p role="status" className="text-emerald-400 text-sm">{msg}</p>}
+      {err && <p role="alert" className="text-red-400 text-sm">{err}</p>}
+    </div>
+  );
+}
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 type AdminData = Awaited<ReturnType<typeof loadAdminData>>;
@@ -2706,6 +2825,7 @@ function AdminPage() {
         {tab === "caderno-intro" && <DiarioIntroSection password={password} initial={diarioConfig} />}
         {tab === "rosemary" && <RosemaryAdminSection password={password} initial={rosemaryConfig} />}
         {tab === "global" && <ChromeSection password={password} initial={chromeConfig} />}
+        {tab === "copia" && <CopiaSection password={password} />}
         {tab === "github" && !import.meta.env.PROD && <GitHubSection password={password} />}
       </div>
     </div>

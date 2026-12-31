@@ -35,6 +35,53 @@ async function cfg<T>(key: string, legacyPath: string, codeDefault: T): Promise<
   }
 }
 
+// ── Validações (admin sem medo) ─────────────────────────────────────────────
+// O servidor confirma sempre: um campo em falta ou um endereço estranho
+// nunca entra guardado em silêncio. As mensagens dizem o que corrigir,
+// sem culpar quem escreve — e o texto dela fica onde está.
+
+const CATEGORY_SLUGS = ["urbanas", "natureza", "retratos", "iguarias"];
+
+function textoObrigatorio(valor: unknown, nome: string, max = 20000): string {
+  const v = typeof valor === "string" ? valor.trim() : "";
+  if (!v) throw new Error(`Falta ${nome}. Preenche esse campo e guarda outra vez — o resto continua aí.`);
+  if (v.length > max) throw new Error(`${nome[0].toUpperCase()}${nome.slice(1)} ficou demasiado longo. Encurta um pouco e guarda outra vez.`);
+  return v;
+}
+
+function textoOpcional(valor: unknown, max = 20000): string {
+  const v = typeof valor === "string" ? valor : "";
+  if (v.length > max) throw new Error("Um dos textos ficou demasiado longo. Encurta um pouco e guarda outra vez.");
+  return v;
+}
+
+/** Endereço de imagem seguro: carregada aqui (/media, /uploads) ou https. */
+function imagemValida(valor: unknown, obrigatoria = true): string {
+  const v = typeof valor === "string" ? valor.trim() : "";
+  if (!v) {
+    if (obrigatoria) throw new Error("Falta a fotografia. Carrega a imagem e guarda outra vez — o texto continua aí.");
+    return "";
+  }
+  if (/^(\/media\/|\/uploads\/|\/img\/|https:\/\/)/.test(v) && !/[\s"'<>]/.test(v)) return v;
+  throw new Error("Esse endereço de imagem não me parece seguro. Carrega a fotografia pelo botão, por favor.");
+}
+
+function slugValido(valor: unknown): string {
+  const v = typeof valor === "string" ? valor.trim() : "";
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) || v.length > 80)
+    throw new Error("O endereço da entrada só pode ter letras minúsculas, números e hífenes. Ajusta-o e guarda outra vez.");
+  return v;
+}
+
+function dataValida(valor: unknown): string {
+  const v = typeof valor === "string" ? valor.trim() : "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  const d = m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
+  if (!d || d.getUTCFullYear() !== +m![1] || d.getUTCMonth() !== +m![2] - 1 || d.getUTCDate() !== +m![3])
+    throw new Error("Essa data não existe no calendário. Confirma o dia, o mês e o ano, por favor.");
+  return v;
+}
+
 // ── Categories ────────────────────────────────────────────────────────────────
 
 export type CategoryOverrides = Partial<Omit<Category, "slug" | "cover">>;
@@ -59,7 +106,7 @@ export const saveCategoryTexts = createServerFn({ method: "POST" })
 
 // ── Photos meta ───────────────────────────────────────────────────────────────
 
-export type PhotoMetaOverride = { title: string; description: string; conditions: string; date: string; location: string };
+export type PhotoMetaOverride = { title: string; description: string; conditions: string; date: string; location: string; src?: string };
 type PhotosMetaConfig = Record<string, Partial<PhotoMetaOverride>>;
 
 const PHOTOS_META_JSON = path.join(process.cwd(), "photos-meta-config.json");
@@ -93,6 +140,7 @@ export const getPhotosWithMeta = createServerFn({ method: "GET" }).handler(async
     if (!ov) return photo;
     return {
       ...photo,
+      ...(ov.src ? { src: ov.src } : {}),
       title: ov.title ?? photo.title,
       meta: {
         description: ov.description ?? photo.meta.description,
@@ -115,7 +163,7 @@ export const getPhotosWithMeta = createServerFn({ method: "GET" }).handler(async
 });
 
 /** Fotografia tal como o admin a vê: com local e data internos. */
-export type AdminPhoto = Photo & { meta: Photo["meta"] & { date: string; location: string } };
+export type AdminPhoto = Photo & { originalSrc?: string; meta: Photo["meta"] & { date: string; location: string } };
 
 /**
  * Fotografias completas, só para o admin autenticado (sessão ou
@@ -128,6 +176,7 @@ export const getAdminPhotos = createServerFn({ method: "GET" }).handler(async ()
     const ov = overrides[photo.id];
     return {
       ...photo,
+      ...(ov?.src ? { src: ov.src, originalSrc: photo.src } : {}),
       title: ov?.title ?? photo.title,
       meta: {
         description: ov?.description ?? photo.meta.description,
@@ -161,19 +210,26 @@ export const getNewPhotos = createServerFn({ method: "GET" }).handler(
 );
 
 export const savePhotoMeta = createServerFn({ method: "POST" })
-  .validator((d: unknown) => d as { password: string; photoId: string; title: string; description: string; conditions: string; date: string; location: string })
+  .validator((d: unknown) => d as { password: string; photoId: string; title: string; description: string; conditions: string; date: string; location: string; src?: string })
   .handler(async ({ data }) => {
     checkPassword(data.password);
+    const title = textoObrigatorio(data.title, "o título da fotografia", 300);
+    const description = textoOpcional(data.description, 2000);
+    const conditions = textoOpcional(data.conditions, 300);
+    const date = textoOpcional(data.date, 100);
+    const location = textoOpcional(data.location, 300);
+    const src = data.src === undefined ? undefined : imagemValida(data.src, false);
     const staticIds = new Set(staticPhotos.map((p) => p.id));
     if (staticIds.has(data.photoId)) {
       const overrides = await cfg<PhotosMetaConfig>("photos_meta", PHOTOS_META_JSON, {});
-      overrides[data.photoId] = { title: data.title, description: data.description, conditions: data.conditions, date: data.date, location: data.location };
+      overrides[data.photoId] = { title, description, conditions, date, location, ...(src ? { src } : {}) };
       await writeConfig("photos_meta", overrides);
     } else {
       const newPhotos = await readNewPhotos();
       const idx = newPhotos.findIndex((p) => p.id === data.photoId);
+      if (idx === -1) throw new Error("Não encontrei essa fotografia. Atualiza a página e tenta outra vez — nada foi apagado.");
       if (idx !== -1) {
-        newPhotos[idx] = { ...newPhotos[idx], title: data.title, description: data.description, conditions: data.conditions, date: data.date, location: data.location };
+        newPhotos[idx] = { ...newPhotos[idx], title, description, conditions, date, location, ...(src ? { src } : {}) };
         await writeConfig("new_photos", newPhotos);
       }
     }
@@ -184,9 +240,21 @@ export const addNewPhoto = createServerFn({ method: "POST" })
   .validator((d: unknown) => d as { password: string; photo: NewPhotoEntry })
   .handler(async ({ data }) => {
     checkPassword(data.password);
+    const photo: NewPhotoEntry = {
+      id: slugValido(data.photo?.id),
+      src: imagemValida(data.photo?.src),
+      title: textoObrigatorio(data.photo?.title, "o título da fotografia", 300),
+      category: CATEGORY_SLUGS.includes(data.photo?.category) ? data.photo.category : (() => { throw new Error("Escolhe a série da fotografia, por favor."); })(),
+      orientation: ["portrait", "landscape", "square"].includes(data.photo?.orientation) ? data.photo.orientation : "landscape",
+      description: textoOpcional(data.photo?.description, 2000),
+      conditions: textoOpcional(data.photo?.conditions, 300),
+      date: textoOpcional(data.photo?.date, 100),
+      location: textoOpcional(data.photo?.location, 300),
+    };
     const existing = await readNewPhotos();
-    if (existing.find((p) => p.id === data.photo.id)) throw new Error("Já existe uma foto com este ID.");
-    existing.push(data.photo);
+    if (existing.find((p) => p.id === photo.id) || staticPhotos.some((p) => p.id === photo.id))
+      throw new Error("Já existe uma fotografia com esse nome interno. Tenta outra vez — nada foi apagado.");
+    existing.push(photo);
     await writeConfig("new_photos", existing);
     return { ok: true };
   });
@@ -202,7 +270,7 @@ export const deleteNewPhoto = createServerFn({ method: "POST" })
 
 // ── Journal ───────────────────────────────────────────────────────────────────
 
-export type JournalEntryEditable = Pick<JournalEntry, "slug" | "date" | "location" | "title" | "excerpt" | "body" | "photoTitle">;
+export type JournalEntryEditable = Pick<JournalEntry, "slug" | "date" | "location" | "title" | "excerpt" | "body" | "photoTitle" | "photoSrc" | "relatedCategory">;
 
 type JournalFileConfig = {
   overrides: Record<string, Partial<JournalEntryEditable>>;
@@ -253,6 +321,14 @@ export const saveJournalEntry = createServerFn({ method: "POST" })
   .validator((d: unknown) => d as { password: string; slug: string; data: Partial<JournalEntryEditable> })
   .handler(async ({ data }) => {
     checkPassword(data.password);
+    if (data.data.title !== undefined) data.data.title = textoObrigatorio(data.data.title, "o título da entrada", 300);
+    if (data.data.date !== undefined) data.data.date = dataValida(data.data.date);
+    if (data.data.body !== undefined) {
+      if (!Array.isArray(data.data.body) || !data.data.body.some((t) => typeof t === "string" && t.trim()))
+        throw new Error("Falta o texto da entrada. Escreve um pouco e guarda outra vez.");
+      data.data.body = data.data.body.map((t) => textoOpcional(t, 50000)).filter((t) => t.trim());
+    }
+    if (data.data.photoSrc !== undefined) data.data.photoSrc = imagemValida(data.data.photoSrc, false);
     const cfg = await readJournalConfig();
     if (STATIC_SLUGS.has(data.slug)) {
       cfg.overrides[data.slug] = data.data;
@@ -270,11 +346,22 @@ export const addNewJournalEntry = createServerFn({ method: "POST" })
   .validator((d: unknown) => d as { password: string; entry: JournalEntry })
   .handler(async ({ data }) => {
     checkPassword(data.password);
+    const entry: JournalEntry = {
+      slug: slugValido(data.entry?.slug),
+      date: dataValida(data.entry?.date),
+      ...(textoOpcional(data.entry?.location, 300).trim() ? { location: textoOpcional(data.entry?.location, 300).trim() } : {}),
+      title: textoObrigatorio(data.entry?.title, "o título da entrada", 300),
+      excerpt: textoOpcional(data.entry?.excerpt, 1000),
+      body: Array.isArray(data.entry?.body) ? data.entry.body.map((t) => textoOpcional(t, 50000)).filter((t) => t.trim()) : [],
+      photoSrc: imagemValida(data.entry?.photoSrc, false),
+      photoTitle: textoOpcional(data.entry?.photoTitle, 300),
+      relatedCategory: (CATEGORY_SLUGS.includes(data.entry?.relatedCategory) ? data.entry.relatedCategory : "urbanas") as JournalEntry["relatedCategory"],
+    };
+    if (!entry.body.length) throw new Error("Falta o texto da entrada. Escreve um pouco e guarda outra vez.");
     const config = await readJournalConfig();
-    const existing = config.newEntries.findIndex((e) => e.slug === data.entry.slug);
-    if (existing !== -1) throw new Error("Já existe uma entrada com este slug.");
-    if (STATIC_SLUGS.has(data.entry.slug)) throw new Error("Este slug já está em uso.");
-    config.newEntries.push(data.entry);
+    if (config.newEntries.some((e) => e.slug === entry.slug) || STATIC_SLUGS.has(entry.slug))
+      throw new Error("Já tenho uma entrada com esse endereço. Muda uma palavra do título e tenta outra vez — o texto continua aí.");
+    config.newEntries.push(entry);
     await writeConfig("journal", config);
     return { ok: true };
   });
@@ -301,6 +388,10 @@ export const saveNotas = createServerFn({ method: "POST" })
   .validator((d: unknown) => d as { password: string; notas: Nota[] })
   .handler(async ({ data }) => {
     checkPassword(data.password);
+    if (!Array.isArray(data.notas)) throw new Error("Não consegui ler as notas. Atualiza a página e tenta outra vez.");
+    const vazias = data.notas.filter((n) => !n || typeof n.text !== "string" || !n.text.trim()).length;
+    if (vazias) throw new Error(`Há ${vazias} ${vazias === 1 ? "nota vazia" : "notas vazias"}. Escreve nelas ou apaga-as antes de guardar.`);
+    data.notas.forEach((n) => textoOpcional(n.text, 5000));
     await writeConfig("notas", data.notas);
     return { ok: true };
   });
@@ -1047,6 +1138,112 @@ export const saveRosemary = createServerFn({ method: "POST" })
     const current = await cfg<Partial<RosemaryConfig>>("rosemary", ROSEMARY_JSON, {});
     await writeConfig("rosemary", { ...current, ...rest });
     return { ok: true };
+  });
+
+
+// ── Cópia de segurança do conteúdo ──────────────────────────────────────────
+// Descarregar uma cópia completa (todas as secções editáveis + referências
+// às fotografias carregadas) e repô-la. Repor só escreve as secções que
+// vêm na cópia — nunca apaga o que lá não estiver.
+
+const BACKUP_SECTIONS: { key: string; file: string; label: string }[] = [
+  { key: "homepage", file: "homepage-config.json", label: "Página inicial" },
+  { key: "momento", file: "momento-config.json", label: "Neste momento" },
+  { key: "sobre", file: "sobre-config.json", label: "Autora" },
+  { key: "contacto", file: "contacto-config.json", label: "Contacto" },
+  { key: "portfolio_page", file: "portfolio-page-config.json", label: "Portefólio" },
+  { key: "categories", file: "categories-config.json", label: "Séries" },
+  { key: "journal", file: "journal-config.json", label: "Caderno de Matcha" },
+  { key: "diario_config", file: "diario-config.json", label: "Caderno — introdução" },
+  { key: "notas", file: "notas-config.json", label: "Notas de campo" },
+  { key: "notas_page", file: "notas-page-config.json", label: "Notas — página" },
+  { key: "photos_meta", file: "photos-meta-config.json", label: "Fotografias — títulos e descrições" },
+  { key: "new_photos", file: "new-photos-config.json", label: "Fotografias novas" },
+  { key: "photo_config", file: "photos-config.json", label: "Ordem e visibilidade" },
+  { key: "rosemary", file: "rosemary-config.json", label: "Página interior" },
+  { key: "chrome", file: "chrome-config.json", label: "Menu e rodapé" },
+  { key: "visits", file: "visits-config.json", label: "Visitas" },
+];
+
+export type ContentBackup = {
+  formato: "rosmaninho-fotografia-copia";
+  versao: 1;
+  exportadoEm: string;
+  secoes: Record<string, unknown>;
+  fotografiasCarregadas: string[];
+};
+
+function recolherReferencias(valor: unknown, acc: Set<string>): void {
+  if (typeof valor === "string") {
+    if (/^\/(media|uploads)\//.test(valor)) acc.add(valor);
+  } else if (Array.isArray(valor)) valor.forEach((v) => recolherReferencias(v, acc));
+  else if (valor && typeof valor === "object") Object.values(valor).forEach((v) => recolherReferencias(v, acc));
+}
+
+export const exportContentBackup = createServerFn({ method: "POST" })
+  .validator((d: unknown) => d as { password: string })
+  .handler(async ({ data }): Promise<{ json: string; secoes: number; fotografias: number }> => {
+    checkPassword(data.password);
+    const secoes: Record<string, unknown> = {};
+    for (const sec of BACKUP_SECTIONS) {
+      let valor = await readConfig<unknown>(sec.key, null);
+      if (valor === null) {
+        try { valor = JSON.parse(fs.readFileSync(path.join(process.cwd(), sec.file), "utf-8")); }
+        catch {
+          // Secções sem ficheiro ainda: a cópia leva o que o site mostra.
+          if (sec.key === "notas") valor = staticNotas;
+          else if (sec.key === "chrome") valor = CHROME_DEFAULTS;
+          else if (sec.key === "new_photos") valor = [];
+          else continue;
+        }
+      }
+      secoes[sec.file] = valor;
+    }
+    const refs = new Set<string>();
+    recolherReferencias(secoes, refs);
+    const copia: ContentBackup = {
+      formato: "rosmaninho-fotografia-copia",
+      versao: 1,
+      exportadoEm: new Date().toISOString(),
+      secoes,
+      fotografiasCarregadas: [...refs].sort(),
+    };
+    return { json: JSON.stringify(copia, null, 2), secoes: Object.keys(secoes).length, fotografias: refs.size };
+  });
+
+export const restoreContentBackup = createServerFn({ method: "POST" })
+  .validator((d: unknown) => d as { password: string; json: string })
+  .handler(async ({ data }): Promise<{ ok: true; repostas: string[] }> => {
+    checkPassword(data.password);
+    let copia: Partial<ContentBackup> | null = null;
+    try { copia = JSON.parse(data.json) as Partial<ContentBackup>; } catch { /* tratado abaixo */ }
+    if (!copia || copia.formato !== "rosmaninho-fotografia-copia" || typeof copia.secoes !== "object" || copia.secoes === null)
+      throw new Error("Este ficheiro não é uma cópia de segurança do meu arquivo. Nada foi alterado.");
+    if (data.json.length > 10 * 1024 * 1024)
+      throw new Error("Esta cópia é demasiado grande para ser minha. Nada foi alterado.");
+    const conhecidas = new Map(BACKUP_SECTIONS.map((s) => [s.file, s]));
+    const entradas = Object.entries(copia.secoes as Record<string, unknown>);
+    const desconhecidas = entradas.map(([f]) => f).filter((f) => !conhecidas.has(f));
+    if (desconhecidas.length)
+      throw new Error("Esta cópia traz secções que não reconheço. Nada foi alterado, por segurança.");
+    if (!entradas.length) throw new Error("Esta cópia está vazia. Nada foi alterado.");
+    // Validar tudo antes de escrever seja o que for.
+    for (const [file, valor] of entradas) {
+      const sec = conhecidas.get(file)!;
+      const esperaLista = sec.key === "notas" || sec.key === "new_photos";
+      if (valor === null || typeof valor !== "object" || esperaLista !== Array.isArray(valor))
+        throw new Error(`A secção «${sec.label}» da cópia não está legível. Nada foi alterado.`);
+    }
+    const repostas: string[] = [];
+    for (const [file, valor] of entradas) {
+      const sec = conhecidas.get(file)!;
+      await writeConfig(sec.key, valor);
+      // Aliases da mesma secção (momento/neste_momento, photo_config/photos_config)
+      if (sec.key === "momento") await writeConfig("neste_momento", valor);
+      if (sec.key === "photo_config") await writeConfig("photos_config", valor);
+      repostas.push(sec.label);
+    }
+    return { ok: true, repostas };
   });
 
 // ── Git Info & Push ───────────────────────────────────────────────────────────
