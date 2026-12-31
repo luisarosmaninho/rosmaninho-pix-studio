@@ -232,13 +232,13 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
 
 const filmFrames = [
   { src: arcoCoimbra,       n: "01A", title: "Passar a pertencer",              cat: "Urbanas"   },
-  { src: retratoSol,        n: "02A", title: "Quando a luz interrompeu",      cat: "Retratos"  },
-  { src: ribeiroMusgo,      n: "03A", title: "O que existe só para quem se agacha",  cat: "Natureza"  },
-  { src: waffleOvo,         n: "04A", title: "Paciência à mesa",                     cat: "Iguarias"  },
-  { src: portoRibeira,      n: "05A", title: "Quem mora, navega",                       cat: "Urbanas"   },
+  { src: retratoSol,        n: "02A", title: "Antes de se compor",      cat: "Retratos"  },
+  { src: ribeiroMusgo,      n: "03A", title: "Criança outra vez",  cat: "Natureza"  },
+  { src: waffleOvo,         n: "04A", title: "A fome negociava comigo",                     cat: "Iguarias"  },
+  { src: portoRibeira,      n: "05A", title: "Coração meio acordado",                       cat: "Urbanas"   },
   { src: farolPeniche,      n: "06A", title: "Acordado para os outros",                            cat: "Urbanas"   },
   { src: retratoEsplanada,  n: "07A", title: "O sorriso que me ficou",                cat: "Retratos"  },
-  { src: cafeMatcha,        n: "08A", title: "Mesa posta para depois",                cat: "Iguarias"  },
+  { src: cafeMatcha,        n: "08A", title: "Chegar antes da conversa",                cat: "Iguarias"  },
 ];
 
 function SprocketColumn() {
