@@ -186,7 +186,7 @@ export const photos: Photo[] = [
   {
     id: "coimbra",
     src: coimbra,
-    title: "A colina aprende a ficar",
+    title: "Quem chega já era esperado",
     category: "urbanas",
     orientation: "square",
     meta: { description: "Durante séculos, reis, estudantes e sinos partilharam a mesma colina, até a cidade aprender a viver ao ritmo das aulas. Quem chega de novo sente que as pedras já sabiam o seu nome." },
@@ -212,7 +212,7 @@ export const photos: Photo[] = [
     src: portoDouro,
     title: "O rio no fim da escada",
     category: "urbanas",
-    orientation: "portrait",
+    orientation: "landscape",
     meta: { description: "Antes das estradas, o vinho descia o rio em barcos de vela quadrada, rumo às caves da outra margem. Ainda hoje, descer até à água é descer também a essa memória." },
   },
   {
@@ -226,7 +226,7 @@ export const photos: Photo[] = [
   {
     id: "village-alley",
     src: villageAlley,
-    title: "A sombra como abrigo",
+    title: "Onde o granito ficou",
     category: "urbanas",
     orientation: "portrait",
     meta: { description: "Foi terra de fronteira, entregue a cavaleiros e guardada por um castelo, mas quem ficou foram as famílias e o granito. Nas ruas estreitas, a sombra ainda parece uma forma de abrigo." },
@@ -300,7 +300,7 @@ export const photos: Photo[] = [
   {
     id: "river",
     src: river,
-    title: "Só a corrente a falar",
+    title: "Fico mais um pouco",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Aproximei-me o suficiente para o mundo ficar em silêncio e só a corrente continuar a falar. Há lugares que não pedem para ser vistos de longe; pedem apenas que fiquemos mais um pouco." },
@@ -348,7 +348,7 @@ export const photos: Photo[] = [
   {
     id: "barco-douro",
     src: barcoDouro,
-    title: "A forma da viagem",
+    title: "O que já não carrega",
     category: "natureza",
     orientation: "landscape",
     meta: { description: "Há barcos que já não carregam o que os fez nascer, mas continuam a guardar a forma da viagem. Durante séculos, barris de vinho desceram o rio guiados por um remo comprido." },
@@ -366,7 +366,7 @@ export const photos: Photo[] = [
   {
     id: "retrato-cidade",
     src: retratoCidade,
-    title: "Antes da pose",
+    title: "Ainda a decidir",
     category: "retratos",
     orientation: "landscape",
     meta: { description: "Virou-se como quem ainda não decidiu se fica na fotografia ou se continua caminho. É esse meio segundo, antes da pose e depois do acaso, que eu mais gosto de guardar nas pessoas." },
@@ -374,7 +374,7 @@ export const photos: Photo[] = [
   {
     id: "retrato-esplanada",
     src: retratoEsplanada,
-    title: "Sem ter de estar em lado nenhum",
+    title: "O sorriso que me ficou",
     category: "retratos",
     orientation: "landscape",
     meta: { description: "Certas conversas não precisam de pressa nem de destino, só de tempo a passar ao lado. Este sorriso ficou-me desse momento: o de quem, por uma vez, não tinha de estar em lado nenhum." },
@@ -382,7 +382,7 @@ export const photos: Photo[] = [
   {
     id: "retrato-sol",
     src: retratoSol,
-    title: "A meio de uma frase",
+    title: "Quando a luz interrompeu",
     category: "retratos",
     orientation: "landscape",
     meta: { description: "Estava a meio de uma frase quando a luz chegou e interrompeu tudo, sem avisar. Guardei esse instante porque algumas pessoas só se revelam assim: distraídas, antes de voltarem a compor-se." },
@@ -392,7 +392,7 @@ export const photos: Photo[] = [
   {
     id: "gelado-bolacha",
     src: geladoBolacha,
-    title: "Dois sorrisos a derreter",
+    title: "Antes da primeira colherada",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Há alegrias que começam a derreter mal chegam às nossas mãos, e talvez seja por isso que sabem melhor. Antes da primeira colherada, já havia pressa e vontade de fazer durar." },
@@ -408,7 +408,7 @@ export const photos: Photo[] = [
   {
     id: "sandes-ribs",
     src: sandesRibs,
-    title: "Sem cerimónia nenhuma",
+    title: "Comer sem pensar",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Certas refeições não pedem cerimónia nenhuma: pedem apetite, mãos livres e zero vergonha. Guardei esta pelo prazer desarrumado de comer sem pensar em mais nada durante alguns minutos bons." },
@@ -416,7 +416,7 @@ export const photos: Photo[] = [
   {
     id: "waffle-ovo",
     src: waffleOvo,
-    title: "Tudo ainda inteiro",
+    title: "Paciência à mesa",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "O melhor momento é sempre o de antes: quando ainda está tudo inteiro e a fome negocia com a paciência. Depois, é só deixar a refeição começar, devagar e sem pressa nenhuma." },
@@ -432,7 +432,7 @@ export const photos: Photo[] = [
   {
     id: "cafe-matcha",
     src: cafeMatcha,
-    title: "Antes de alguém tocar",
+    title: "Mesa posta para depois",
     category: "iguarias",
     orientation: "landscape",
     meta: { description: "Antes de alguém tocar em seja o que for, há um instante de expectativa intacta. É aí que as mesas guardam as conversas que ainda vão acontecer e o tempo abranda sem avisar." },
@@ -450,9 +450,9 @@ export const photos: Photo[] = [
   {
     id: "janela-antiga",
     src: janelaAntiga,
-    title: "A espera de quem já partiu",
+    title: "Fiquei a olhar com ela",
     category: "urbanas",
-    orientation: "portrait",
+    orientation: "landscape",
     meta: { description: "Algumas casas continuam a olhar para a rua muito depois de quem lá viveu ter partido. Foi essa espera silenciosa, entre o que ficou e o que já não volta, que me fez parar." },
   },
   {
@@ -474,7 +474,7 @@ export const photos: Photo[] = [
   {
     id: "telhados-nevoa",
     src: telhadosNevoa,
-    title: "A casa vermelha acorda primeiro",
+    title: "O dia chega aos poucos",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Naquela manhã, o dia ainda não tinha chegado a todo o lado ao mesmo tempo. Fiquei a ver a luz escolher, devagar, o que acordava primeiro e o que podia esperar mais um pouco." },
@@ -482,7 +482,7 @@ export const photos: Photo[] = [
   {
     id: "cidade-cores",
     src: cidadeCores,
-    title: "Cada janela, uma chegada",
+    title: "Quem vem para ficar",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Há cidades habituadas a receber quem vem de fora para estudar e ficar uns anos, deixando casas, saudades e cores misturadas. Cada janela parece guardar uma chegada diferente." },
@@ -490,7 +490,7 @@ export const photos: Photo[] = [
   {
     id: "praca-fonte",
     src: pracaFonte,
-    title: "Onde o comércio vira memória",
+    title: "À volta da água",
     category: "urbanas",
     orientation: "square",
     meta: { description: "Aberta na Idade Média para acolher mercadorias, a praça aprendeu depois o café, a conversa e a espera sem destino. Os lugares de comércio são, muitas vezes, os primeiros a virar memória." },
@@ -508,13 +508,13 @@ export const photos: Photo[] = [
     src: fachadaTrepadeira,
     title: "A hera ficou com a casa",
     category: "urbanas",
-    orientation: "portrait",
+    orientation: "square",
     meta: { description: "Deixar crescer também pode ser uma forma de cuidar, ou de desistir devagar. Não sei qual dos dois encontrei aqui; sei que o silêncio parecia já ter tomado conta de tudo." },
   },
   {
     id: "coimbra-cima",
     src: coimbraCima,
-    title: "Telhados que descem",
+    title: "Vidas que se cruzam",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Uma cidade de estudantes guarda um desenho secreto: ruas que descem, telhados que se encostam, vidas que se cruzam sem se conhecerem. Há alturas de onde tudo parece, finalmente, caber." },
@@ -584,7 +584,7 @@ export const photos: Photo[] = [
     src: ruaFigura,
     title: "Não cheguei a saber",
     category: "urbanas",
-    orientation: "portrait",
+    orientation: "landscape",
     meta: { description: "Às vezes, uma presença distante muda uma rua inteira sem dizer uma palavra. Fotografei esse segundo em que ainda não sabemos se alguém espera, se parte, ou se apenas passa devagar." },
   },
   {
@@ -592,7 +592,7 @@ export const photos: Photo[] = [
     src: fachadaOrnamentos,
     title: "Molduras gastas pelo tempo",
     category: "urbanas",
-    orientation: "portrait",
+    orientation: "landscape",
     meta: { description: "O tempo não apaga tudo da mesma maneira: primeiro leva o brilho, depois a pressa de impressionar. O que resta, quando já ninguém repara, é uma beleza mais quieta e mais teimosa." },
   },
   {
@@ -606,7 +606,7 @@ export const photos: Photo[] = [
   {
     id: "mural-reflexo",
     src: muralReflexo,
-    title: "Olhar duas vezes",
+    title: "A segunda cidade",
     category: "urbanas",
     orientation: "landscape",
     meta: { description: "Depois da chuva, a cidade ganha uma segunda versão de si mesma, mais frágil e mais breve. Durou só o tempo de olhar duas vezes: uma para cima, outra para baixo." },
@@ -616,7 +616,7 @@ export const photos: Photo[] = [
     src: edificioModerno,
     title: "Varandas com sono",
     category: "urbanas",
-    orientation: "portrait",
+    orientation: "landscape",
     meta: { description: "Há horas em que as casas ainda não decidiram se acordam. Gosto desse limbo em que a vida se adivinha sem se mostrar, e o dia fica à porta, à espera de autorização." },
   },
   {
@@ -732,7 +732,7 @@ export const photos: Photo[] = [
   {
     id: "cocktail-frasco",
     src: cocktailFrasco,
-    title: "Conversas sem relógio",
+    title: "O frio nas mãos",
     category: "iguarias",
     orientation: "portrait",
     meta: { description: "O fim do dia pede bebidas lentas e conversas que não olham para o relógio. Guardei este instante pelo frio nas mãos, pela luz a baixar e pela vontade de ficar mais um pouco." },
@@ -741,6 +741,13 @@ export const photos: Photo[] = [
 
 export function photosByCategory(slug: CategorySlug) {
   return photos.filter((p) => p.category === slug);
+}
+
+/** Capa definida da série — a mesma em todo o lado (inicial, Fragmentos, Continuar a ver). */
+export function coverPhoto(slug: CategorySlug) {
+  const cat = getCategory(slug);
+  const list = photosByCategory(slug);
+  return list.find((p) => p.id === cat?.cover) ?? list[0];
 }
 
 export function getCategory(slug: string): Category | undefined {

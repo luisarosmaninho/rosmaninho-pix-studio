@@ -130,7 +130,7 @@ html.dark .group-hover\:bg-foreground\/10:where(:hover, :focus-visible) {
   --secondary: oklch(0.945 0.018 75);
   --secondary-foreground: oklch(0.22 0.045 40);
   --muted: oklch(0.93 0.018 70);
-  --muted-foreground: oklch(0.48 0.030 50);
+  --muted-foreground: oklch(0.42 0.032 50);
   --accent: oklch(0.66 0.115 55);
   --accent-foreground: oklch(0.965 0.010 70);
   --destructive: oklch(0.55 0.220 27);
@@ -186,9 +186,15 @@ html.dark .group-hover\:bg-foreground\/10:where(:hover, :focus-visible) {
     font-family: 'Work Sans', system-ui, sans-serif;
     text-transform: uppercase;
     letter-spacing: 0.32em;
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 10.5px;
+    font-weight: 550;
     color: var(--color-muted-foreground);
+  }
+
+  /* Etiquetas pequenas em cobre: no claro, um tom mais fundo da mesma
+     família (contraste legível sem mudar a paleta); no escuro fica o cobre. */
+  html:not(.dark) .font-mono-label.text-copper {
+    color: var(--clay);
   }
 
   a, button, [role="button"] { cursor: none; }

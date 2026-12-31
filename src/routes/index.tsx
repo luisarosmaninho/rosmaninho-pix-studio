@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
 import { Whisper, WhisperLight } from "@/components/Whisper";
 import { BotanicalMark } from "@/components/BotanicalMark";
-import { photos, categories, photosByCategory } from "@/lib/photos";
+import { photos, categories, photosByCategory, coverPhoto } from "@/lib/photos";
 import { journal } from "@/lib/journal";
 import { imgSrc, imgProps, imgSrcSet } from "@/lib/img";
 const portoStreet = imgSrc("porto-street");
@@ -17,7 +17,7 @@ const waterSplash = imgSrc("water-splash");
 const arcoCoimbra = imgSrc("arco-coimbra");
 const retratoSol = imgSrc("retrato-sol");
 const ribeiroMusgo = imgSrc("ribeiro-musgo");
-const risottoCourgette = imgSrc("risotto-courgette");
+const waffleOvo = imgSrc("waffle-ovo");
 const portoRibeira = imgSrc("porto-ribeira");
 const farolPeniche = imgSrc("farol-peniche");
 const retratoEsplanada = imgSrc("retrato-esplanada");
@@ -232,13 +232,13 @@ function DarkroomReveal({ hint, subhint, images }: { hint: string; subhint: stri
 
 const filmFrames = [
   { src: arcoCoimbra,       n: "01A", title: "Passar a pertencer",              cat: "Urbanas"   },
-  { src: retratoSol,        n: "02A", title: "A meio de uma frase",           cat: "Retratos"  },
+  { src: retratoSol,        n: "02A", title: "Quando a luz interrompeu",      cat: "Retratos"  },
   { src: ribeiroMusgo,      n: "03A", title: "O que existe só para quem se agacha",  cat: "Natureza"  },
-  { src: risottoCourgette,  n: "04A", title: "Ficar mais cinco minutos",                cat: "Iguarias"  },
+  { src: waffleOvo,         n: "04A", title: "Paciência à mesa",                     cat: "Iguarias"  },
   { src: portoRibeira,      n: "05A", title: "Quem mora, navega",                       cat: "Urbanas"   },
   { src: farolPeniche,      n: "06A", title: "Acordado para os outros",                            cat: "Urbanas"   },
-  { src: retratoEsplanada,  n: "07A", title: "Sem ter de estar em lado nenhum",       cat: "Retratos"  },
-  { src: cafeMatcha,        n: "08A", title: "Antes de alguém tocar",             cat: "Iguarias"  },
+  { src: retratoEsplanada,  n: "07A", title: "O sorriso que me ficou",                cat: "Retratos"  },
+  { src: cafeMatcha,        n: "08A", title: "Mesa posta para depois",                cat: "Iguarias"  },
 ];
 
 function SprocketColumn() {
@@ -534,7 +534,7 @@ function HomePage() {
 
           <div className="md:col-span-7 order-1 md:order-2 relative">
             <div className="hover-zoom warm-tone aspect-[4/5] relative">
-              <img {...imgProps(homepageTexts.autoraImage || villageAlley, "(min-width: 768px) 58vw, 100vw")} alt="Luísa Rosmaninho" className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+              <img {...imgProps(homepageTexts.autoraImage || villageAlley, "(min-width: 768px) 58vw, 100vw")} alt={homepageTexts.autoraImage ? "Luísa Rosmaninho" : "Rua estreita de pedra, em sombra"} className="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
@@ -565,7 +565,7 @@ function HomePage() {
       <section className="pb-0">
         {categories.map((c, i) => {
           const isEven = i % 2 === 0;
-          const coverPhoto = photosByCategory(c.slug)[0];
+          const cover = coverPhoto(c.slug);
           return (
             <motion.div
               key={c.slug}
@@ -582,9 +582,9 @@ function HomePage() {
                   className={`block relative overflow-hidden group ${isEven ? "lg:order-1" : "lg:order-2"}`}
                 >
                   <div className="aspect-[4/3] lg:aspect-auto lg:h-full relative min-h-[340px]">
-                    {coverPhoto && (
+                    {cover && (
                       <img
-                        {...imgProps(coverPhoto.src, "(min-width: 1024px) 50vw, 100vw")}
+                        {...imgProps(cover.src, "(min-width: 1024px) 50vw, 100vw")}
                         alt={c.title}
                         loading="lazy"
                         decoding="async"

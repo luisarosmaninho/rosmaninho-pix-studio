@@ -1,14 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { SiteNav, SiteFooter } from "@/components/SiteChrome";
-import { photosByCategory } from "@/lib/photos";
+import { photosByCategory, coverPhoto } from "@/lib/photos";
 import type { Category } from "@/lib/photos";
 import { getCategories, getPortfolioPageTexts, PORTFOLIO_PAGE_DEFAULTS } from "@/lib/content-fns";
-import { imgSrc, imgProps } from "@/lib/img";
-const portoStreet = imgSrc("porto-street");
-const sunsetBeach = imgSrc("sunset-beach");
-const retratoSol = imgSrc("retrato-sol");
-const cafeMatcha = imgSrc("cafe-matcha");
+import { imgProps } from "@/lib/img";
 
 export const Route = createFileRoute("/portfolio/")({
   head: () => ({
@@ -37,10 +33,10 @@ export const Route = createFileRoute("/portfolio/")({
 });
 
 const coverPhotos: Record<string, string> = {
-  urbanas: portoStreet,
-  natureza: sunsetBeach,
-  retratos: retratoSol,
-  iguarias: cafeMatcha,
+  urbanas: coverPhoto("urbanas").src,
+  natureza: coverPhoto("natureza").src,
+  retratos: coverPhoto("retratos").src,
+  iguarias: coverPhoto("iguarias").src,
 };
 
 const fadeUp = {
